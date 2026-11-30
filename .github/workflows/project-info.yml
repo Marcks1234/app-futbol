@@ -1,0 +1,35 @@
+name: Project Information & Version Report
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  project-metadata:
+    name: Generate Project Metadata Summary
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Generate Project Summary Report
+        run: |
+          echo "========================================="
+          echo "       APPFULBO PROJECT METADATA         "
+          echo "========================================="
+          echo "Repository URL: https://github.com/Marcks1234/app-futbol"
+          echo "Primary Language: Kotlin (Jetpack Compose + MVVM)"
+          echo "Target Platform: Android (minSdk 24, targetSdk 37)"
+          echo "App Version: 1.0 (versionCode 1)"
+          echo "Testing Frameworks: JUnit 4, MockK, kotlinx-coroutines-test"
+          echo "Code Quality: Detekt, JaCoCo Coverage"
+          echo "Build System: Gradle 9.5.0, AGP 9.3.3"
+          echo "========================================="

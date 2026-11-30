@@ -216,9 +216,9 @@ fun PlaceAdminView(viewModel: PlaceViewModel = hiltViewModel()) {
                         if (place.location.latitude != 0.0 && place.location.longitude != 0.0) {
                             Marker(
                                 title = place.name,
-                                state = MarkerState(
-                                    position = LatLng(place.location.latitude, place.location.longitude)
-                                )
+                                state = remember(place.location.latitude, place.location.longitude) {
+                                    MarkerState(position = LatLng(place.location.latitude, place.location.longitude))
+                                }
                             )
                         }
                     }

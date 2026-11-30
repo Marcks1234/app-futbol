@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 9.3.3" type="conditional_incidents">
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/navigation/AdminNavigation.kt"
+                startOffset="1443"
+                endOffset="1478"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/navigation/AdminNavigation.kt"
+            line="27"
+            column="1"
+            startOffset="1443"
+            endLine="27"
+            endColumn="36"
+            endOffset="1478"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/AdminView.kt"
+                startOffset="2668"
+                endOffset="2703"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/AdminView.kt"
+            line="60"
+            column="1"
+            startOffset="2668"
+            endLine="60"
+            endColumn="36"
+            endOffset="2703"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 31">
+        <fix-replace
+            description="Delete tools:targetApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+                startOffset="605"
+                endOffset="625"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="15"
+            column="9"
+            startOffset="605"
+            endLine="15"
+            endColumn="29"
+            endOffset="625"/>
+        <map>
+            <condition minGE="31-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/navigation/AppNavigation.kt"
+                startOffset="1205"
+                endOffset="1240"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/navigation/AppNavigation.kt"
+            line="26"
+            column="1"
+            startOffset="1205"
+            endLine="26"
+            endColumn="36"
+            endOffset="1240"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/createReserve/CreateReserveScreen.kt"
+                startOffset="3497"
+                endOffset="3532"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/createReserve/CreateReserveScreen.kt"
+            line="76"
+            column="1"
+            startOffset="3497"
+            endLine="76"
+            endColumn="36"
+            endOffset="3532"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/createReserve/CreateReserveViewModel.kt"
+                startOffset="1930"
+                endOffset="1965"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/createReserve/CreateReserveViewModel.kt"
+            line="48"
+            column="5"
+            startOffset="1930"
+            endLine="48"
+            endColumn="40"
+            endOffset="1965"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/model/DayOfWeek.kt"
+                startOffset="389"
+                endOffset="424"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/model/DayOfWeek.kt"
+            line="17"
+            column="5"
+            startOffset="389"
+            endLine="17"
+            endColumn="40"
+            endOffset="424"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/model/DayOfWeek.kt"
+                startOffset="1406"
+                endOffset="1441"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/model/DayOfWeek.kt"
+            line="39"
+            column="5"
+            startOffset="1406"
+            endLine="39"
+            endColumn="40"
+            endOffset="1441"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/MainActivity.kt"
+                startOffset="654"
+                endOffset="689"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/MainActivity.kt"
+            line="21"
+            column="5"
+            startOffset="654"
+            endLine="21"
+            endColumn="40"
+            endOffset="689"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/reserve/ReserveListScreen.kt"
+                startOffset="2564"
+                endOffset="2599"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/reserve/ReserveListScreen.kt"
+            line="59"
+            column="1"
+            startOffset="2564"
+            endLine="59"
+            endColumn="36"
+            endOffset="2599"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/user/reserve/ReserveListScreen.kt"
+                startOffset="2645"
+                endOffset="2680"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/user/reserve/ReserveListScreen.kt"
+            line="60"
+            column="1"
+            startOffset="2645"
+            endLine="60"
+            endColumn="36"
+            endOffset="2680"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/reserve/ReserveListScreen.kt"
+                startOffset="6141"
+                endOffset="6176"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/admin/reserve/ReserveListScreen.kt"
+            line="163"
+            column="1"
+            startOffset="6141"
+            endLine="163"
+            endColumn="36"
+            endOffset="6176"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/user/reserveSoccer/ReserveSoccerScreen.kt"
+                startOffset="2951"
+                endOffset="2986"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/user/reserveSoccer/ReserveSoccerScreen.kt"
+            line="64"
+            column="1"
+            startOffset="2951"
+            endLine="64"
+            endColumn="36"
+            endOffset="2986"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/user/reserveSoccer/ReserveSoccerViewModel.kt"
+                startOffset="765"
+                endOffset="800"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/user/reserveSoccer/ReserveSoccerViewModel.kt"
+            line="19"
+            column="1"
+            startOffset="765"
+            endLine="19"
+            endColumn="36"
+            endOffset="800"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/components/UserCardReserve.kt"
+                startOffset="1743"
+                endOffset="1778"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/components/UserCardReserve.kt"
+            line="41"
+            column="1"
+            startOffset="1743"
+            endLine="41"
+            endColumn="36"
+            endOffset="1778"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/navigation/UserNavigation.kt"
+                startOffset="1214"
+                endOffset="1249"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/navigation/UserNavigation.kt"
+            line="25"
+            column="1"
+            startOffset="1214"
+            endLine="25"
+            endColumn="36"
+            endOffset="1249"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/user/UserView.kt"
+                startOffset="2113"
+                endOffset="2148"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/appfulbo/ui/screens/user/UserView.kt"
+            line="50"
+            column="1"
+            startOffset="2113"
+            endLine="50"
+            endColumn="36"
+            endOffset="2148"/>
+        <map>
+            <condition minGE="26-∞"/>
+        </map>
+    </incident>
+
+</incidents>
