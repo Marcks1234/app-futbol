@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegisterView.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.register</a> &gt; <span class="el_source">RegisterView.kt</span></div><h1>RegisterView.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.register
+
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
+import com.example.appfulbo.model.User
+import com.example.appfulbo.ui.components.TextFieldEdit
+import com.example.appfulbo.ui.components.TypeText
+import com.example.appfulbo.ui.states.UserState
+import com.example.appfulbo.ui.theme.PrimaryColor
+import com.example.appfulbo.ui.theme.SecondaryColor
+
+@Composable
+<span class="nc bnc" id="L57" title="All 4 branches missed.">fun RegisterView(</span>
+    toLogin: () -&gt; Unit,
+<span class="nc" id="L59">    registerViewModel: RegisterViewModel = hiltViewModel()</span>
+<span class="nc bnc" id="L60" title="All 22 branches missed.">) {</span>
+<span class="nc" id="L61">    val userState by registerViewModel.userState.collectAsState()</span>
+<span class="nc" id="L62">    val userName by registerViewModel.userName.collectAsState()</span>
+<span class="nc" id="L63">    val firstNames by registerViewModel.firstNames.collectAsState()</span>
+<span class="nc" id="L64">    val lastNames by registerViewModel.lastNames.collectAsState()</span>
+<span class="nc" id="L65">    val email by registerViewModel.email.collectAsState()</span>
+<span class="nc" id="L66">    val phoneNumber by registerViewModel.phoneNumber.collectAsState()</span>
+<span class="nc" id="L67">    val password by registerViewModel.password.collectAsState()</span>
+<span class="nc" id="L68">    val rPassword by registerViewModel.rPassword.collectAsState()</span>
+<span class="nc" id="L69">    val errores by registerViewModel.errores.collectAsState()</span>
+
+<span class="nc" id="L71">    var isPasswordVisible by remember { mutableStateOf(false) }</span>
+<span class="nc" id="L72">    var isRPasswordVisible by remember { mutableStateOf(false) }</span>
+
+<span class="nc" id="L74">    val context = LocalContext.current</span>
+
+<span class="nc bnc" id="L76" title="All 4 branches missed.">    LaunchedEffect(userState) {</span>
+<span class="nc" id="L77">        when (userState) {</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">            UserState.Success -&gt; {</span>
+<span class="nc" id="L79">                Toast.makeText(context, &quot;¡Cuenta creada exitosamente!&quot;, Toast.LENGTH_LONG).show()</span>
+<span class="nc" id="L80">                toLogin()</span>
+            }
+<span class="nc bnc" id="L82" title="All 2 branches missed.">            is UserState.Error -&gt; {</span>
+<span class="nc" id="L83">                val msg = (userState as UserState.Error).massage</span>
+<span class="nc" id="L84">                Toast.makeText(context, &quot;Error: $msg&quot;, Toast.LENGTH_SHORT).show()</span>
+            }
+            else -&gt; {}
+        }
+<span class="nc" id="L88">    }</span>
+
+<span class="nc" id="L90">    Column(</span>
+<span class="nc" id="L91">        modifier = Modifier</span>
+<span class="nc" id="L92">            .fillMaxSize()</span>
+<span class="nc" id="L93">            .background(PrimaryColor)</span>
+<span class="nc" id="L94">            .verticalScroll(rememberScrollState())</span>
+<span class="nc" id="L95">            .padding(20.dp),</span>
+<span class="nc" id="L96">        horizontalAlignment = Alignment.CenterHorizontally</span>
+    ) {
+<span class="nc" id="L98">        Row(</span>
+<span class="nc" id="L99">            modifier = Modifier</span>
+<span class="nc" id="L100">                .fillMaxWidth()</span>
+<span class="nc" id="L101">                .padding(bottom = 12.dp),</span>
+<span class="nc" id="L102">            verticalAlignment = Alignment.CenterVertically</span>
+        ) {
+<span class="nc" id="L104">            IconButton(onClick = toLogin) {</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">                Icon(</span>
+<span class="nc" id="L106">                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,</span>
+<span class="nc" id="L107">                    contentDescription = &quot;Volver&quot;,</span>
+<span class="nc" id="L108">                    tint = Color.White</span>
+                )
+<span class="nc" id="L110">            }</span>
+<span class="nc" id="L111">            Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc" id="L112">            Text(</span>
+<span class="nc" id="L113">                &quot;Crear Nueva Cuenta&quot;,</span>
+<span class="nc" id="L114">                fontSize = 22.sp,</span>
+<span class="nc" id="L115">                fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L116">                color = Color.White</span>
+            )
+<span class="nc" id="L118">        }</span>
+
+<span class="nc" id="L120">        AsyncImage(</span>
+<span class="nc" id="L121">            model = &quot;https://cdn-icons-png.freepik.com/256/10574/10574160.png&quot;,</span>
+<span class="nc" id="L122">            contentDescription = &quot;Logo futbol&quot;,</span>
+<span class="nc" id="L123">            modifier = Modifier</span>
+<span class="nc" id="L124">                .height(80.dp)</span>
+<span class="nc" id="L125">                .padding(bottom = 12.dp),</span>
+<span class="nc" id="L126">            contentScale = ContentScale.Fit</span>
+        )
+
+<span class="nc" id="L129">        Card(</span>
+<span class="nc" id="L130">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L131">            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),</span>
+<span class="nc" id="L132">            shape = RoundedCornerShape(24.dp),</span>
+<span class="nc" id="L133">            colors = CardDefaults.cardColors(containerColor = Color.White)</span>
+<span class="nc" id="L134">        ) {</span>
+<span class="nc" id="L135">            Column(</span>
+<span class="nc" id="L136">                modifier = Modifier</span>
+<span class="nc" id="L137">                    .fillMaxWidth()</span>
+<span class="nc" id="L138">                    .padding(20.dp),</span>
+<span class="nc" id="L139">                verticalArrangement = Arrangement.spacedBy(10.dp)</span>
+            ) {
+<span class="nc" id="L141">                Text(</span>
+<span class="nc" id="L142">                    &quot;Información Personal&quot;,</span>
+<span class="nc" id="L143">                    fontSize = 16.sp,</span>
+<span class="nc" id="L144">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L145">                    color = PrimaryColor</span>
+                )
+
+<span class="nc" id="L148">                Text(&quot;Nombre de Usuario&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L149">                TextFieldEdit(</span>
+<span class="nc" id="L150">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L151">                    value = userName,</span>
+<span class="nc" id="L152">                    placeholder = &quot;ej: marcoperez&quot;,</span>
+<span class="nc" id="L153">                    onValueChange = registerViewModel::changeUsername,</span>
+<span class="nc bnc" id="L154" title="All 4 branches missed.">                    supportingText = { errores[&quot;userName&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                )
+
+<span class="nc" id="L157">                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {</span>
+<span class="nc" id="L158">                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {</span>
+<span class="nc" id="L159">                        Text(&quot;Nombre(s)&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L160">                        TextFieldEdit(</span>
+<span class="nc" id="L161">                            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L162">                            value = firstNames,</span>
+<span class="nc" id="L163">                            placeholder = &quot;Nombres&quot;,</span>
+<span class="nc" id="L164">                            onValueChange = registerViewModel::changeName,</span>
+<span class="nc bnc" id="L165" title="All 4 branches missed.">                            supportingText = { errores[&quot;firstNames&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                        )
+<span class="nc" id="L167">                    }</span>
+<span class="nc" id="L168">                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {</span>
+<span class="nc" id="L169">                        Text(&quot;Apellido(s)&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L170">                        TextFieldEdit(</span>
+<span class="nc" id="L171">                            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L172">                            value = lastNames,</span>
+<span class="nc" id="L173">                            placeholder = &quot;Apellidos&quot;,</span>
+<span class="nc" id="L174">                            onValueChange = registerViewModel::changeLastName,</span>
+<span class="nc bnc" id="L175" title="All 4 branches missed.">                            supportingText = { errores[&quot;lastNames&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                        )
+<span class="nc" id="L177">                    }</span>
+<span class="nc" id="L178">                }</span>
+
+<span class="nc" id="L180">                Text(&quot;Teléfono&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L181">                TextFieldEdit(</span>
+<span class="nc" id="L182">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L183">                    value = phoneNumber,</span>
+<span class="nc" id="L184">                    placeholder = &quot;987654321&quot;,</span>
+<span class="nc" id="L185">                    typeText = TypeText.NUMBER,</span>
+<span class="nc" id="L186">                    onValueChange = registerViewModel::changePhoneNumber,</span>
+<span class="nc bnc" id="L187" title="All 4 branches missed.">                    supportingText = { errores[&quot;phoneNumber&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                )
+
+<span class="nc" id="L190">                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp), color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L192">                Text(</span>
+<span class="nc" id="L193">                    &quot;Credenciales de Acceso&quot;,</span>
+<span class="nc" id="L194">                    fontSize = 16.sp,</span>
+<span class="nc" id="L195">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L196">                    color = PrimaryColor</span>
+                )
+
+<span class="nc" id="L199">                Text(&quot;Correo Electrónico&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L200">                TextFieldEdit(</span>
+<span class="nc" id="L201">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L202">                    value = email,</span>
+<span class="nc" id="L203">                    placeholder = &quot;correo@ejemplo.com&quot;,</span>
+<span class="nc" id="L204">                    onValueChange = registerViewModel::changeEmail,</span>
+<span class="nc bnc" id="L205" title="All 4 branches missed.">                    supportingText = { errores[&quot;email&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                )
+
+<span class="nc" id="L208">                Text(&quot;Contraseña&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L209">                TextFieldEdit(</span>
+<span class="nc" id="L210">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L211">                    value = password,</span>
+<span class="nc" id="L212">                    placeholder = &quot;••••••••&quot;,</span>
+<span class="nc bnc" id="L213" title="All 2 branches missed.">                    typeText = if (isPasswordVisible) TypeText.TEXT else TypeText.PASSWORD,</span>
+<span class="nc" id="L214">                    onValueChange = registerViewModel::changePassword,</span>
+<span class="nc" id="L215">                    trailingIcon = {</span>
+<span class="nc bnc" id="L216" title="All 4 branches missed.">                        IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">                            Icon(</span>
+<span class="nc bnc" id="L218" title="All 2 branches missed.">                                imageVector = if (isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,</span>
+<span class="nc" id="L219">                                contentDescription = null,</span>
+<span class="nc" id="L220">                                tint = SecondaryColor</span>
+                            )
+<span class="nc" id="L222">                        }</span>
+<span class="nc" id="L223">                    },</span>
+<span class="nc bnc" id="L224" title="All 4 branches missed.">                    supportingText = { errores[&quot;password&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                )
+
+<span class="nc" id="L227">                Text(&quot;Confirmar Contraseña&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L228">                TextFieldEdit(</span>
+<span class="nc" id="L229">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L230">                    value = rPassword,</span>
+<span class="nc" id="L231">                    placeholder = &quot;••••••••&quot;,</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">                    typeText = if (isRPasswordVisible) TypeText.TEXT else TypeText.PASSWORD,</span>
+<span class="nc" id="L233">                    onValueChange = registerViewModel::changeRPassword,</span>
+<span class="nc" id="L234">                    trailingIcon = {</span>
+<span class="nc bnc" id="L235" title="All 4 branches missed.">                        IconButton(onClick = { isRPasswordVisible = !isRPasswordVisible }) {</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">                            Icon(</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">                                imageVector = if (isRPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,</span>
+<span class="nc" id="L238">                                contentDescription = null,</span>
+<span class="nc" id="L239">                                tint = SecondaryColor</span>
+                            )
+<span class="nc" id="L241">                        }</span>
+<span class="nc" id="L242">                    },</span>
+<span class="nc bnc" id="L243" title="All 4 branches missed.">                    supportingText = { errores[&quot;rPassword&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                )
+
+<span class="nc" id="L246">                Spacer(modifier = Modifier.height(8.dp))</span>
+
+<span class="nc" id="L248">                Button(</span>
+<span class="nc" id="L249">                    modifier = Modifier</span>
+<span class="nc" id="L250">                        .fillMaxWidth()</span>
+<span class="nc" id="L251">                        .height(50.dp),</span>
+<span class="nc" id="L252">                    shape = RoundedCornerShape(12.dp),</span>
+<span class="nc" id="L253">                    colors = ButtonDefaults.buttonColors(containerColor = SecondaryColor),</span>
+<span class="nc" id="L254">                    onClick = {</span>
+<span class="nc bnc" id="L255" title="All 2 branches missed.">                        if (userState == UserState.Loading) return@Button</span>
+<span class="nc bnc" id="L256" title="All 2 branches missed.">                        if (registerViewModel.validateAllFields()) {</span>
+<span class="nc" id="L257">                            val newUser = User(</span>
+<span class="nc" id="L258">                                userName = userName,</span>
+<span class="nc" id="L259">                                firstNames = firstNames,</span>
+<span class="nc" id="L260">                                lastNames = lastNames,</span>
+<span class="nc" id="L261">                                admin = false,</span>
+<span class="nc" id="L262">                                email = email,</span>
+<span class="nc" id="L263">                                phoneNumber = phoneNumber,</span>
+<span class="nc" id="L264">                                profileImageURL = &quot;&quot;</span>
+                            )
+<span class="nc" id="L266">                            registerViewModel.registerUser(email, password, newUser)</span>
+                        }
+<span class="nc" id="L268">                    },</span>
+<span class="nc bnc" id="L269" title="All 2 branches missed.">                    enabled = userState != UserState.Loading</span>
+<span class="nc" id="L270">                ) {</span>
+<span class="nc bnc" id="L271" title="All 2 branches missed.">                    if (userState == UserState.Loading) {</span>
+<span class="nc" id="L272">                        CircularProgressIndicator(</span>
+<span class="nc" id="L273">                            color = Color.White,</span>
+<span class="nc" id="L274">                            modifier = Modifier.size(22.dp)</span>
+                        )
+                    } else {
+<span class="nc bnc" id="L277" title="All 2 branches missed.">                        Text(</span>
+<span class="nc" id="L278">                            &quot;Crear Cuenta&quot;,</span>
+<span class="nc" id="L279">                            fontSize = 16.sp,</span>
+<span class="nc" id="L280">                            fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L281">                            color = Color.White</span>
+                        )
+                    }
+<span class="nc" id="L284">                }</span>
+
+<span class="nc" id="L286">                Row(</span>
+<span class="nc" id="L287">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L288">                    horizontalArrangement = Arrangement.Center,</span>
+<span class="nc" id="L289">                    verticalAlignment = Alignment.CenterVertically</span>
+                ) {
+<span class="nc" id="L291">                    Text(&quot;¿Ya tienes una cuenta?&quot;, fontSize = 14.sp, color = Color.Gray)</span>
+<span class="nc" id="L292">                    TextButton(onClick = toLogin) {</span>
+<span class="nc bnc" id="L293" title="All 2 branches missed.">                        Text(&quot;Inicia sesión&quot;, color = SecondaryColor, fontWeight = FontWeight.Bold)</span>
+<span class="nc" id="L294">                    }</span>
+<span class="nc" id="L295">                }</span>
+<span class="nc" id="L296">            }</span>
+<span class="nc" id="L297">        }</span>
+<span class="nc" id="L298">    }</span>
+<span class="nc bnc" id="L299" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

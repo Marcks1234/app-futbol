@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ListNavigationRouterModalDrawer.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.components</a> &gt; <span class="el_source">ListNavigationRouterModalDrawer.kt</span></div><h1>ListNavigationRouterModalDrawer.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.appfulbo.data.repository.fireBase.TypeUser
+import com.example.appfulbo.navigation.routes.AdminRoutes.CreateReserve
+import com.example.appfulbo.ui.screens.admin.adminViews
+import com.example.appfulbo.ui.screens.user.userViews
+import com.example.appfulbo.ui.theme.PrimaryColor
+
+@Composable
+<span class="nc" id="L37">fun ListNavigationRouterModalDrawer(</span>
+    currentRoute: String,
+    onNavigate: (String) -&gt; Unit,
+    onLogout: () -&gt; Unit,
+<span class="nc bnc" id="L41" title="All 2 branches missed.">    typeRoutes: TypeUser = TypeUser.USER</span>
+<span class="nc bnc" id="L42" title="All 26 branches missed.">) {</span>
+<span class="nc bnc" id="L43" title="All 2 branches missed.">    ModalDrawerSheet(</span>
+<span class="nc" id="L44">        drawerContainerColor = Color.White,</span>
+<span class="nc" id="L45">        drawerShape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp),</span>
+<span class="nc" id="L46">        modifier = Modifier.width(285.dp)</span>
+<span class="nc" id="L47">    ) {</span>
+<span class="nc" id="L48">        Column(</span>
+<span class="nc" id="L49">            modifier = Modifier</span>
+<span class="nc" id="L50">                .fillMaxHeight()</span>
+<span class="nc" id="L51">                .padding(16.dp),</span>
+<span class="nc" id="L52">            verticalArrangement = Arrangement.spacedBy(10.dp)</span>
+        ) {
+<span class="nc" id="L54">            Column(</span>
+<span class="nc" id="L55">                modifier = Modifier</span>
+<span class="nc" id="L56">                    .padding(vertical = 16.dp, horizontal = 8.dp)</span>
+            ) {
+<span class="nc" id="L58">                Row(verticalAlignment = Alignment.CenterVertically) {</span>
+<span class="nc" id="L59">                    Surface(</span>
+<span class="nc" id="L60">                        color = PrimaryColor,</span>
+<span class="nc" id="L61">                        shape = RoundedCornerShape(12.dp),</span>
+<span class="nc" id="L62">                        modifier = Modifier.size(42.dp)</span>
+<span class="nc" id="L63">                    ) {</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">                        Icon(</span>
+<span class="nc" id="L65">                            imageVector = Icons.Default.SportsSoccer,</span>
+<span class="nc" id="L66">                            contentDescription = null,</span>
+<span class="nc" id="L67">                            tint = Color.White,</span>
+<span class="nc" id="L68">                            modifier = Modifier.padding(8.dp)</span>
+                        )
+<span class="nc" id="L70">                    }</span>
+<span class="nc" id="L71">                    Spacer(modifier = Modifier.width(12.dp))</span>
+<span class="nc" id="L72">                    Column {</span>
+<span class="nc" id="L73">                        Text(</span>
+<span class="nc" id="L74">                            text = &quot;FULBO APP&quot;,</span>
+<span class="nc" id="L75">                            fontSize = 20.sp,</span>
+<span class="nc" id="L76">                            fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L77">                            color = PrimaryColor</span>
+                        )
+<span class="nc" id="L79">                        Surface(</span>
+<span class="nc" id="L80">                            color = PrimaryColor.copy(alpha = 0.1f),</span>
+<span class="nc" id="L81">                            shape = RoundedCornerShape(6.dp)</span>
+<span class="nc" id="L82">                        ) {</span>
+<span class="nc bnc" id="L83" title="All 2 branches missed.">                            Text(</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">                                text = if (typeRoutes == TypeUser.ADMIN) &quot;Panel Admin&quot; else &quot;Panel Usuario&quot;,</span>
+<span class="nc" id="L85">                                fontSize = 11.sp,</span>
+<span class="nc" id="L86">                                fontWeight = FontWeight.SemiBold,</span>
+<span class="nc" id="L87">                                color = PrimaryColor,</span>
+<span class="nc" id="L88">                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)</span>
+                            )
+<span class="nc" id="L90">                        }</span>
+<span class="nc" id="L91">                    }</span>
+<span class="nc" id="L92">                }</span>
+<span class="nc" id="L93">            }</span>
+
+<span class="nc" id="L95">            HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L97">            Spacer(modifier = Modifier.height(4.dp))</span>
+
+<span class="nc bnc" id="L99" title="All 2 branches missed.">            if (typeRoutes == TypeUser.ADMIN) {</span>
+<span class="nc bnc" id="L100" title="All 2 branches missed.">                adminViews.filter { it != CreateReserve }.forEach { view -&gt;</span>
+<span class="nc" id="L101">                    val isSelected = currentRoute == view.route</span>
+<span class="nc" id="L102">                    NavigationDrawerItem(</span>
+<span class="nc bnc" id="L103" title="All 4 branches missed.">                        label = { Text(view.title, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium) },</span>
+<span class="nc" id="L104">                        selected = isSelected,</span>
+<span class="nc" id="L105">                        onClick = { onNavigate(view.route) },</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">                        icon = { Icon(view.icon, contentDescription = view.title) },</span>
+<span class="nc" id="L107">                        colors = NavigationDrawerItemDefaults.colors(</span>
+<span class="nc" id="L108">                            selectedContainerColor = PrimaryColor,</span>
+<span class="nc" id="L109">                            selectedIconColor = Color.White,</span>
+<span class="nc" id="L110">                            selectedTextColor = Color.White,</span>
+<span class="nc" id="L111">                            unselectedIconColor = Color.Gray,</span>
+<span class="nc" id="L112">                            unselectedTextColor = Color.DarkGray</span>
+                        ),
+<span class="nc" id="L114">                        shape = RoundedCornerShape(12.dp)</span>
+                    )
+<span class="nc" id="L116">                }</span>
+<span class="nc" id="L117">            }</span>
+
+<span class="nc bnc" id="L119" title="All 2 branches missed.">            if (typeRoutes == TypeUser.USER) {</span>
+<span class="nc" id="L120">                userViews.forEach { view -&gt;</span>
+<span class="nc" id="L121">                    val isSelected = currentRoute == view.route</span>
+<span class="nc" id="L122">                    NavigationDrawerItem(</span>
+<span class="nc bnc" id="L123" title="All 4 branches missed.">                        label = { Text(view.title, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium) },</span>
+<span class="nc" id="L124">                        selected = isSelected,</span>
+<span class="nc" id="L125">                        onClick = { onNavigate(view.route) },</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">                        icon = { Icon(view.icon, contentDescription = view.title) },</span>
+<span class="nc" id="L127">                        colors = NavigationDrawerItemDefaults.colors(</span>
+<span class="nc" id="L128">                            selectedContainerColor = PrimaryColor,</span>
+<span class="nc" id="L129">                            selectedIconColor = Color.White,</span>
+<span class="nc" id="L130">                            selectedTextColor = Color.White,</span>
+<span class="nc" id="L131">                            unselectedIconColor = Color.Gray,</span>
+<span class="nc" id="L132">                            unselectedTextColor = Color.DarkGray</span>
+                        ),
+<span class="nc" id="L134">                        shape = RoundedCornerShape(12.dp)</span>
+                    )
+<span class="nc" id="L136">                }</span>
+<span class="nc" id="L137">            }</span>
+
+<span class="nc" id="L139">            Spacer(modifier = Modifier.weight(1f))</span>
+
+<span class="nc" id="L141">            HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L143">            NavigationDrawerItem(</span>
+<span class="nc bnc" id="L144" title="All 2 branches missed.">                label = { Text(&quot;Cerrar Sesión&quot;, color = Color(0xFFD32F2F), fontWeight = FontWeight.Bold) },</span>
+<span class="nc" id="L145">                selected = false,</span>
+<span class="nc" id="L146">                onClick = onLogout,</span>
+<span class="nc bnc" id="L147" title="All 2 branches missed.">                icon = { Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = &quot;Cerrar sesión&quot;, tint = Color(0xFFD32F2F)) },</span>
+<span class="nc" id="L148">                shape = RoundedCornerShape(12.dp)</span>
+            )
+<span class="nc" id="L150">        }</span>
+<span class="nc" id="L151">    }</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

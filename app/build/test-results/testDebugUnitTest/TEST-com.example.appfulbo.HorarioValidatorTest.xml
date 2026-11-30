@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appfulbo.HorarioValidatorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:26:50.430Z" hostname="ASUS_MARRCO" time="0.243">
+  <properties/>
+  <testcase name="esHorarioValido invalido si horaInicio mayor o igual a horaFin" classname="com.example.appfulbo.HorarioValidatorTest" time="0.049"/>
+  <testcase name="esHorarioValido valido ultimo bloque 22 00 a 23 00" classname="com.example.appfulbo.HorarioValidatorTest" time="0.001"/>
+  <testcase name="esHorarioValido detecta solapamiento parcial o total" classname="com.example.appfulbo.HorarioValidatorTest" time="0.192"/>
+  <testcase name="esHorarioValido valido exactamente en apertura 08 00" classname="com.example.appfulbo.HorarioValidatorTest" time="0.0"/>
+  <testcase name="esHorarioValido invalido antes de apertura 07 00" classname="com.example.appfulbo.HorarioValidatorTest" time="0.0"/>
+  <testcase name="esHorarioValido invalido despues de cierre 23 00 a 00 00" classname="com.example.appfulbo.HorarioValidatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

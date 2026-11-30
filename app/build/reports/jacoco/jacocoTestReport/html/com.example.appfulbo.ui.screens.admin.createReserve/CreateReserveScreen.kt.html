@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CreateReserveScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.admin.createReserve</a> &gt; <span class="el_source">CreateReserveScreen.kt</span></div><h1>CreateReserveScreen.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.admin.createReserve
+
+import android.os.Build
+import android.widget.Toast
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.appfulbo.model.DaysOfWeek
+import com.example.appfulbo.model.Reserve
+import com.example.appfulbo.model.SoccerField
+import com.example.appfulbo.model.User
+import com.example.appfulbo.ui.components.ButtonHour
+import com.example.appfulbo.ui.components.CardReserveDetail
+import com.example.appfulbo.ui.components.DayCarousel
+import com.example.appfulbo.ui.components.TextFieldEdit
+import com.example.appfulbo.ui.theme.PrimaryColor
+import com.example.appfulbo.ui.theme.PrimaryColorDisable
+import com.example.appfulbo.utils.sortHours
+
+@OptIn(ExperimentalMaterial3Api::class)
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+<span class="nc bnc" id="L78" title="All 4 branches missed.">fun CreateReserveScreen(</span>
+<span class="nc" id="L79">    viewModel: CreateReserveViewModel = hiltViewModel(),</span>
+<span class="nc" id="L80">    onBack: () -&gt; Unit = {}</span>
+<span class="nc bnc" id="L81" title="All 24 branches missed.">) {</span>
+<span class="nc" id="L82">    val listReserve by viewModel.listReserve.collectAsState()</span>
+<span class="nc" id="L83">    val listHours by viewModel.listHours.collectAsState()</span>
+<span class="nc" id="L84">    val success by viewModel.reserveSuccess.collectAsState()</span>
+<span class="nc" id="L85">    val error by viewModel.errorMessage.collectAsState()</span>
+<span class="nc" id="L86">    val context = LocalContext.current</span>
+
+<span class="nc" id="L88">    val reservedHours = remember(listReserve) { listReserve.flatMap { it.hours }.toSet() }</span>
+<span class="nc" id="L89">    var selectedHours by remember { mutableStateOf(setOf&lt;String&gt;()) }</span>
+
+<span class="nc" id="L91">    val users by viewModel.userResults.collectAsState()</span>
+<span class="nc" id="L92">    val soccerFields by viewModel.soccerFieldsResult.collectAsState()</span>
+
+<span class="nc" id="L94">    var userName by remember { mutableStateOf(&quot;&quot;) }</span>
+<span class="nc" id="L95">    var soccerName by remember { mutableStateOf(&quot;&quot;) }</span>
+<span class="nc" id="L96">    var userExist by remember { mutableStateOf(true) }</span>
+<span class="nc" id="L97">    var dni by remember { mutableStateOf(&quot;&quot;) }</span>
+
+<span class="nc" id="L99">    val days = remember { DaysOfWeek().getDays() }</span>
+<span class="nc" id="L100">    var select by remember { mutableStateOf(0) }</span>
+<span class="nc" id="L101">    var selectDay by remember { mutableStateOf(days[0]) }</span>
+
+<span class="nc" id="L103">    var userId by remember { mutableStateOf(&quot;&quot;) }</span>
+<span class="nc" id="L104">    var total by remember { mutableDoubleStateOf(0.00) }</span>
+<span class="nc" id="L105">    var selectedSoccerField by remember { mutableStateOf&lt;SoccerField?&gt;(null) }</span>
+
+<span class="nc" id="L107">    var showUsers by remember { mutableStateOf(false) }</span>
+<span class="nc" id="L108">    var showSoccerFields by remember { mutableStateOf(false) }</span>
+
+<span class="nc bnc" id="L110" title="All 8 branches missed.">    LaunchedEffect(Unit) { viewModel.loadAllUsersOnce() }</span>
+
+<span class="nc bnc" id="L112" title="All 10 branches missed.">    LaunchedEffect(selectedSoccerField?.id, selectDay) {</span>
+<span class="nc bnc" id="L113" title="All 4 branches missed.">        selectedSoccerField?.id?.let {</span>
+<span class="nc" id="L114">            viewModel.getListReserve(it, selectDay.dataTime)</span>
+<span class="nc" id="L115">            selectedHours = emptySet()</span>
+<span class="nc" id="L116">        }</span>
+<span class="nc" id="L117">    }</span>
+
+<span class="nc bnc" id="L119" title="All 4 branches missed.">    LaunchedEffect(success) {</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (success) {</span>
+<span class="nc" id="L121">            Toast.makeText(context, &quot;¡Reserva registrada con éxito!&quot;, Toast.LENGTH_SHORT).show()</span>
+<span class="nc" id="L122">            userName = &quot;&quot;</span>
+<span class="nc" id="L123">            soccerName = &quot;&quot;</span>
+<span class="nc" id="L124">            dni = &quot;&quot;</span>
+<span class="nc" id="L125">            userId = &quot;&quot;</span>
+<span class="nc" id="L126">            selectedSoccerField = null</span>
+<span class="nc" id="L127">            selectedHours = emptySet()</span>
+<span class="nc" id="L128">            onBack()</span>
+        }
+<span class="nc" id="L130">    }</span>
+
+<span class="nc bnc" id="L132" title="All 2 branches missed.">    LazyColumn(</span>
+<span class="nc" id="L133">        modifier = Modifier</span>
+<span class="nc" id="L134">            .fillMaxSize()</span>
+<span class="nc" id="L135">            .padding(16.dp),</span>
+<span class="nc" id="L136">        verticalArrangement = Arrangement.spacedBy(16.dp),</span>
+<span class="nc" id="L137">        horizontalAlignment = Alignment.CenterHorizontally</span>
+<span class="nc bnc" id="L138" title="All 8 branches missed.">    ) {</span>
+<span class="nc" id="L139">        item {</span>
+<span class="nc" id="L140">            Row(</span>
+<span class="nc" id="L141">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L142">                verticalAlignment = Alignment.CenterVertically</span>
+            ) {
+<span class="nc" id="L144">                IconButton(onClick = onBack) {</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">                    Icon(</span>
+<span class="nc" id="L146">                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,</span>
+<span class="nc" id="L147">                        contentDescription = &quot;Volver&quot;,</span>
+<span class="nc" id="L148">                        tint = PrimaryColor</span>
+                    )
+<span class="nc" id="L150">                }</span>
+<span class="nc" id="L151">                Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc" id="L152">                Column {</span>
+<span class="nc" id="L153">                    Text(</span>
+<span class="nc" id="L154">                        &quot;Crear Reserva Manual&quot;,</span>
+<span class="nc" id="L155">                        fontSize = 22.sp,</span>
+<span class="nc" id="L156">                        fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L157">                        color = PrimaryColor</span>
+                    )
+<span class="nc" id="L159">                    Text(</span>
+<span class="nc" id="L160">                        &quot;Registra reservas para usuarios o clientes presenciales&quot;,</span>
+<span class="nc" id="L161">                        fontSize = 13.sp,</span>
+<span class="nc" id="L162">                        color = Color.Gray</span>
+                    )
+<span class="nc" id="L164">                }</span>
+<span class="nc" id="L165">            }</span>
+<span class="nc" id="L166">        }</span>
+
+<span class="nc" id="L168">        item {</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">            ElevatedCard(</span>
+<span class="nc" id="L170">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L171">                shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L172">                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L173">                elevation = CardDefaults.cardElevation(4.dp)</span>
+<span class="nc" id="L174">            ) {</span>
+<span class="nc" id="L175">                Column(</span>
+<span class="nc" id="L176">                    modifier = Modifier</span>
+<span class="nc" id="L177">                        .fillMaxWidth()</span>
+<span class="nc" id="L178">                        .padding(16.dp),</span>
+<span class="nc" id="L179">                    verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                ) {
+<span class="nc" id="L181">                    UserSection(userExist, onToggle = { userExist = it })</span>
+
+<span class="nc bnc" id="L183" title="All 2 branches missed.">                    if (userExist) {</span>
+<span class="nc" id="L184">                        SearchField(</span>
+<span class="nc" id="L185">                            value = userName,</span>
+<span class="nc" id="L186">                            placeholder = &quot;Buscar usuario registrado&quot;,</span>
+<span class="nc" id="L187">                            onValueChange = {</span>
+<span class="nc" id="L188">                                userName = it</span>
+<span class="nc" id="L189">                                viewModel.filterUsers(it)</span>
+<span class="nc" id="L190">                                showUsers = true</span>
+<span class="nc" id="L191">                            },</span>
+<span class="nc" id="L192">                            onFocus = {</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">                                if (it) {</span>
+<span class="nc" id="L194">                                    showUsers = true</span>
+<span class="nc" id="L195">                                    viewModel.filterUsers(userName)</span>
+                                }
+<span class="nc" id="L197">                            },</span>
+<span class="nc" id="L198">                            onClean = {</span>
+<span class="nc" id="L199">                                showUsers = false</span>
+<span class="nc" id="L200">                                userName = &quot;&quot;</span>
+<span class="nc" id="L201">                                userId = &quot;&quot;</span>
+<span class="nc" id="L202">                            }</span>
+                        )
+<span class="nc bnc" id="L204" title="All 6 branches missed.">                        if (showUsers &amp;&amp; users.isNotEmpty()) {</span>
+<span class="nc" id="L205">                            ListItems(</span>
+<span class="nc" id="L206">                                items = users,</span>
+<span class="nc" id="L207">                                saveId = { userId = it },</span>
+<span class="nc" id="L208">                                saveName = { userName = it },</span>
+<span class="nc" id="L209">                                changeShow = { showUsers = it }</span>
+                            )
+<span class="nc" id="L211">                        }</span>
+                    } else {
+<span class="nc" id="L213">                        OutlinedTextField(</span>
+<span class="nc" id="L214">                            value = dni,</span>
+<span class="nc bnc" id="L215" title="All 4 branches missed.">                            onValueChange = { if (it.length &lt;= 8 &amp;&amp; it.all { c -&gt; c.isDigit() }) dni = it },</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">                            placeholder = { Text(&quot;Ingresar DNI del cliente (8 dígitos)&quot;) },</span>
+<span class="nc" id="L217">                            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L218">                            shape = RoundedCornerShape(12.dp),</span>
+<span class="nc" id="L219">                            singleLine = true</span>
+                        )
+                    }
+<span class="nc" id="L222">                }</span>
+<span class="nc" id="L223">            }</span>
+<span class="nc" id="L224">        }</span>
+
+<span class="nc" id="L226">        item {</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">            ElevatedCard(</span>
+<span class="nc" id="L228">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L229">                shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L230">                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L231">                elevation = CardDefaults.cardElevation(4.dp)</span>
+<span class="nc" id="L232">            ) {</span>
+<span class="nc" id="L233">                Column(</span>
+<span class="nc" id="L234">                    modifier = Modifier</span>
+<span class="nc" id="L235">                        .fillMaxWidth()</span>
+<span class="nc" id="L236">                        .padding(16.dp),</span>
+<span class="nc" id="L237">                    verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                ) {
+<span class="nc" id="L239">                    Text(&quot;Selección de Cancha&quot;, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.DarkGray)</span>
+<span class="nc" id="L240">                    SearchField(</span>
+<span class="nc" id="L241">                        value = soccerName,</span>
+<span class="nc" id="L242">                        placeholder = &quot;Buscar cancha disponible&quot;,</span>
+<span class="nc" id="L243">                        onValueChange = {</span>
+<span class="nc" id="L244">                            soccerName = it</span>
+<span class="nc" id="L245">                            viewModel.filterSoccerFields(it)</span>
+<span class="nc" id="L246">                            showSoccerFields = true</span>
+<span class="nc" id="L247">                        },</span>
+<span class="nc" id="L248">                        onFocus = {</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">                            if (it) {</span>
+<span class="nc" id="L250">                                showSoccerFields = true</span>
+<span class="nc" id="L251">                                viewModel.filterSoccerFields(soccerName)</span>
+                            }
+<span class="nc" id="L253">                        },</span>
+<span class="nc" id="L254">                        onClean = {</span>
+<span class="nc" id="L255">                            showSoccerFields = false</span>
+<span class="nc" id="L256">                            soccerName = &quot;&quot;</span>
+<span class="nc" id="L257">                            selectedSoccerField = null</span>
+<span class="nc" id="L258">                            selectedHours = emptySet()</span>
+<span class="nc" id="L259">                        }</span>
+                    )
+
+<span class="nc bnc" id="L262" title="All 6 branches missed.">                    if (showSoccerFields &amp;&amp; soccerFields.isNotEmpty()) {</span>
+<span class="nc" id="L263">                        ListItems(</span>
+<span class="nc" id="L264">                            items = soccerFields,</span>
+<span class="nc bnc" id="L265" title="All 4 branches missed.">                            saveId = { fieldId -&gt; selectedSoccerField = soccerFields.find { it.id == fieldId } },</span>
+<span class="nc" id="L266">                            saveName = { soccerName = it },</span>
+<span class="nc" id="L267">                            changeShow = { showSoccerFields = it }</span>
+                        )
+<span class="nc" id="L269">                    }</span>
+<span class="nc" id="L270">                }</span>
+<span class="nc" id="L271">            }</span>
+<span class="nc" id="L272">        }</span>
+
+<span class="nc bnc" id="L274" title="All 2 branches missed.">        selectedSoccerField?.let { field -&gt;</span>
+<span class="nc" id="L275">            item {</span>
+<span class="nc bnc" id="L276" title="All 2 branches missed.">                ElevatedCard(</span>
+<span class="nc" id="L277">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L278">                    shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L279">                    colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L280">                    elevation = CardDefaults.cardElevation(4.dp)</span>
+<span class="nc" id="L281">                ) {</span>
+<span class="nc" id="L282">                    Column(</span>
+<span class="nc" id="L283">                        modifier = Modifier</span>
+<span class="nc" id="L284">                            .fillMaxWidth()</span>
+<span class="nc" id="L285">                            .padding(16.dp),</span>
+<span class="nc" id="L286">                        verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+                    ) {
+<span class="nc" id="L288">                        Text(&quot;Fecha y Horario&quot;, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.DarkGray)</span>
+<span class="nc" id="L289">                        DayCarousel(</span>
+<span class="nc" id="L290">                            days = days,</span>
+<span class="nc" id="L291">                            select = select,</span>
+<span class="nc" id="L292">                            onDaySelect = { i, day -&gt;</span>
+<span class="nc" id="L293">                                select = i</span>
+<span class="nc" id="L294">                                selectDay = day</span>
+<span class="nc" id="L295">                            }</span>
+                        )
+
+<span class="nc" id="L298">                        Spacer(modifier = Modifier.height(4.dp))</span>
+
+<span class="nc" id="L300">                        Row(</span>
+<span class="nc" id="L301">                            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L302">                            horizontalArrangement = Arrangement.SpaceBetween,</span>
+<span class="nc" id="L303">                            verticalAlignment = Alignment.CenterVertically</span>
+                        ) {
+<span class="nc" id="L305">                            Text(&quot;Horas Disponibles&quot;, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Color.Gray)</span>
+
+<span class="nc" id="L307">                            Row(</span>
+<span class="nc" id="L308">                                horizontalArrangement = Arrangement.spacedBy(10.dp),</span>
+<span class="nc" id="L309">                                verticalAlignment = Alignment.CenterVertically</span>
+                            ) {
+<span class="nc" id="L311">                                LegendItem(color = PrimaryColor, label = &quot;Elegido&quot;)</span>
+<span class="nc" id="L312">                                LegendItem(color = Color.White, borderColor = PrimaryColor, label = &quot;Libre&quot;)</span>
+<span class="nc" id="L313">                                LegendItem(color = Color(0xFFEEEEEE), label = &quot;Ocupado&quot;)</span>
+<span class="nc" id="L314">                            }</span>
+<span class="nc" id="L315">                        }</span>
+
+<span class="nc" id="L317">                        LazyVerticalGrid(</span>
+<span class="nc" id="L318">                            columns = GridCells.Fixed(3),</span>
+<span class="nc" id="L319">                            modifier = Modifier</span>
+<span class="nc" id="L320">                                .fillMaxWidth()</span>
+<span class="nc" id="L321">                                .heightIn(max = 280.dp),</span>
+<span class="nc" id="L322">                            contentPadding = PaddingValues(4.dp),</span>
+<span class="nc" id="L323">                            verticalArrangement = Arrangement.spacedBy(8.dp),</span>
+<span class="nc" id="L324">                            horizontalArrangement = Arrangement.spacedBy(8.dp)</span>
+<span class="nc" id="L325">                        ) {</span>
+<span class="nc" id="L326">                            items(listHours) { hour -&gt;</span>
+                                val isReserved = hour in reservedHours
+                                ButtonHour(
+                                    value = hour,
+                                    onToggleHour = { value -&gt;
+<span class="nc" id="L331">                                        selectedHours =</span>
+<span class="nc bnc" id="L332" title="All 2 branches missed.">                                            if (value in selectedHours) selectedHours - value else selectedHours + value</span>
+<span class="nc" id="L333">                                    },</span>
+                                    selectHour = selectedHours,
+                                    isReserved = isReserved
+                                )
+                            }
+<span class="nc" id="L338">                        }</span>
+<span class="nc" id="L339">                    }</span>
+<span class="nc" id="L340">                }</span>
+<span class="nc" id="L341">            }</span>
+
+<span class="nc" id="L343">            item {</span>
+<span class="nc" id="L344">                total = field.priceHour * selectedHours.size</span>
+<span class="nc bnc" id="L345" title="All 2 branches missed.">                CardReserveDetail(</span>
+<span class="nc" id="L346">                    total = total,</span>
+<span class="nc" id="L347">                    dayOfWeek = selectDay,</span>
+<span class="nc" id="L348">                    selectedHours = selectedHours</span>
+                )
+<span class="nc" id="L350">            }</span>
+<span class="nc" id="L351">        }</span>
+
+<span class="nc" id="L353">        item {</span>
+<span class="nc bnc" id="L354" title="All 10 branches missed.">            val canReserve = (userExist &amp;&amp; userId.isNotBlank() || !userExist &amp;&amp; dni.length == 8) &amp;&amp;</span>
+<span class="nc bnc" id="L355" title="All 6 branches missed.">                    selectedSoccerField != null &amp;&amp; selectedHours.isNotEmpty()</span>
+<span class="nc" id="L356">            Column(</span>
+<span class="nc" id="L357">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L358">                verticalArrangement = Arrangement.spacedBy(10.dp)</span>
+            ) {
+<span class="nc" id="L360">                Button(</span>
+<span class="nc" id="L361">                    modifier = Modifier</span>
+<span class="nc" id="L362">                        .fillMaxWidth()</span>
+<span class="nc" id="L363">                        .height(50.dp),</span>
+<span class="nc" id="L364">                    shape = RoundedCornerShape(12.dp),</span>
+<span class="nc" id="L365">                    colors = ButtonDefaults.buttonColors(</span>
+<span class="nc" id="L366">                        containerColor = PrimaryColor,</span>
+<span class="nc" id="L367">                        disabledContainerColor = PrimaryColorDisable</span>
+                    ),
+<span class="nc" id="L369">                    onClick = {</span>
+<span class="nc" id="L370">                        val reserve = Reserve(</span>
+<span class="nc" id="L371">                            adminId = viewModel.getCurrentId(),</span>
+<span class="nc bnc" id="L372" title="All 2 branches missed.">                            userId = if (userExist) userId else &quot;&quot;,</span>
+<span class="nc bnc" id="L373" title="All 4 branches missed.">                            soccerFieldId = selectedSoccerField?.id ?: &quot;&quot;,</span>
+<span class="nc bnc" id="L374" title="All 4 branches missed.">                            placeId = selectedSoccerField?.placeId ?: &quot;&quot;,</span>
+<span class="nc" id="L375">                            date = selectDay.dataTime,</span>
+<span class="nc" id="L376">                            hours = sortHours(selectedHours.toList()),</span>
+<span class="nc" id="L377">                            total = total,</span>
+<span class="nc" id="L378">                            createAt = System.currentTimeMillis(),</span>
+<span class="nc" id="L379">                            status = &quot;pagado&quot;,</span>
+<span class="nc bnc" id="L380" title="All 2 branches missed.">                            dni = if (!userExist) dni else null</span>
+                        )
+<span class="nc" id="L382">                        viewModel.addReserve(reserve)</span>
+<span class="nc" id="L383">                    },</span>
+<span class="nc" id="L384">                    enabled = canReserve</span>
+<span class="nc" id="L385">                ) {</span>
+<span class="nc bnc" id="L386" title="All 2 branches missed.">                    Text(&quot;Confirmar y Reservar&quot;, fontSize = 16.sp, fontWeight = FontWeight.Bold)</span>
+<span class="nc" id="L387">                }</span>
+
+<span class="nc" id="L389">                OutlinedButton(</span>
+<span class="nc" id="L390">                    modifier = Modifier</span>
+<span class="nc" id="L391">                        .fillMaxWidth()</span>
+<span class="nc" id="L392">                        .height(50.dp),</span>
+<span class="nc" id="L393">                    shape = RoundedCornerShape(12.dp),</span>
+<span class="nc" id="L394">                    onClick = onBack</span>
+<span class="nc" id="L395">                ) {</span>
+<span class="nc bnc" id="L396" title="All 2 branches missed.">                    Text(&quot;Cancelar&quot;, fontSize = 15.sp)</span>
+<span class="nc" id="L397">                }</span>
+<span class="nc" id="L398">            }</span>
+
+<span class="nc bnc" id="L400" title="All 2 branches missed.">            if (error != null) {</span>
+<span class="nc" id="L401">                Text(&quot;Error: $error&quot;, color = Color.Red, modifier = Modifier.padding(top = 8.dp))</span>
+<span class="nc bnc" id="L402" title="All 2 branches missed.">            }</span>
+<span class="nc" id="L403">        }</span>
+<span class="nc" id="L404">    }</span>
+<span class="nc bnc" id="L405" title="All 2 branches missed.">}</span>
+
+@Composable
+<span class="nc bnc" id="L408" title="All 22 branches missed.">fun LegendItem(color: Color, borderColor: Color? = null, label: String) {</span>
+<span class="nc" id="L409">    Row(verticalAlignment = Alignment.CenterVertically) {</span>
+<span class="nc" id="L410">        Box(</span>
+<span class="nc" id="L411">            modifier = Modifier</span>
+<span class="nc" id="L412">                .size(10.dp)</span>
+<span class="nc" id="L413">                .background(color, CircleShape)</span>
+<span class="nc" id="L414">                .then(</span>
+<span class="nc bnc" id="L415" title="All 2 branches missed.">                    if (borderColor != null) Modifier.padding(1.dp)</span>
+<span class="nc" id="L416">                    else Modifier</span>
+                )
+        )
+<span class="nc" id="L419">        Spacer(modifier = Modifier.width(4.dp))</span>
+<span class="nc" id="L420">        Text(label, fontSize = 11.sp, color = Color.Gray)</span>
+<span class="nc" id="L421">    }</span>
+<span class="nc bnc" id="L422" title="All 2 branches missed.">}</span>
+
+@Composable
+<span class="nc bnc" id="L425" title="All 14 branches missed.">fun UserSection(userExist: Boolean, onToggle: (Boolean) -&gt; Unit) {</span>
+<span class="nc" id="L426">    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {</span>
+<span class="nc" id="L427">        Text(&quot;Tipo de Cliente&quot;, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.DarkGray)</span>
+<span class="nc" id="L428">        Row(</span>
+<span class="nc" id="L429">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L430">            verticalAlignment = Alignment.CenterVertically</span>
+        ) {
+<span class="nc" id="L432">            Text(&quot;¿Usuario registrado?&quot;, fontSize = 15.sp)</span>
+<span class="nc" id="L433">            Spacer(Modifier.weight(1f))</span>
+<span class="nc" id="L434">            Text(&quot;Sí&quot;)</span>
+<span class="nc bnc" id="L435" title="All 2 branches missed.">            RadioButton(selected = userExist, onClick = { onToggle(true) })</span>
+<span class="nc" id="L436">            Spacer(Modifier.width(8.dp))</span>
+<span class="nc" id="L437">            Text(&quot;No&quot;)</span>
+<span class="nc bnc" id="L438" title="All 4 branches missed.">            RadioButton(selected = !userExist, onClick = { onToggle(false) })</span>
+<span class="nc" id="L439">        }</span>
+<span class="nc" id="L440">        HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+<span class="nc" id="L441">    }</span>
+<span class="nc bnc" id="L442" title="All 2 branches missed.">}</span>
+
+@Composable
+<span class="nc" id="L445">fun SearchField(</span>
+    value: String, placeholder: String, onValueChange: (String) -&gt; Unit,
+    onFocus: (Boolean) -&gt; Unit, onClean: () -&gt; Unit,
+<span class="nc bnc" id="L448" title="All 26 branches missed.">) {</span>
+<span class="nc bnc" id="L449" title="All 2 branches missed.">    TextFieldEdit(</span>
+<span class="nc bnc" id="L450" title="All 4 branches missed.">        trailingIcon = { IconButton(onClick = { onClean() }) { Icon(Icons.Default.Clear, null) } },</span>
+<span class="nc" id="L451">        value = value,</span>
+<span class="nc" id="L452">        onValueChange = onValueChange,</span>
+<span class="nc" id="L453">        placeholder = placeholder,</span>
+<span class="nc" id="L454">        modifier = Modifier</span>
+<span class="nc" id="L455">            .fillMaxWidth()</span>
+<span class="nc bnc" id="L456" title="All 2 branches missed.">            .onFocusChanged { onFocus(it.isFocused) }</span>
+    )
+<span class="nc bnc" id="L458" title="All 2 branches missed.">}</span>
+
+@Composable
+<span class="nc" id="L461">fun &lt;T&gt; ListItems(</span>
+<span class="nc bnc" id="L462" title="All 2 branches missed.">    items: List&lt;T&gt;, modifier: Modifier = Modifier,</span>
+    saveId: (String) -&gt; Unit, saveName: (String) -&gt; Unit, changeShow: (Boolean) -&gt; Unit
+<span class="nc bnc" id="L464" title="All 30 branches missed.">) {</span>
+<span class="nc bnc" id="L465" title="All 2 branches missed.">    LazyColumn(</span>
+<span class="nc" id="L466">        modifier = modifier</span>
+<span class="nc" id="L467">            .fillMaxWidth()</span>
+<span class="nc" id="L468">            .heightIn(max = 180.dp)</span>
+<span class="nc" id="L469">            .padding(vertical = 4.dp)</span>
+<span class="nc bnc" id="L470" title="All 12 branches missed.">    ) {</span>
+<span class="nc" id="L471">        items(items) { item -&gt;</span>
+            val (id, name) = when (item) {
+                is SoccerField -&gt; item.id to item.name
+                is User -&gt; item.id to item.userName
+                else -&gt; &quot;&quot; to &quot;&quot;
+            }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable {
+<span class="nc" id="L481">                        saveName(name)</span>
+<span class="nc" id="L482">                        saveId(id)</span>
+<span class="nc" id="L483">                        changeShow(false)</span>
+<span class="nc" id="L484">                    },</span>
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = if (item is SoccerField) Icons.Default.SportsSoccer else Icons.Default.Person,
+                    contentDescription = null,
+                    tint = PrimaryColor,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+                Text(
+                    text = name,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(12.dp)
+                )
+            }
+        }
+<span class="nc" id="L502">    }</span>
+<span class="nc bnc" id="L503" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginView.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.login</a> &gt; <span class="el_source">LoginView.kt</span></div><h1>LoginView.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.login
+
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
+import com.example.appfulbo.data.repository.fireBase.TypeUser
+import com.example.appfulbo.ui.components.TextFieldEdit
+import com.example.appfulbo.ui.components.TypeText
+import com.example.appfulbo.ui.states.UserState
+import com.example.appfulbo.ui.theme.PrimaryColor
+import com.example.appfulbo.ui.theme.SecondaryColor
+
+@Composable
+<span class="nc bnc" id="L60" title="All 4 branches missed.">fun LoginView(</span>
+<span class="nc" id="L61">    viewModel: LoginViewModel = hiltViewModel(),</span>
+    toAdminHome: () -&gt; Unit,
+    toUserHome: () -&gt; Unit,
+    toRegister: () -&gt; Unit,
+    toPassword: () -&gt; Unit
+<span class="nc bnc" id="L66" title="All 34 branches missed.">) {</span>
+<span class="nc" id="L67">    val userState by viewModel.userState.collectAsState()</span>
+<span class="nc" id="L68">    val email by viewModel.email.collectAsState()</span>
+<span class="nc" id="L69">    val password by viewModel.password.collectAsState()</span>
+<span class="nc" id="L70">    val errores by viewModel.errores.collectAsState()</span>
+<span class="nc" id="L71">    var isVisible by remember { mutableStateOf(false) }</span>
+<span class="nc" id="L72">    val context = LocalContext.current</span>
+
+<span class="nc bnc" id="L74" title="All 8 branches missed.">    LaunchedEffect(userState) {</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">        if (userState is UserState.Error) {</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">            if (viewModel.verifiqueDataInput()) {</span>
+<span class="nc" id="L77">                Toast.makeText(context, &quot;Credenciales incorrectas&quot;, Toast.LENGTH_SHORT).show()</span>
+            }
+        }
+<span class="nc" id="L80">    }</span>
+
+<span class="nc" id="L82">    Column(</span>
+<span class="nc" id="L83">        modifier = Modifier</span>
+<span class="nc" id="L84">            .fillMaxSize()</span>
+<span class="nc" id="L85">            .background(PrimaryColor)</span>
+<span class="nc" id="L86">            .padding(24.dp)</span>
+<span class="nc" id="L87">            .verticalScroll(rememberScrollState()),</span>
+<span class="nc" id="L88">        horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="nc" id="L89">        verticalArrangement = Arrangement.Center</span>
+    ) {
+<span class="nc" id="L91">        AsyncImage(</span>
+<span class="nc" id="L92">            model = &quot;https://cdn-icons-png.freepik.com/256/10574/10574160.png&quot;,</span>
+<span class="nc" id="L93">            contentDescription = &quot;Logo futbol&quot;,</span>
+<span class="nc" id="L94">            modifier = Modifier</span>
+<span class="nc" id="L95">                .height(96.dp)</span>
+<span class="nc" id="L96">                .padding(bottom = 8.dp),</span>
+<span class="nc" id="L97">            contentScale = ContentScale.Fit</span>
+        )
+
+<span class="nc" id="L100">        Text(</span>
+<span class="nc" id="L101">            text = &quot;FÚTBOL APP&quot;,</span>
+<span class="nc" id="L102">            fontSize = 32.sp,</span>
+<span class="nc" id="L103">            fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L104">            color = Color.White</span>
+        )
+<span class="nc" id="L106">        Text(</span>
+<span class="nc" id="L107">            text = &quot;Reserva tu cancha favorita en segundos&quot;,</span>
+<span class="nc" id="L108">            fontSize = 14.sp,</span>
+<span class="nc" id="L109">            color = Color.White.copy(alpha = 0.85f)</span>
+        )
+
+<span class="nc" id="L112">        Spacer(modifier = Modifier.height(24.dp))</span>
+
+<span class="nc" id="L114">        ElevatedCard(</span>
+<span class="nc" id="L115">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L116">            elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),</span>
+<span class="nc" id="L117">            shape = RoundedCornerShape(24.dp),</span>
+<span class="nc" id="L118">            colors = CardDefaults.cardColors(containerColor = Color.White)</span>
+<span class="nc" id="L119">        ) {</span>
+<span class="nc" id="L120">            Column(</span>
+<span class="nc" id="L121">                modifier = Modifier</span>
+<span class="nc" id="L122">                    .fillMaxWidth()</span>
+<span class="nc" id="L123">                    .padding(24.dp),</span>
+<span class="nc" id="L124">                verticalArrangement = Arrangement.spacedBy(14.dp)</span>
+            ) {
+<span class="nc" id="L126">                Text(</span>
+<span class="nc" id="L127">                    &quot;Iniciar Sesión&quot;,</span>
+<span class="nc" id="L128">                    fontSize = 20.sp,</span>
+<span class="nc" id="L129">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L130">                    color = PrimaryColor,</span>
+<span class="nc" id="L131">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L132">                    textAlign = TextAlign.Center</span>
+                )
+
+<span class="nc" id="L135">                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L137">                Text(&quot;Correo Electrónico&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L138">                TextFieldEdit(</span>
+<span class="nc" id="L139">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L140">                    value = email,</span>
+<span class="nc" id="L141">                    placeholder = &quot;ejemplo@correo.com&quot;,</span>
+<span class="nc bnc" id="L142" title="All 2 branches missed.">                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = PrimaryColor) },</span>
+<span class="nc" id="L143">                    onValueChange = viewModel::changeEmail,</span>
+<span class="nc bnc" id="L144" title="All 4 branches missed.">                    supportingText = { errores[&quot;email&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                )
+
+<span class="nc" id="L147">                Text(&quot;Contraseña&quot;, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.DarkGray)</span>
+<span class="nc" id="L148">                TextFieldEdit(</span>
+<span class="nc" id="L149">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L150">                    value = password,</span>
+<span class="nc" id="L151">                    placeholder = &quot;••••••••&quot;,</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = PrimaryColor) },</span>
+<span class="nc bnc" id="L153" title="All 2 branches missed.">                    typeText = if (isVisible) TypeText.TEXT else TypeText.PASSWORD,</span>
+<span class="nc" id="L154">                    onValueChange = viewModel::changePassword,</span>
+<span class="nc" id="L155">                    trailingIcon = {</span>
+<span class="nc bnc" id="L156" title="All 4 branches missed.">                        IconButton(onClick = { isVisible = !isVisible }) {</span>
+<span class="nc bnc" id="L157" title="All 2 branches missed.">                            Icon(</span>
+<span class="nc bnc" id="L158" title="All 2 branches missed.">                                imageVector = if (isVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,</span>
+<span class="nc" id="L159">                                contentDescription = null,</span>
+<span class="nc" id="L160">                                tint = SecondaryColor</span>
+                            )
+<span class="nc" id="L162">                        }</span>
+<span class="nc" id="L163">                    },</span>
+<span class="nc bnc" id="L164" title="All 4 branches missed.">                    supportingText = { errores[&quot;password&quot;]?.let { Text(it, color = Color.Red, fontSize = 12.sp) } }</span>
+                )
+
+<span class="nc" id="L167">                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {</span>
+<span class="nc" id="L168">                    TextButton(onClick = toPassword) {</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">                        Text(</span>
+<span class="nc" id="L170">                            text = &quot;¿Olvidaste tu contraseña?&quot;,</span>
+<span class="nc" id="L171">                            textAlign = TextAlign.End,</span>
+<span class="nc" id="L172">                            color = SecondaryColor,</span>
+<span class="nc" id="L173">                            fontSize = 13.sp,</span>
+<span class="nc" id="L174">                            fontWeight = FontWeight.Medium</span>
+                        )
+<span class="nc" id="L176">                    }</span>
+<span class="nc" id="L177">                }</span>
+
+<span class="nc" id="L179">                Button(</span>
+<span class="nc" id="L180">                    modifier = Modifier</span>
+<span class="nc" id="L181">                        .fillMaxWidth()</span>
+<span class="nc" id="L182">                        .height(50.dp),</span>
+<span class="nc" id="L183">                    shape = RoundedCornerShape(12.dp),</span>
+<span class="nc" id="L184">                    colors = ButtonDefaults.buttonColors(containerColor = SecondaryColor),</span>
+<span class="nc" id="L185">                    onClick = {</span>
+<span class="nc" id="L186">                        viewModel.loginUser(email, password) { isAdmin -&gt;</span>
+<span class="nc bnc" id="L187" title="All 3 branches missed.">                            when (isAdmin) {</span>
+                                TypeUser.NEW_USER -&gt; {}
+<span class="nc" id="L189">                                TypeUser.USER -&gt; toUserHome()</span>
+<span class="nc" id="L190">                                TypeUser.ADMIN -&gt; toAdminHome()</span>
+                            }
+<span class="nc" id="L192">                        }</span>
+<span class="nc" id="L193">                    },</span>
+<span class="nc bnc" id="L194" title="All 2 branches missed.">                    enabled = userState != UserState.Loading</span>
+<span class="nc" id="L195">                ) {</span>
+<span class="nc bnc" id="L196" title="All 2 branches missed.">                    if (userState == UserState.Loading) {</span>
+<span class="nc" id="L197">                        CircularProgressIndicator(color = Color.White, modifier = Modifier.size(22.dp))</span>
+<span class="nc bnc" id="L198" title="All 2 branches missed.">                    } else {</span>
+<span class="nc" id="L199">                        Row(verticalAlignment = Alignment.CenterVertically) {</span>
+<span class="nc" id="L200">                            Text(&quot;Ingresar&quot;, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)</span>
+<span class="nc" id="L201">                            Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc" id="L202">                            Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))</span>
+<span class="nc" id="L203">                        }</span>
+                    }
+<span class="nc" id="L205">                }</span>
+
+<span class="nc" id="L207">                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f), modifier = Modifier.padding(top = 4.dp))</span>
+
+<span class="nc" id="L209">                Row(</span>
+<span class="nc" id="L210">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L211">                    horizontalArrangement = Arrangement.Center,</span>
+<span class="nc" id="L212">                    verticalAlignment = Alignment.CenterVertically</span>
+                ) {
+<span class="nc" id="L214">                    Text(&quot;¿Aún no tienes una cuenta?&quot;, fontSize = 14.sp, color = Color.Gray)</span>
+<span class="nc" id="L215">                    TextButton(onClick = toRegister) {</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">                        Text(&quot;Regístrate aquí&quot;, color = SecondaryColor, fontWeight = FontWeight.Bold)</span>
+<span class="nc" id="L217">                    }</span>
+<span class="nc" id="L218">                }</span>
+<span class="nc" id="L219">            }</span>
+<span class="nc" id="L220">        }</span>
+<span class="nc" id="L221">    }</span>
+<span class="nc bnc" id="L222" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

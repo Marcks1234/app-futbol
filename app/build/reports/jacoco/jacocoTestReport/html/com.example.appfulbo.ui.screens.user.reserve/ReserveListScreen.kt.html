@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReserveListScreen.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.user.reserve</a> &gt; <span class="el_source">ReserveListScreen.kt</span></div><h1>ReserveListScreen.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.user.reserve
+
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.EventNote
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.appfulbo.ui.components.UserCardReserve
+import com.example.appfulbo.utils.isDatePast
+import com.example.appfulbo.ui.screens.admin.reserve.ReserveListViewModel
+import com.example.appfulbo.ui.theme.PrimaryColor
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+@OptIn(ExperimentalMaterial3Api::class)
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+<span class="nc bnc" id="L62" title="All 22 branches missed.">fun ReserveListScreen(viewModel: ReserveListViewModel = hiltViewModel()) {</span>
+<span class="nc" id="L63">    val reserves by viewModel.detailReserves.collectAsState()</span>
+<span class="nc" id="L64">    val formatterDate = DateTimeFormatter.ofPattern(&quot;dd/MM/yyyy&quot;, Locale(&quot;es&quot;, &quot;PE&quot;))</span>
+<span class="nc" id="L65">    val currentDate = Instant.now().atZone(ZoneId.of(&quot;America/Lima&quot;)).format(formatterDate)</span>
+
+<span class="nc" id="L67">    var searchQuery by remember { mutableStateOf(&quot;&quot;) }</span>
+<span class="nc" id="L68">    var selectedDate by remember { mutableStateOf(&quot;&quot;) }</span>
+<span class="nc" id="L69">    var showDate by remember { mutableStateOf(false) }</span>
+<span class="nc" id="L70">    val datePickerState = rememberDatePickerState()</span>
+
+<span class="nc" id="L72">    val filtered = remember(reserves, searchQuery, selectedDate) {</span>
+<span class="nc" id="L73">        viewModel.filterReserves(searchQuery, selectedDate)</span>
+    }
+
+<span class="nc bnc" id="L76" title="All 8 branches missed.">    LaunchedEffect(Unit) {</span>
+<span class="nc" id="L77">        viewModel.getReserveDetail()</span>
+<span class="nc" id="L78">        selectedDate = &quot;&quot;</span>
+<span class="nc" id="L79">    }</span>
+
+<span class="nc bnc" id="L81" title="All 2 branches missed.">    LaunchedEffect(datePickerState.selectedDateMillis) {</span>
+<span class="nc bnc" id="L82" title="All 2 branches missed.">        datePickerState.selectedDateMillis?.let {</span>
+<span class="nc" id="L83">            selectedDate = Instant.ofEpochMilli(it).atZone(ZoneId.of(&quot;UTC&quot;)).toLocalDate()</span>
+<span class="nc" id="L84">                .format(formatterDate)</span>
+<span class="nc" id="L85">        }</span>
+<span class="nc" id="L86">    }</span>
+
+<span class="nc bnc" id="L88" title="All 2 branches missed.">    if (showDate) {</span>
+<span class="nc" id="L89">        DatePickerDialog(</span>
+<span class="nc" id="L90">            onDismissRequest = { showDate = false },</span>
+<span class="nc" id="L91">            confirmButton = {</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">                Button(</span>
+<span class="nc" id="L93">                    onClick = { showDate = false },</span>
+<span class="nc" id="L94">                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryColor)</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">                ) { Text(&quot;Confirmar&quot;) }</span>
+<span class="nc" id="L96">            },</span>
+<span class="nc bnc" id="L97" title="All 4 branches missed.">            dismissButton = { OutlinedButton(onClick = { showDate = false }) { Text(&quot;Cancelar&quot;) } }</span>
+<span class="nc" id="L98">        ) {</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">            DatePicker(state = datePickerState)</span>
+<span class="nc" id="L100">        }</span>
+<span class="nc" id="L101">    }</span>
+
+<span class="nc" id="L103">    Column(</span>
+<span class="nc" id="L104">        Modifier</span>
+<span class="nc" id="L105">            .fillMaxSize()</span>
+<span class="nc" id="L106">            .padding(16.dp),</span>
+<span class="nc" id="L107">        verticalArrangement = Arrangement.spacedBy(14.dp)</span>
+    ) {
+<span class="nc" id="L109">        Row(</span>
+<span class="nc" id="L110">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L111">            horizontalArrangement = Arrangement.SpaceBetween,</span>
+<span class="nc" id="L112">            verticalAlignment = Alignment.CenterVertically</span>
+        ) {
+<span class="nc" id="L114">            Column {</span>
+<span class="nc" id="L115">                Text(</span>
+<span class="nc" id="L116">                    &quot;Mis Reservas&quot;,</span>
+<span class="nc" id="L117">                    fontSize = 24.sp,</span>
+<span class="nc" id="L118">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L119">                    color = PrimaryColor</span>
+                )
+<span class="nc" id="L121">                Text(</span>
+<span class="nc" id="L122">                    &quot;Hoy es $currentDate&quot;,</span>
+<span class="nc" id="L123">                    fontSize = 13.sp,</span>
+<span class="nc" id="L124">                    color = Color.Gray</span>
+                )
+<span class="nc" id="L126">            }</span>
+
+<span class="nc" id="L128">            Surface(</span>
+<span class="nc" id="L129">                color = PrimaryColor.copy(alpha = 0.1f),</span>
+<span class="nc" id="L130">                shape = RoundedCornerShape(12.dp)</span>
+<span class="nc" id="L131">            ) {</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">                Text(</span>
+<span class="nc" id="L133">                    text = &quot;${filtered.size} Reservas&quot;,</span>
+<span class="nc" id="L134">                    fontSize = 14.sp,</span>
+<span class="nc" id="L135">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L136">                    color = PrimaryColor,</span>
+<span class="nc" id="L137">                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)</span>
+                )
+<span class="nc" id="L139">            }</span>
+<span class="nc" id="L140">        }</span>
+
+<span class="nc" id="L142">        SearchAndDateFilter(</span>
+<span class="nc" id="L143">            query = searchQuery,</span>
+<span class="nc" id="L144">            onQueryChange = { searchQuery = it },</span>
+<span class="nc" id="L145">            onDateClick = { showDate = true },</span>
+<span class="nc" id="L146">            onClearDate = {</span>
+<span class="nc" id="L147">                selectedDate = &quot;&quot;</span>
+<span class="nc" id="L148">                datePickerState.selectedDateMillis = null</span>
+<span class="nc" id="L149">            },</span>
+<span class="nc bnc" id="L150" title="All 2 branches missed.">            showClear = selectedDate.isNotEmpty()</span>
+        )
+
+<span class="nc bnc" id="L153" title="All 4 branches missed.">        if (selectedDate.isNotEmpty()) {</span>
+<span class="nc" id="L154">            Surface(</span>
+<span class="nc" id="L155">                color = Color(0xFFE3F2FD),</span>
+<span class="nc" id="L156">                shape = RoundedCornerShape(10.dp),</span>
+<span class="nc" id="L157">                modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L158">            ) {</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">                Text(</span>
+<span class="nc" id="L160">                    text = &quot;Filtrando por fecha: $selectedDate&quot;,</span>
+<span class="nc" id="L161">                    fontSize = 13.sp,</span>
+<span class="nc" id="L162">                    fontWeight = FontWeight.SemiBold,</span>
+<span class="nc" id="L163">                    color = Color(0xFF1565C0),</span>
+<span class="nc" id="L164">                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)</span>
+                )
+<span class="nc" id="L166">            }</span>
+<span class="nc" id="L167">        }</span>
+
+<span class="nc bnc" id="L169" title="All 2 branches missed.">        if (filtered.isEmpty()) {</span>
+<span class="nc" id="L170">            ElevatedCard(</span>
+<span class="nc" id="L171">                modifier = Modifier</span>
+<span class="nc" id="L172">                    .fillMaxWidth()</span>
+<span class="nc" id="L173">                    .padding(vertical = 32.dp),</span>
+<span class="nc" id="L174">                shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L175">                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L176">                elevation = CardDefaults.cardElevation(4.dp)</span>
+<span class="nc" id="L177">            ) {</span>
+<span class="nc" id="L178">                Column(</span>
+<span class="nc" id="L179">                    modifier = Modifier</span>
+<span class="nc" id="L180">                        .fillMaxWidth()</span>
+<span class="nc" id="L181">                        .padding(24.dp),</span>
+<span class="nc" id="L182">                    horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="nc" id="L183">                    verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+                ) {
+<span class="nc" id="L185">                    Icon(</span>
+<span class="nc" id="L186">                        imageVector = Icons.AutoMirrored.Filled.EventNote,</span>
+<span class="nc" id="L187">                        contentDescription = null,</span>
+<span class="nc" id="L188">                        tint = PrimaryColor,</span>
+<span class="nc" id="L189">                        modifier = Modifier.size(64.dp)</span>
+                    )
+<span class="nc" id="L191">                    Text(</span>
+<span class="nc" id="L192">                        text = &quot;No tienes reservas registradas&quot;,</span>
+<span class="nc" id="L193">                        fontSize = 18.sp,</span>
+<span class="nc" id="L194">                        fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L195">                        color = Color.DarkGray</span>
+                    )
+<span class="nc" id="L197">                    Text(</span>
+<span class="nc" id="L198">                        text = &quot;Explora los locales disponibles y reserva tu cancha favorita.&quot;,</span>
+<span class="nc" id="L199">                        fontSize = 14.sp,</span>
+<span class="nc" id="L200">                        color = Color.Gray</span>
+                    )
+<span class="nc" id="L202">                }</span>
+<span class="nc" id="L203">            }</span>
+<span class="nc" id="L204">        } else {</span>
+<span class="nc" id="L205">            LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {</span>
+<span class="nc" id="L206">                items(filtered) { item -&gt;</span>
+                    val isPast = isDatePast(item.reserva.date)
+                    UserCardReserve(it = item, isPast = isPast)
+                }
+<span class="nc" id="L210">            }</span>
+        }
+<span class="nc" id="L212">    }</span>
+<span class="nc bnc" id="L213" title="All 2 branches missed.">}</span>
+
+@Composable
+<span class="nc" id="L216">fun SearchAndDateFilter(</span>
+    query: String,
+    onQueryChange: (String) -&gt; Unit,
+    onDateClick: () -&gt; Unit,
+    onClearDate: () -&gt; Unit,
+    showClear: Boolean
+<span class="nc bnc" id="L222" title="All 26 branches missed.">) {</span>
+<span class="nc" id="L223">    Row(</span>
+<span class="nc" id="L224">        verticalAlignment = Alignment.CenterVertically,</span>
+<span class="nc" id="L225">        modifier = Modifier.fillMaxWidth()</span>
+    ) {
+<span class="nc" id="L227">        OutlinedTextField(</span>
+<span class="nc" id="L228">            value = query,</span>
+<span class="nc" id="L229">            onValueChange = onQueryChange,</span>
+<span class="nc bnc" id="L230" title="All 2 branches missed.">            placeholder = { Text(&quot;Buscar por cancha...&quot;) },</span>
+<span class="nc bnc" id="L231" title="All 2 branches missed.">            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = PrimaryColor) },</span>
+<span class="nc" id="L232">            singleLine = true,</span>
+<span class="nc" id="L233">            shape = RoundedCornerShape(14.dp),</span>
+<span class="nc" id="L234">            modifier = Modifier.weight(1f)</span>
+        )
+
+<span class="nc" id="L237">        Spacer(modifier = Modifier.width(8.dp))</span>
+
+<span class="nc" id="L239">        IconButton(onClick = onDateClick) {</span>
+<span class="nc bnc" id="L240" title="All 2 branches missed.">            Icon(Icons.Default.CalendarMonth, contentDescription = &quot;Filtrar por Fecha&quot;, tint = PrimaryColor)</span>
+<span class="nc" id="L241">        }</span>
+
+<span class="nc bnc" id="L243" title="All 2 branches missed.">        if (showClear) {</span>
+<span class="nc" id="L244">            IconButton(onClick = onClearDate) {</span>
+<span class="nc bnc" id="L245" title="All 2 branches missed.">                Icon(Icons.Default.Clear, contentDescription = &quot;Limpiar Fecha&quot;, tint = Color.Red)</span>
+<span class="nc" id="L246">            }</span>
+<span class="nc" id="L247">        }</span>
+<span class="nc" id="L248">    }</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

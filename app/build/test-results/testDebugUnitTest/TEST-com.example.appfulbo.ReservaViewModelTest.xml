@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appfulbo.ReservaViewModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:26:50.727Z" hostname="ASUS_MARRCO" time="7.926">
+  <properties/>
+  <testcase name="CP-NF02 test de escalabilidad de filtrado en memoria rinde en menos de 250 ms" classname="com.example.appfulbo.ReservaViewModelTest" time="5.226"/>
+  <testcase name="confirmarReserva rechaza horas vacias u horario invalido o guardado fallido" classname="com.example.appfulbo.ReservaViewModelTest" time="2.58"/>
+  <testcase name="crearReservaManual rechaza contacto vacio" classname="com.example.appfulbo.ReservaViewModelTest" time="0.009"/>
+  <testcase name="crearReservaManual usuario registrado registra con ID de usuario" classname="com.example.appfulbo.ReservaViewModelTest" time="0.026"/>
+  <testcase name="transiciones de estado validas e invalidas" classname="com.example.appfulbo.ReservaViewModelTest" time="0.001"/>
+  <testcase name="confirmarReserva calcula monto total correctamente y guarda reserva" classname="com.example.appfulbo.ReservaViewModelTest" time="0.064"/>
+  <testcase name="crearReservaManual presencial registra con prefijo PRESENCIAL" classname="com.example.appfulbo.ReservaViewModelTest" time="0.017"/>
+  <system-out><![CDATA[CP-NF02 Tiempo de escalabilidad medido: 6 ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

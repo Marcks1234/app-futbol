@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LocalValidator.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.domain</a> &gt; <span class="el_source">LocalValidator.kt</span></div><h1>LocalValidator.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.domain
+
+<span class="fc" id="L3">class LocalValidator {</span>
+
+    fun validarCoordenadas(latitud: Double, longitud: Double): Boolean {
+<span class="fc bfc" id="L6" title="All 12 branches covered.">        return latitud in MIN_LATITUD..MAX_LATITUD &amp;&amp; longitud in MIN_LONGITUD..MAX_LONGITUD</span>
+    }
+
+    fun validarHorariosAtencion(horaApertura: Int, horaCierre: Int): Boolean {
+<span class="pc bpc" id="L10" title="1 of 8 branches missed.">        if (horaApertura &lt; 0 || horaApertura &gt; 23 || horaCierre &lt; 0 || horaCierre &gt; 24) {</span>
+<span class="fc" id="L11">            return false</span>
+        }
+<span class="fc bfc" id="L13" title="All 2 branches covered.">        return horaApertura &lt; horaCierre</span>
+    }
+
+    fun validarCorreo(correo: String): Boolean {
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        if (correo.isBlank()) return false</span>
+<span class="fc" id="L18">        val regex = Regex(&quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;)</span>
+<span class="fc" id="L19">        return regex.matches(correo)</span>
+    }
+
+    fun validarTelefono(telefono: String): Boolean {
+<span class="fc" id="L23">        val regex = Regex(&quot;^\\d{9}$&quot;)</span>
+<span class="fc" id="L24">        return regex.matches(telefono)</span>
+    }
+
+    fun validarContrasenas(contrasena: String, confirmacion: String): Boolean {
+<span class="fc bfc" id="L28" title="All 4 branches covered.">        if (contrasena.isEmpty()) return false</span>
+<span class="fc" id="L29">        return contrasena == confirmacion</span>
+    }
+
+    fun validarUsuarioYLocal(
+        correo: String,
+        telefono: String,
+        pass: String,
+        passConfirm: String,
+        latitud: Double,
+        longitud: Double,
+        horaApertura: Int,
+        horaCierre: Int
+    ): Boolean {
+<span class="fc" id="L42">        return try {</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">            validarCorreo(correo) &amp;&amp;</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">                    validarTelefono(telefono) &amp;&amp;</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">                    validarContrasenas(pass, passConfirm) &amp;&amp;</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">                    validarCoordenadas(latitud, longitud) &amp;&amp;</span>
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">                    validarHorariosAtencion(horaApertura, horaCierre)</span>
+<span class="nc" id="L48">        } catch (_: Exception) {</span>
+<span class="pc" id="L49">            false</span>
+        }
+    }
+
+    companion object {
+        const val MIN_LATITUD = -90.0
+        const val MAX_LATITUD = 90.0
+        const val MIN_LONGITUD = -180.0
+        const val MAX_LONGITUD = 180.0
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

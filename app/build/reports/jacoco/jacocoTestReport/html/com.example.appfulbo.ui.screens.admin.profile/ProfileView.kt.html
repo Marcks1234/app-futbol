@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProfileView.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.admin.profile</a> &gt; <span class="el_source">ProfileView.kt</span></div><h1>ProfileView.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.admin.profile
+
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts.GetContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.VerifiedUser
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
+import com.example.appfulbo.ui.theme.PrimaryColor
+
+@Composable
+<span class="nc bnc" id="L60" title="All 28 branches missed.">fun ProfileAdminView(viewModel: ProfileViewModel = hiltViewModel(), toLogin: () -&gt; Unit = {}) {</span>
+<span class="nc" id="L61">    val user by viewModel.user.collectAsState()</span>
+<span class="nc" id="L62">    var selectedImageUri by remember { mutableStateOf&lt;Uri?&gt;(null) }</span>
+
+<span class="nc bnc" id="L64" title="All 6 branches missed.">    val imagePickerLauncher = rememberLauncherForActivityResult(GetContent()) { uri -&gt;</span>
+<span class="nc bnc" id="L65" title="All 2 branches missed.">        if (uri != null) {</span>
+<span class="nc" id="L66">            selectedImageUri = uri</span>
+<span class="nc" id="L67">            viewModel.updateProfileImage(uri)</span>
+        }
+<span class="nc" id="L69">    }</span>
+
+<span class="nc" id="L71">    Column(</span>
+<span class="nc" id="L72">        modifier = Modifier</span>
+<span class="nc" id="L73">            .fillMaxSize()</span>
+<span class="nc" id="L74">            .verticalScroll(rememberScrollState())</span>
+<span class="nc" id="L75">            .padding(16.dp),</span>
+<span class="nc" id="L76">        horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="nc" id="L77">        verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+    ) {
+<span class="nc" id="L79">        Text(</span>
+<span class="nc" id="L80">            &quot;Mi Perfil&quot;,</span>
+<span class="nc" id="L81">            fontSize = 24.sp,</span>
+<span class="nc" id="L82">            fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L83">            color = PrimaryColor,</span>
+<span class="nc" id="L84">            modifier = Modifier.padding(top = 8.dp)</span>
+        )
+
+<span class="nc" id="L87">        Box(</span>
+<span class="nc" id="L88">            modifier = Modifier</span>
+<span class="nc" id="L89">                .padding(top = 8.dp)</span>
+<span class="nc" id="L90">                .clickable { imagePickerLauncher.launch(&quot;image/*&quot;) },</span>
+<span class="nc" id="L91">            contentAlignment = Alignment.BottomEnd</span>
+        ) {
+<span class="nc" id="L93">            AsyncImage(</span>
+<span class="nc" id="L94">                modifier = Modifier</span>
+<span class="nc" id="L95">                    .size(120.dp)</span>
+<span class="nc" id="L96">                    .clip(CircleShape)</span>
+<span class="nc" id="L97">                    .border(3.dp, PrimaryColor, CircleShape),</span>
+<span class="nc bnc" id="L98" title="All 6 branches missed.">                model = if (!user.profileImageURL.isNullOrEmpty()) user.profileImageURL</span>
+<span class="nc" id="L99">                else &quot;https://cdn-icons-png.flaticon.com/512/149/149071.png&quot;,</span>
+<span class="nc" id="L100">                contentDescription = &quot;Foto de Perfil&quot;,</span>
+<span class="nc" id="L101">                contentScale = ContentScale.Crop</span>
+            )
+
+<span class="nc" id="L104">            Surface(</span>
+<span class="nc" id="L105">                color = PrimaryColor,</span>
+<span class="nc" id="L106">                shape = CircleShape,</span>
+<span class="nc" id="L107">                shadowElevation = 4.dp,</span>
+<span class="nc" id="L108">                modifier = Modifier.size(36.dp)</span>
+<span class="nc" id="L109">            ) {</span>
+<span class="nc" id="L110">                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {</span>
+<span class="nc" id="L111">                    Icon(</span>
+<span class="nc" id="L112">                        imageVector = Icons.Default.CameraAlt,</span>
+<span class="nc" id="L113">                        contentDescription = &quot;Cambiar Foto&quot;,</span>
+<span class="nc" id="L114">                        tint = Color.White,</span>
+<span class="nc" id="L115">                        modifier = Modifier.size(20.dp)</span>
+                    )
+<span class="nc" id="L117">                }</span>
+<span class="nc" id="L118">            }</span>
+<span class="nc" id="L119">        }</span>
+
+<span class="nc" id="L121">        Column(horizontalAlignment = Alignment.CenterHorizontally) {</span>
+<span class="nc" id="L122">            Text(</span>
+<span class="nc bnc" id="L123" title="All 2 branches missed.">                text = &quot;${user.firstNames} ${user.lastNames}&quot;.ifBlank { &quot;Usuario Fulbo&quot; },</span>
+<span class="nc" id="L124">                fontSize = 20.sp,</span>
+<span class="nc" id="L125">                fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L126">                color = Color.DarkGray</span>
+            )
+<span class="nc" id="L128">            Text(</span>
+<span class="nc bnc" id="L129" title="All 4 branches missed.">                text = if (user.userName.isNotEmpty()) &quot;@${user.userName}&quot; else &quot;Cuenta Activa&quot;,</span>
+<span class="nc" id="L130">                fontSize = 14.sp,</span>
+<span class="nc" id="L131">                color = Color.Gray</span>
+            )
+<span class="nc" id="L133">        }</span>
+
+<span class="nc" id="L135">        ElevatedCard(</span>
+<span class="nc" id="L136">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L137">            shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L138">            colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L139">            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)</span>
+<span class="nc" id="L140">        ) {</span>
+<span class="nc" id="L141">            Column(</span>
+<span class="nc" id="L142">                modifier = Modifier</span>
+<span class="nc" id="L143">                    .fillMaxWidth()</span>
+<span class="nc" id="L144">                    .padding(16.dp),</span>
+<span class="nc" id="L145">                verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+            ) {
+<span class="nc" id="L147">                Text(</span>
+<span class="nc" id="L148">                    &quot;Información Personal&quot;,</span>
+<span class="nc" id="L149">                    fontSize = 16.sp,</span>
+<span class="nc" id="L150">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L151">                    color = PrimaryColor</span>
+                )
+
+<span class="nc" id="L154">                TextEdit(</span>
+<span class="nc" id="L155">                    icon = Icons.Default.VerifiedUser,</span>
+<span class="nc" id="L156">                    field = &quot;Nombre de Usuario&quot;,</span>
+<span class="nc bnc" id="L157" title="All 4 branches missed.">                    value = user.userName.ifEmpty { &quot;No especificado&quot; }</span>
+                )
+<span class="nc" id="L159">                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L161">                TextEdit(</span>
+<span class="nc" id="L162">                    icon = Icons.Default.Person,</span>
+<span class="nc" id="L163">                    field = &quot;Nombres y Apellidos&quot;,</span>
+<span class="nc bnc" id="L164" title="All 2 branches missed.">                    value = &quot;${user.firstNames} ${user.lastNames}&quot;.ifBlank { &quot;No especificado&quot; }</span>
+                )
+<span class="nc" id="L166">                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L168">                TextEdit(</span>
+<span class="nc" id="L169">                    icon = Icons.Default.Email,</span>
+<span class="nc" id="L170">                    field = &quot;Correo Electrónico&quot;,</span>
+<span class="nc bnc" id="L171" title="All 4 branches missed.">                    value = user.email.ifEmpty { &quot;No especificado&quot; }</span>
+                )
+<span class="nc" id="L173">                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L175">                TextEdit(</span>
+<span class="nc" id="L176">                    icon = Icons.Default.Phone,</span>
+<span class="nc" id="L177">                    field = &quot;Teléfono&quot;,</span>
+<span class="nc bnc" id="L178" title="All 4 branches missed.">                    value = user.phoneNumber.ifEmpty { &quot;No registrado&quot; }</span>
+                )
+<span class="nc" id="L180">            }</span>
+<span class="nc" id="L181">        }</span>
+
+<span class="nc" id="L183">        Spacer(modifier = Modifier.height(8.dp))</span>
+
+<span class="nc" id="L185">        Button(</span>
+<span class="nc bnc" id="L186" title="All 8 branches missed.">            onClick = {</span>
+<span class="nc" id="L187">                viewModel.closeSesion()</span>
+<span class="nc" id="L188">                toLogin()</span>
+<span class="nc" id="L189">            },</span>
+<span class="nc" id="L190">            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F)),</span>
+<span class="nc" id="L191">            modifier = Modifier</span>
+<span class="nc" id="L192">                .fillMaxWidth()</span>
+<span class="nc" id="L193">                .height(50.dp),</span>
+<span class="nc" id="L194">            shape = RoundedCornerShape(12.dp)</span>
+<span class="nc" id="L195">        ) {</span>
+<span class="nc" id="L196">            Icon(</span>
+<span class="nc" id="L197">                imageVector = Icons.AutoMirrored.Filled.Logout,</span>
+<span class="nc" id="L198">                contentDescription = null,</span>
+<span class="nc" id="L199">                tint = Color.White,</span>
+<span class="nc" id="L200">                modifier = Modifier.size(20.dp)</span>
+            )
+<span class="nc" id="L202">            Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc bnc" id="L203" title="All 2 branches missed.">            Text(&quot;Cerrar Sesión&quot;, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)</span>
+<span class="nc" id="L204">        }</span>
+<span class="nc" id="L205">    }</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">}</span>
+
+@Composable
+<span class="nc bnc" id="L209" title="All 28 branches missed.">fun TextEdit(icon: ImageVector = Icons.Default.AccountCircle, field: String, value: String) {</span>
+<span class="nc" id="L210">    Row(</span>
+<span class="nc" id="L211">        modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L212">        verticalAlignment = Alignment.CenterVertically</span>
+    ) {
+<span class="nc" id="L214">        Surface(</span>
+<span class="nc" id="L215">            color = PrimaryColor.copy(alpha = 0.1f),</span>
+<span class="nc" id="L216">            shape = RoundedCornerShape(10.dp),</span>
+<span class="nc" id="L217">            modifier = Modifier.size(38.dp)</span>
+<span class="nc" id="L218">        ) {</span>
+<span class="nc" id="L219">            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {</span>
+<span class="nc" id="L220">                Icon(</span>
+<span class="nc" id="L221">                    imageVector = icon,</span>
+<span class="nc" id="L222">                    contentDescription = null,</span>
+<span class="nc" id="L223">                    tint = PrimaryColor,</span>
+<span class="nc" id="L224">                    modifier = Modifier.size(20.dp)</span>
+                )
+<span class="nc" id="L226">            }</span>
+<span class="nc" id="L227">        }</span>
+
+<span class="nc" id="L229">        Spacer(modifier = Modifier.width(12.dp))</span>
+
+<span class="nc" id="L231">        Column(modifier = Modifier.weight(1f)) {</span>
+<span class="nc" id="L232">            Text(field, fontSize = 12.sp, color = Color.Gray, fontWeight = FontWeight.Medium)</span>
+<span class="nc" id="L233">            Text(value, fontSize = 15.sp, color = Color.DarkGray, fontWeight = FontWeight.SemiBold)</span>
+<span class="nc" id="L234">        }</span>
+<span class="nc" id="L235">    }</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AppNavigation.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.navigation</a> &gt; <span class="el_source">AppNavigation.kt</span></div><h1>AppNavigation.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.navigation
+
+import android.os.Build
+import android.util.Log
+import androidx.annotation.RequiresApi
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.example.appfulbo.navigation.routes.Routes
+import com.example.appfulbo.navigation.routes.Routes.AdminHome
+import com.example.appfulbo.navigation.routes.Routes.Login
+import com.example.appfulbo.navigation.routes.Routes.Recover
+import com.example.appfulbo.navigation.routes.Routes.Register
+import com.example.appfulbo.navigation.routes.Routes.Splash
+import com.example.appfulbo.navigation.routes.Routes.UserHome
+import com.example.appfulbo.ui.screens.admin.AdminView
+import com.example.appfulbo.ui.screens.login.LoginView
+import com.example.appfulbo.ui.screens.recover.RecoverView
+import com.example.appfulbo.ui.screens.register.RegisterView
+import com.example.appfulbo.ui.screens.splash.SplashScreenView
+import com.example.appfulbo.ui.screens.user.UserView
+
+// CONTROLADOR del navegador, lo usamos para poder hacer el cambio de pestañas basado en la
+// configuración hecha en esta pantalla.
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+<span class="nc bnc" id="L28" title="All 10 branches missed.">fun AppNavigation(navController: NavHostController) {</span>
+
+<span class="nc bnc" id="L30" title="All 2 branches missed.">    NavHost(</span>
+<span class="nc" id="L31">        navController = navController,</span>
+<span class="nc" id="L32">        startDestination = Splash.route</span>
+<span class="nc" id="L33">    ) {</span>
+<span class="nc" id="L34">        composable(route = Splash.route) {</span>
+<span class="nc bnc" id="L35" title="All 2 branches missed.">            SplashScreenView(</span>
+<span class="nc" id="L36">                toLogin = navigateToView(navController, Login, Splash, true),</span>
+<span class="nc" id="L37">                toUserHome = navigateToView(navController, UserHome, Splash, true),</span>
+<span class="nc" id="L38">                toAdminHome = navigateToView(navController, AdminHome, Splash, true)</span>
+            )
+<span class="nc" id="L40">        }</span>
+<span class="nc" id="L41">        composable(route = Register.route) {</span>
+<span class="nc bnc" id="L42" title="All 2 branches missed.">            RegisterView(</span>
+<span class="nc" id="L43">                toLogin = navigateToView(navController, Login, Register, true),</span>
+            )
+<span class="nc" id="L45">        }</span>
+<span class="nc" id="L46">        composable(route = Login.route) {</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">            LoginView(</span>
+<span class="nc" id="L48">                toAdminHome = navigateToView(navController, AdminHome, Login, true),</span>
+<span class="nc" id="L49">                toUserHome = navigateToView(navController, UserHome, Login, true),</span>
+<span class="nc" id="L50">                toRegister = navigateToView(navController, Register, Login, false),</span>
+<span class="nc" id="L51">                toPassword = navigateToView(navController, Recover, Login, false)</span>
+            )
+<span class="nc" id="L53">        }</span>
+<span class="nc" id="L54">        composable(route = UserHome.route) {</span>
+<span class="nc bnc" id="L55" title="All 2 branches missed.">            UserView(navController)</span>
+<span class="nc" id="L56">        }</span>
+<span class="nc" id="L57">        composable(route = AdminHome.route) {</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">            AdminView(navController)</span>
+<span class="nc" id="L59">        }</span>
+<span class="nc" id="L60">        composable(route = Recover.route) {</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">            RecoverView(navController)</span>
+<span class="nc" id="L62">        }</span>
+<span class="nc" id="L63">    }</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">}</span>
+
+<span class="nc" id="L66">fun navigateToView(</span>
+    navController: NavHostController,
+    target: Routes,
+    until: Routes,
+<span class="nc" id="L70">    delete: Boolean = true</span>
+): () -&gt; Unit {
+<span class="nc" id="L72">    return {</span>
+<span class="nc" id="L73">        Log.i(&quot;Navigation para pagina&quot;, &quot;Navigating from ${until.route} to ${target.route}&quot;)</span>
+<span class="nc" id="L74">        navController.navigate(</span>
+<span class="nc" id="L75">            target.route,</span>
+            {
+<span class="nc" id="L77">                launchSingleTop = true</span>
+<span class="nc" id="L78">                popUpTo(until.route) { inclusive = delete }</span>
+<span class="nc" id="L79">            })</span>
+<span class="nc" id="L80">    }</span>
+}
+
+
+
+
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

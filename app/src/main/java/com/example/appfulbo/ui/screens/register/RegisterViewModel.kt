@@ -85,54 +85,62 @@ class RegisterViewModel @Inject constructor(
         validateField("rPassword", newRPassword)
     }
 
+    private fun validateUserName(value: String): String? = when {
+        value.isBlank() -> "El nombre de usuario no puede estar vacío"
+        value.length < 3 -> "Debe tener al menos 3 caracteres"
+        else -> null
+    }
+
+    private fun validateFirstNames(value: String): String? = when {
+        value.isBlank() -> "Los nombres no pueden estar vacíos"
+        value.length < 2 -> "Debe tener al menos 2 caracteres"
+        else -> null
+    }
+
+    private fun validateLastNames(value: String): String? = when {
+        value.isBlank() -> "Los apellidos no pueden estar vacíos"
+        value.length < 2 -> "Debe tener al menos 2 caracteres"
+        else -> null
+    }
+
+    private fun validateEmail(value: String): String? = when {
+        value.isBlank() -> "El correo no puede estar vacío"
+        !value.contains("@") || !value.contains(".") -> "Ingresa un correo electrónico válido"
+        else -> null
+    }
+
+    private fun validatePhone(value: String): String? = when {
+        value.isBlank() -> "El teléfono no puede estar vacío"
+        !value.isDigitsOnly() -> "Debe ser un número válido"
+        value.length != 9 -> "El número debe tener 9 dígitos"
+        else -> null
+    }
+
+    private fun validatePass(value: String): String? = when {
+        value.isBlank() -> "La contraseña no puede estar vacía"
+        value.length < 6 -> "Debe tener al menos 6 caracteres"
+        else -> null
+    }
+
+    private fun validateRPass(value: String): String? = when {
+        value.isBlank() -> "Confirma tu contraseña"
+        value != password.value -> "Las contraseñas no coinciden"
+        else -> null
+    }
+
+    private fun getFieldError(field: String, value: String): String? = when (field) {
+        "userName" -> validateUserName(value)
+        "firstNames" -> validateFirstNames(value)
+        "lastNames" -> validateLastNames(value)
+        "email" -> validateEmail(value)
+        "phoneNumber" -> validatePhone(value)
+        "password" -> validatePass(value)
+        "rPassword" -> validateRPass(value)
+        else -> null
+    }
+
     private fun validateField(field: String, value: String) {
-        val error = when (field) {
-            "userName" -> when {
-                value.isBlank() -> "El nombre de usuario no puede estar vacío"
-                value.length < 3 -> "Debe tener al menos 3 caracteres"
-                else -> null
-            }
-
-            "firstNames" -> when {
-                value.isBlank() -> "Los nombres no pueden estar vacíos"
-                value.length < 2 -> "Debe tener al menos 2 caracteres"
-                else -> null
-            }
-
-            "lastNames" -> when {
-                value.isBlank() -> "Los apellidos no pueden estar vacíos"
-                value.length < 2 -> "Debe tener al menos 2 caracteres"
-                else -> null
-            }
-
-            "email" -> when {
-                value.isBlank() -> "El correo no puede estar vacío"
-                !value.contains("@") || !value.contains(".") -> "Ingresa un correo electrónico válido"
-                else -> null
-            }
-
-            "phoneNumber" -> when {
-                value.isBlank() -> "El teléfono no puede estar vacío"
-                !value.isDigitsOnly() -> "Debe ser un número válido"
-                value.length != 9 -> "El número debe tener 9 dígitos"
-                else -> null
-            }
-
-            "password" -> when {
-                value.isBlank() -> "La contraseña no puede estar vacía"
-                value.length < 6 -> "Debe tener al menos 6 caracteres"
-                else -> null
-            }
-
-            "rPassword" -> when {
-                value.isBlank() -> "Confirma tu contraseña"
-                value != password.value -> "Las contraseñas no coinciden"
-                else -> null
-            }
-
-            else -> null
-        }
-
+        val error = getFieldError(field, value)
         errores.value = errores.value.toMutableMap().apply {
             this[field] = error
         }

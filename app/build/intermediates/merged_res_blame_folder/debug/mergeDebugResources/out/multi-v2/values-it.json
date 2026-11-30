@@ -4,7 +4,7 @@
             "outputFile": "com.example.appfulbo.app-mergeDebugResources-61:/values-it/values-it.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\3d9a66ac62b67c7ba488b35a3c0e79c8\\transformed\\play-services-basement-18.9.0\\res\\values-it\\values.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\79fabde97d68cd0eb36ebe41307e11e9\\transformed\\play-services-basement-18.9.0\\res\\values-it\\values.xml",
                     "from": {
                         "startLines": "4",
                         "startColumns": "0",
@@ -21,58 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\9602a4cc08a816ee38a050a93dd64967\\transformed\\material\\res\\values-it\\values-it.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endColumns": "88",
-                        "endOffsets": "139"
-                    },
-                    "to": {
-                        "startLines": "108",
-                        "startColumns": "4",
-                        "startOffsets": "12091",
-                        "endColumns": "88",
-                        "endOffsets": "12175"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\ed1be8f6eb4e1b7dab621898b59e3c34\\transformed\\ui\\res\\values-it\\values-it.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "107,218,318,405,503,603,690,769,875,968,1063,1147,1235,1320,1405,1481,1553,1623,1701,1770",
-                        "endColumns": "110,99,86,97,99,86,78,105,92,94,83,87,84,84,75,71,69,77,68,124",
-                        "endOffsets": "213,313,400,498,598,685,764,870,963,1058,1142,1230,1315,1400,1476,1548,1618,1696,1765,1890"
-                    },
-                    "to": {
-                        "startLines": "5,13,14,34,35,36,40,41,109,110,111,112,113,114,115,116,117,119,120,121",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "452,1310,1410,3820,3918,4018,4416,4495,12180,12273,12368,12452,12540,12625,12710,12786,12858,13029,13107,13176",
-                        "endColumns": "110,99,86,97,99,86,78,105,92,94,83,87,84,84,75,71,69,77,68,124",
-                        "endOffsets": "558,1405,1492,3913,4013,4100,4490,4596,12268,12363,12447,12535,12620,12705,12781,12853,12923,13102,13171,13296"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\8e5affea2b826c76791bf70fb0394aae\\transformed\\credentials-1.2.0-rc01\\res\\values-it\\values-it.xml",
-                    "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,167",
-                        "endColumns": "111,113",
-                        "endOffsets": "162,276"
-                    },
-                    "to": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "107,219",
-                        "endColumns": "111,113",
-                        "endOffsets": "214,328"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\62e60edcbfe5c3f51995c785577732c4\\transformed\\play-services-base-18.9.0\\res\\values-it\\values.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\bfb7a8e3673fe01fcf2ed0445d4d295f\\transformed\\play-services-base-18.9.0\\res\\values-it\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -89,41 +38,75 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\106e55b472491e5d317c9db32018a32b\\transformed\\browser-1.10.0\\res\\values-it\\values-it.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\a34a9bfba03164d24ec2cd606f911f17\\transformed\\ui\\res\\values-it\\values-it.xml",
                     "from": {
-                        "startLines": "2,3,4,5",
-                        "startColumns": "4,4,4,4",
-                        "startOffsets": "55,155,253,363",
-                        "endColumns": "99,97,109,102",
-                        "endOffsets": "150,248,358,461"
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "107,218,318,405,503,603,690,769,875,968,1063,1147,1235,1320,1405,1481,1553,1623,1701,1770",
+                        "endColumns": "110,99,86,97,99,86,78,105,92,94,83,87,84,84,75,71,69,77,68,124",
+                        "endOffsets": "213,313,400,498,598,685,764,870,963,1058,1142,1230,1315,1400,1476,1548,1618,1696,1765,1890"
                     },
                     "to": {
-                        "startLines": "33,37,38,39",
-                        "startColumns": "4,4,4,4",
-                        "startOffsets": "3720,4105,4203,4313",
-                        "endColumns": "99,97,109,102",
-                        "endOffsets": "3815,4198,4308,4411"
+                        "startLines": "5,13,14,34,35,36,40,41,109,110,111,112,113,114,115,116,117,119,120,121",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "452,1310,1410,3820,3918,4018,4416,4495,12180,12273,12368,12452,12540,12625,12710,12786,12858,13029,13107,13176",
+                        "endColumns": "110,99,86,97,99,86,78,105,92,94,83,87,84,84,75,71,69,77,68,124",
+                        "endOffsets": "558,1405,1492,3913,4013,4100,4490,4596,12268,12363,12447,12535,12620,12705,12781,12853,12923,13102,13171,13296"
                     }
                 },
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\ecec15263bb758309505920073d77533\\transformed\\core-1.19.0\\res\\values-it\\values-it.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\dc3b401f6566fb26a74ababf8f95d50a\\transformed\\credentials-1.2.0-rc01\\res\\values-it\\values-it.xml",
                     "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,153,255,354,456,565,672,802",
-                        "endColumns": "97,101,98,101,108,106,129,100",
-                        "endOffsets": "148,250,349,451,560,667,797,898"
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,167",
+                        "endColumns": "111,113",
+                        "endOffsets": "162,276"
                     },
                     "to": {
-                        "startLines": "6,7,8,9,10,11,12,118",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "563,661,763,862,964,1073,1180,12928",
-                        "endColumns": "97,101,98,101,108,106,129,100",
-                        "endOffsets": "656,758,857,959,1068,1175,1305,13024"
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "107,219",
+                        "endColumns": "111,113",
+                        "endOffsets": "214,328"
                     }
                 },
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\9a06483a66d9bb45e1a05b1342916faf\\transformed\\material3\\res\\values-it\\values-it.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\dc35adf0856a441dc7ca1d6150364e56\\transformed\\foundation\\res\\values-it\\values-it.xml",
+                    "from": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,174,272",
+                        "endColumns": "118,97,98",
+                        "endOffsets": "169,267,366"
+                    },
+                    "to": {
+                        "startLines": "4,122,123",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "333,13301,13399",
+                        "endColumns": "118,97,98",
+                        "endOffsets": "447,13394,13493"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\1fc84992d482cbff37d253703deafe28\\transformed\\material\\res\\values-it\\values-it.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "88",
+                        "endOffsets": "139"
+                    },
+                    "to": {
+                        "startLines": "108",
+                        "startColumns": "4",
+                        "startOffsets": "12091",
+                        "endColumns": "88",
+                        "endOffsets": "12175"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\7da2c4933c0583ed86106e4af3378954\\transformed\\material3\\res\\values-it\\values-it.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -140,20 +123,37 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\560332abd496fd3564aa590d76bfff4a\\transformed\\foundation\\res\\values-it\\values-it.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\784b33935a0c01c1f480f6fdb9f15fd6\\transformed\\core-1.19.0\\res\\values-it\\values-it.xml",
                     "from": {
-                        "startLines": "2,3,4",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "55,174,272",
-                        "endColumns": "118,97,98",
-                        "endOffsets": "169,267,366"
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,153,255,354,456,565,672,802",
+                        "endColumns": "97,101,98,101,108,106,129,100",
+                        "endOffsets": "148,250,349,451,560,667,797,898"
                     },
                     "to": {
-                        "startLines": "4,122,123",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "333,13301,13399",
-                        "endColumns": "118,97,98",
-                        "endOffsets": "447,13394,13493"
+                        "startLines": "6,7,8,9,10,11,12,118",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "563,661,763,862,964,1073,1180,12928",
+                        "endColumns": "97,101,98,101,108,106,129,100",
+                        "endOffsets": "656,758,857,959,1068,1175,1305,13024"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\98398f8d759be74cae4d835eae73e53c\\transformed\\browser-1.10.0\\res\\values-it\\values-it.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,155,253,363",
+                        "endColumns": "99,97,109,102",
+                        "endOffsets": "150,248,358,461"
+                    },
+                    "to": {
+                        "startLines": "33,37,38,39",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "3720,4105,4203,4313",
+                        "endColumns": "99,97,109,102",
+                        "endOffsets": "3815,4198,4308,4411"
                     }
                 }
             ]

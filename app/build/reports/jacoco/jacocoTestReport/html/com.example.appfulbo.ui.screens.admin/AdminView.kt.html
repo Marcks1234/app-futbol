@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminView.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.admin</a> &gt; <span class="el_source">AdminView.kt</span></div><h1>AdminView.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.admin
+
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.appfulbo.data.repository.fireBase.TypeUser
+import com.example.appfulbo.navigation.AdminNavigation
+import com.example.appfulbo.navigation.routes.AdminRoutes
+import com.example.appfulbo.navigation.routes.AdminRoutes.CreateReserve
+import com.example.appfulbo.navigation.routes.AdminRoutes.CreateSoccerField
+import com.example.appfulbo.navigation.routes.AdminRoutes.Place
+import com.example.appfulbo.navigation.routes.AdminRoutes.Profile
+import com.example.appfulbo.navigation.routes.AdminRoutes.Reserve
+import com.example.appfulbo.navigation.routes.AdminRoutes.SoccerField
+import com.example.appfulbo.ui.components.ListNavigationRouterModalDrawer
+import com.example.appfulbo.ui.screens.admin.soccerField.SoccerFieldViewModel
+import com.example.appfulbo.ui.theme.PrimaryColor
+import com.example.appfulbo.ui.theme.SecondaryColor
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L52">val adminViews: List&lt;AdminRoutes&gt; = listOf(</span>
+<span class="nc" id="L53">    SoccerField,</span>
+<span class="nc" id="L54">    Place,</span>
+<span class="nc" id="L55">    Reserve,</span>
+<span class="nc" id="L56">    Profile,</span>
+<span class="nc" id="L57">    CreateReserve</span>
+)
+
+@RequiresApi(Build.VERSION_CODES.O)
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+<span class="nc bnc" id="L63" title="All 10 branches missed.">fun AdminView(rootNavController: NavHostController) {</span>
+<span class="nc" id="L64">    val navController = rememberNavController()</span>
+<span class="nc" id="L65">    val navBackStackEntry by navController.currentBackStackEntryAsState()</span>
+<span class="nc bnc" id="L66" title="All 6 branches missed.">    val currentRoute = navBackStackEntry?.destination?.route ?: SoccerField.route</span>
+<span class="nc" id="L67">    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)</span>
+<span class="nc" id="L68">    val scope = rememberCoroutineScope()</span>
+<span class="nc" id="L69">    val viewModel: SoccerFieldViewModel = hiltViewModel()</span>
+
+<span class="nc bnc" id="L71" title="All 2 branches missed.">    ModalNavigationDrawer(</span>
+<span class="nc" id="L72">        drawerState = drawerState,</span>
+<span class="nc" id="L73">        gesturesEnabled = true,</span>
+<span class="nc" id="L74">        drawerContent = {</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">            ListNavigationRouterModalDrawer(</span>
+<span class="nc" id="L76">                currentRoute = currentRoute,</span>
+<span class="nc" id="L77">                typeRoutes = TypeUser.ADMIN,</span>
+<span class="nc" id="L78">                onNavigate = { route -&gt;</span>
+<span class="nc" id="L79">                    scope.launch { drawerState.close() }</span>
+<span class="nc" id="L80">                    navController.navigate(route) {</span>
+<span class="nc" id="L81">                        popUpTo(navController.graph.startDestinationId) {</span>
+<span class="nc" id="L82">                            saveState = true</span>
+<span class="nc" id="L83">                        }</span>
+<span class="nc" id="L84">                        launchSingleTop = true</span>
+<span class="nc" id="L85">                        restoreState = true</span>
+<span class="nc" id="L86">                    }</span>
+<span class="nc" id="L87">                },</span>
+<span class="nc" id="L88">                onLogout = {</span>
+<span class="nc" id="L89">                    rootNavController.popBackStack()</span>
+<span class="nc" id="L90">                    rootNavController.navigate(&quot;login&quot;)</span>
+<span class="nc" id="L91">                }</span>
+            )
+<span class="nc" id="L93">        }</span>
+<span class="nc" id="L94">    ) {</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">        Scaffold(</span>
+<span class="nc" id="L96">            topBar = {</span>
+<span class="nc bnc" id="L97" title="All 8 branches missed.">                val title = adminViews.find { it.route == currentRoute }?.title ?: &quot;Panel Admin&quot;</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                TopAppBar(</span>
+<span class="nc" id="L99">                    title = {</span>
+<span class="nc bnc" id="L100" title="All 2 branches missed.">                        Text(</span>
+<span class="nc" id="L101">                            title,</span>
+<span class="nc" id="L102">                            fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L103">                            fontSize = 20.sp,</span>
+<span class="nc" id="L104">                            color = Color.White</span>
+                        )
+<span class="nc" id="L106">                    },</span>
+<span class="nc" id="L107">                    navigationIcon = {</span>
+<span class="nc bnc" id="L108" title="All 2 branches missed.">                        IconButton(onClick = { scope.launch { drawerState.open() } }) {</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">                            Icon(Icons.Default.Menu, contentDescription = &quot;Menu&quot;, tint = Color.White)</span>
+<span class="nc" id="L110">                        }</span>
+<span class="nc" id="L111">                    },</span>
+<span class="nc" id="L112">                    colors = TopAppBarDefaults.topAppBarColors(containerColor = PrimaryColor)</span>
+                )
+<span class="nc" id="L114">            },</span>
+<span class="nc" id="L115">            floatingActionButton = {</span>
+<span class="nc" id="L116">                when (currentRoute) {</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">                    SoccerField.route -&gt; {</span>
+<span class="nc" id="L118">                        FloatingActionButton(</span>
+<span class="nc" id="L119">                            onClick = { navController.navigate(CreateSoccerField.route) },</span>
+<span class="nc" id="L120">                            shape = CircleShape,</span>
+<span class="nc" id="L121">                            containerColor = SecondaryColor,</span>
+<span class="nc" id="L122">                            contentColor = Color.White</span>
+<span class="nc" id="L123">                        ) {</span>
+<span class="nc bnc" id="L124" title="All 2 branches missed.">                            Icon(Icons.Rounded.Add, contentDescription = &quot;Agregar Cancha&quot;)</span>
+<span class="nc" id="L125">                        }</span>
+                    }
+
+<span class="nc bnc" id="L128" title="All 2 branches missed.">                    Reserve.route -&gt; {</span>
+<span class="nc" id="L129">                        FloatingActionButton(</span>
+<span class="nc" id="L130">                            onClick = { navController.navigate(CreateReserve.route) },</span>
+<span class="nc" id="L131">                            shape = CircleShape,</span>
+<span class="nc" id="L132">                            containerColor = SecondaryColor,</span>
+<span class="nc" id="L133">                            contentColor = Color.White</span>
+<span class="nc" id="L134">                        ) {</span>
+<span class="nc bnc" id="L135" title="All 2 branches missed.">                            Icon(Icons.Rounded.Add, contentDescription = &quot;Crear Reserva&quot;)</span>
+<span class="nc" id="L136">                        }</span>
+                    }
+<span class="nc bnc" id="L138" title="All 2 branches missed.">                }</span>
+<span class="nc" id="L139">            },</span>
+<span class="nc" id="L140">            bottomBar = {</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">                NavigationBar(containerColor = PrimaryColor) {</span>
+<span class="nc" id="L142">                    adminViews</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">                        .filter { it != CreateReserve }</span>
+<span class="nc" id="L144">                        .forEach { view -&gt;</span>
+<span class="nc" id="L145">                            val isSelected = currentRoute == view.route</span>
+<span class="nc" id="L146">                            NavigationBarItem(</span>
+<span class="nc" id="L147">                                selected = isSelected,</span>
+<span class="nc" id="L148">                                onClick = {</span>
+<span class="nc bnc" id="L149" title="All 2 branches missed.">                                    if (currentRoute != view.route) {</span>
+<span class="nc" id="L150">                                        navController.navigate(view.route) {</span>
+<span class="nc" id="L151">                                            popUpTo(navController.graph.startDestinationId) {</span>
+<span class="nc" id="L152">                                                saveState = true</span>
+<span class="nc" id="L153">                                            }</span>
+<span class="nc" id="L154">                                            launchSingleTop = true</span>
+<span class="nc" id="L155">                                            restoreState = true</span>
+<span class="nc" id="L156">                                        }</span>
+                                    }
+<span class="nc" id="L158">                                },</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">                                icon = { Icon(view.icon, contentDescription = view.title) },</span>
+<span class="nc bnc" id="L160" title="All 4 branches missed.">                                label = { Text(view.title, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal) },</span>
+<span class="nc" id="L161">                                colors = NavigationBarItemDefaults.colors(</span>
+<span class="nc" id="L162">                                    selectedIconColor = PrimaryColor,</span>
+<span class="nc" id="L163">                                    selectedTextColor = Color.White,</span>
+<span class="nc" id="L164">                                    indicatorColor = Color.White,</span>
+<span class="nc" id="L165">                                    unselectedIconColor = Color.White.copy(alpha = 0.7f),</span>
+<span class="nc" id="L166">                                    unselectedTextColor = Color.White.copy(alpha = 0.7f)</span>
+                                )
+                            )
+<span class="nc" id="L169">                        }</span>
+<span class="nc" id="L170">                }</span>
+<span class="nc" id="L171">            }</span>
+<span class="nc" id="L172">        ) { innerPadding -&gt;</span>
+<span class="nc" id="L173">            Box(</span>
+<span class="nc" id="L174">                modifier = Modifier</span>
+<span class="nc" id="L175">                    .fillMaxSize()</span>
+<span class="nc" id="L176">                    .padding(innerPadding)</span>
+            ) {
+<span class="nc" id="L178">                AdminNavigation(</span>
+<span class="nc" id="L179">                    navController = navController,</span>
+<span class="nc" id="L180">                    rootNavController = rootNavController,</span>
+<span class="nc" id="L181">                    sharedViewModel = viewModel</span>
+                )
+<span class="nc" id="L183">            }</span>
+<span class="nc" id="L184">        }</span>
+<span class="nc" id="L185">    }</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CreateReserveViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.admin.createReserve</a> &gt; <span class="el_source">CreateReserveViewModel.kt</span></div><h1>CreateReserveViewModel.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.admin.createReserve
+
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.appfulbo.data.repository.fireBase.FireBaseStoreAuthRepository
+import com.example.appfulbo.data.repository.fireBase.authentication.FireBaseAuthRepository
+import com.example.appfulbo.data.repository.fireBase.store.FireBaseStoreRepository
+import com.example.appfulbo.model.DaysOfWeek
+import com.example.appfulbo.model.Place
+import com.example.appfulbo.model.Reserve
+import com.example.appfulbo.model.SoccerField
+import com.example.appfulbo.model.User
+import com.example.appfulbo.ui.states.GeneralState
+import com.google.firebase.firestore.ListenerRegistration
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L22">@HiltViewModel</span>
+<span class="nc" id="L23">class CreateReserveViewModel @Inject constructor(</span>
+<span class="nc" id="L24">    private val repositoryStore: FireBaseStoreRepository,</span>
+<span class="nc" id="L25">    private val repositoryAuthStore: FireBaseStoreAuthRepository,</span>
+<span class="nc" id="L26">    private val repositoryAuth: FireBaseAuthRepository</span>
+) : ViewModel() {
+<span class="nc" id="L28">    var place = MutableStateFlow&lt;Place?&gt;(null)</span>
+        private set
+
+    private var reservaListener: ListenerRegistration? = null
+<span class="nc" id="L32">    private var allSoccerFields = listOf&lt;SoccerField&gt;()</span>
+<span class="nc" id="L33">    private var allUsers = listOf&lt;User&gt;()</span>
+
+<span class="nc" id="L35">    var userResults = MutableStateFlow&lt;List&lt;User&gt;&gt;(emptyList())</span>
+        private set
+<span class="nc" id="L37">    var soccerFieldsResult = MutableStateFlow&lt;List&lt;SoccerField&gt;&gt;(emptyList())</span>
+        private set
+<span class="nc" id="L39">    var listHours = MutableStateFlow&lt;List&lt;String&gt;&gt;(emptyList())</span>
+        private set
+<span class="nc" id="L41">    var listReserve = MutableStateFlow&lt;List&lt;Reserve&gt;&gt;(emptyList())</span>
+        private set
+<span class="nc" id="L43">    var reserveSuccess = MutableStateFlow(false)</span>
+        private set
+<span class="nc" id="L45">    var errorMessage = MutableStateFlow&lt;String?&gt;(null)</span>
+        private set
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun loadAllUsersOnce() {
+<span class="nc" id="L50">        viewModelScope.launch {</span>
+<span class="nc" id="L51">            try {</span>
+<span class="nc" id="L52">                place.value = repositoryAuthStore.getPlace()</span>
+<span class="nc" id="L53">                allSoccerFields = repositoryAuthStore.getAllSoccerField()</span>
+<span class="nc" id="L54">                allUsers = repositoryStore.getUsers()</span>
+<span class="nc" id="L55">                userResults.value = allUsers</span>
+<span class="nc" id="L56">                soccerFieldsResult.value = allSoccerFields</span>
+<span class="nc bnc" id="L57" title="All 2 branches missed.">                place?.let {</span>
+<span class="nc" id="L58">                    listHours.value = DaysOfWeek().getMatrizHours(place.value)</span>
+<span class="nc" id="L59">                }</span>
+<span class="nc" id="L60">            } catch (e: Exception) {</span>
+<span class="nc" id="L61">                allUsers = emptyList()</span>
+<span class="nc" id="L62">                userResults.value = emptyList()</span>
+<span class="nc" id="L63">                allSoccerFields = emptyList()</span>
+<span class="nc" id="L64">                soccerFieldsResult.value = emptyList()</span>
+            }
+<span class="nc" id="L66">        }</span>
+<span class="nc" id="L67">    }</span>
+
+    fun addReserve(reserve: Reserve) {
+<span class="nc" id="L70">        viewModelScope.launch {</span>
+<span class="nc" id="L71">            val result = repositoryStore.addReserve(reserve)</span>
+<span class="nc" id="L72">            when (result) {</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">                is GeneralState.Success -&gt; reserveSuccess.value = true</span>
+<span class="nc bnc" id="L74" title="All 2 branches missed.">                is GeneralState.Error -&gt; errorMessage.value = result.error</span>
+                else -&gt; {}
+            }
+<span class="nc" id="L77">        }</span>
+<span class="nc" id="L78">    }</span>
+
+    fun getListReserve(soccerFieldId: String, date: String) {
+<span class="nc bnc" id="L81" title="All 2 branches missed.">        reservaListener?.remove()</span>
+<span class="nc" id="L82">        reservaListener =</span>
+<span class="nc" id="L83">            repositoryStore.getReserveWithSoccerIdAndDate(soccerFieldId, date) { reservas -&gt;</span>
+<span class="nc" id="L84">                listReserve.value = reservas</span>
+<span class="nc" id="L85">            }</span>
+<span class="nc" id="L86">    }</span>
+
+    override fun onCleared() {
+<span class="nc" id="L89">        super.onCleared()</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">        reservaListener?.remove()</span>
+<span class="nc" id="L91">    }</span>
+
+    fun filterUsers(query: String) {
+<span class="nc bnc" id="L94" title="All 2 branches missed.">        userResults.value = if (query.isBlank()) {</span>
+<span class="nc" id="L95">            allUsers</span>
+        } else {
+<span class="nc" id="L97">            allUsers.filter {</span>
+<span class="nc" id="L98">                it.userName.contains(query, ignoreCase = true)</span>
+            }
+        }
+<span class="nc" id="L101">    }</span>
+
+    fun filterSoccerFields(query: String) {
+<span class="nc bnc" id="L104" title="All 2 branches missed.">        soccerFieldsResult.value = if (query.isBlank()) {</span>
+<span class="nc" id="L105">            allSoccerFields</span>
+        } else {
+<span class="nc" id="L107">            allSoccerFields.filter {</span>
+<span class="nc" id="L108">                it.name.contains(query, ignoreCase = true)</span>
+            }
+        }
+<span class="nc" id="L111">    }</span>
+
+    fun getCurrentId(): String {
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        return repositoryAuth.currentUid() ?: &quot;&quot;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

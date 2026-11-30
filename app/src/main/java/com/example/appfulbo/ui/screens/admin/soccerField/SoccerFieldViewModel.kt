@@ -124,20 +124,42 @@ class SoccerFieldViewModel @Inject constructor(
         }
     }
 
+    private fun validateBasicInfo(currentErrors: MutableMap<String, String?>) {
+        if (name.value.isBlank()) {
+            currentErrors["name"] = "Campo obligatorio"
+        }
+        if (price.value.isBlank()) {
+            currentErrors["price"] = "Campo obligatorio"
+        } else if (price.value.toDoubleOrNull() == null) {
+            currentErrors["price"] = "Debe ser un número"
+        }
+
+        if (maxPlayers.value.isBlank()) {
+            currentErrors["maxPlayers"] = "Campo obligatorio"
+        } else if (maxPlayers.value.toIntOrNull() == null) {
+            currentErrors["maxPlayers"] = "Debe ser un número entero"
+        }
+    }
+
+    private fun validateDimensions(currentErrors: MutableMap<String, String?>) {
+        if (sizeLength.value.isNotEmpty() && sizeLength.value.toDoubleOrNull() == null) {
+            currentErrors["sizeLength"] = "Debe ser un número"
+        }
+        if (sizeWidth.value.isNotEmpty() && sizeWidth.value.toDoubleOrNull() == null) {
+            currentErrors["sizeWidth"] = "Debe ser un número"
+        }
+        if (goalSizeHeight.value.isNotEmpty() && goalSizeHeight.value.toDoubleOrNull() == null) {
+            currentErrors["goalSizeHeight"] = "Debe ser un número"
+        }
+        if (goalSizeWidth.value.isNotEmpty() && goalSizeWidth.value.toDoubleOrNull() == null) {
+            currentErrors["goalSizeWidth"] = "Debe ser un número"
+        }
+    }
+
     fun createSoccerFieldIfValid() {
         val currentErrors = mutableMapOf<String, String?>()
-
-        if (name.value.isBlank()) currentErrors["name"] = "Campo obligatorio"
-        if (price.value.isBlank()) currentErrors["price"] = "Campo obligatorio"
-        else if (price.value.toDoubleOrNull() == null) currentErrors["price"] = "Debe ser un número"
-
-        if (maxPlayers.value.isBlank()) currentErrors["maxPlayers"] = "Campo obligatorio"
-        else if (maxPlayers.value.toIntOrNull() == null) currentErrors["maxPlayers"] = "Debe ser un número entero"
-
-        if (sizeLength.value.isNotEmpty() && sizeLength.value.toDoubleOrNull() == null) currentErrors["sizeLength"] = "Debe ser un número"
-        if (sizeWidth.value.isNotEmpty() && sizeWidth.value.toDoubleOrNull() == null) currentErrors["sizeWidth"] = "Debe ser un número"
-        if (goalSizeHeight.value.isNotEmpty() && goalSizeHeight.value.toDoubleOrNull() == null) currentErrors["goalSizeHeight"] = "Debe ser un número"
-        if (goalSizeWidth.value.isNotEmpty() && goalSizeWidth.value.toDoubleOrNull() == null) currentErrors["goalSizeWidth"] = "Debe ser un número"
+        validateBasicInfo(currentErrors)
+        validateDimensions(currentErrors)
 
         val existingName = soccerFields.value.any {
             it.name.trim().equals(name.value.trim(), ignoreCase = true)

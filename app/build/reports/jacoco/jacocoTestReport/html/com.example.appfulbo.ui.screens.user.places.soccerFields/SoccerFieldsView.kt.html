@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SoccerFieldsView.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.user.places.soccerFields</a> &gt; <span class="el_source">SoccerFieldsView.kt</span></div><h1>SoccerFieldsView.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.user.places.soccerFields
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.appfulbo.ui.components.UserCardSoccerField
+import com.example.appfulbo.ui.states.StateSoccerField
+import com.example.appfulbo.ui.theme.PrimaryColor
+
+@Composable
+<span class="nc bnc" id="L42" title="All 4 branches missed.">fun SoccerFieldsView(</span>
+    idSoccer: String,
+    toReserve: (String, String) -&gt; Unit,
+<span class="nc bnc" id="L45" title="All 2 branches missed.">    onBack: () -&gt; Unit = {},</span>
+<span class="nc" id="L46">    viewModel: SoccerFieldsViewModel = hiltViewModel()</span>
+<span class="nc bnc" id="L47" title="All 32 branches missed.">) {</span>
+<span class="nc" id="L48">    val stateSoccerField by viewModel.stateSoccerField.collectAsState()</span>
+<span class="nc" id="L49">    val soccerFields by viewModel.soccerFields.collectAsState()</span>
+
+<span class="nc bnc" id="L51" title="All 10 branches missed.">    LaunchedEffect(idSoccer) {</span>
+<span class="nc" id="L52">        viewModel.getSoccerFields(idSoccer)</span>
+<span class="nc" id="L53">    }</span>
+
+<span class="nc" id="L55">    Column(</span>
+<span class="nc" id="L56">        modifier = Modifier</span>
+<span class="nc" id="L57">            .fillMaxSize()</span>
+<span class="nc" id="L58">            .padding(16.dp),</span>
+<span class="nc" id="L59">        verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+    ) {
+<span class="nc" id="L61">        Row(</span>
+<span class="nc" id="L62">            modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L63">            verticalAlignment = Alignment.CenterVertically</span>
+        ) {
+<span class="nc" id="L65">            IconButton(onClick = onBack) {</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">                Icon(</span>
+<span class="nc" id="L67">                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,</span>
+<span class="nc" id="L68">                    contentDescription = &quot;Volver&quot;,</span>
+<span class="nc" id="L69">                    tint = PrimaryColor</span>
+                )
+<span class="nc" id="L71">            }</span>
+<span class="nc" id="L72">            Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc" id="L73">            Column {</span>
+<span class="nc" id="L74">                Text(</span>
+<span class="nc" id="L75">                    &quot;Canchas Disponibles&quot;,</span>
+<span class="nc" id="L76">                    fontSize = 22.sp,</span>
+<span class="nc" id="L77">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L78">                    color = PrimaryColor</span>
+                )
+<span class="nc" id="L80">                Text(</span>
+<span class="nc" id="L81">                    &quot;Selecciona una cancha para ver sus horarios&quot;,</span>
+<span class="nc" id="L82">                    fontSize = 13.sp,</span>
+<span class="nc" id="L83">                    color = Color.Gray</span>
+                )
+<span class="nc" id="L85">            }</span>
+<span class="nc" id="L86">        }</span>
+
+<span class="nc" id="L88">        when (stateSoccerField) {</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">            StateSoccerField.Loading -&gt; {</span>
+<span class="nc" id="L90">                Box(</span>
+<span class="nc" id="L91">                    modifier = Modifier.fillMaxSize(),</span>
+<span class="nc" id="L92">                    contentAlignment = Alignment.Center</span>
+                ) {
+<span class="nc" id="L94">                    CircularProgressIndicator(color = PrimaryColor)</span>
+<span class="nc" id="L95">                }</span>
+            }
+<span class="nc bnc" id="L97" title="All 2 branches missed.">            is StateSoccerField.Success -&gt; {</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                if (soccerFields.isEmpty()) {</span>
+<span class="nc" id="L99">                    ElevatedCard(</span>
+<span class="nc" id="L100">                        modifier = Modifier</span>
+<span class="nc" id="L101">                            .fillMaxWidth()</span>
+<span class="nc" id="L102">                            .padding(vertical = 32.dp),</span>
+<span class="nc" id="L103">                        shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L104">                        colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L105">                        elevation = CardDefaults.cardElevation(4.dp)</span>
+<span class="nc" id="L106">                    ) {</span>
+<span class="nc" id="L107">                        Column(</span>
+<span class="nc" id="L108">                            modifier = Modifier</span>
+<span class="nc" id="L109">                                .fillMaxWidth()</span>
+<span class="nc" id="L110">                                .padding(24.dp),</span>
+<span class="nc" id="L111">                            horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="nc" id="L112">                            verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+                        ) {
+<span class="nc" id="L114">                            Icon(</span>
+<span class="nc" id="L115">                                imageVector = Icons.Default.SportsSoccer,</span>
+<span class="nc" id="L116">                                contentDescription = null,</span>
+<span class="nc" id="L117">                                tint = PrimaryColor,</span>
+<span class="nc" id="L118">                                modifier = Modifier.size(64.dp)</span>
+                            )
+<span class="nc" id="L120">                            Text(</span>
+<span class="nc" id="L121">                                &quot;No se encontraron canchas&quot;,</span>
+<span class="nc" id="L122">                                fontSize = 18.sp,</span>
+<span class="nc" id="L123">                                fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L124">                                color = Color.DarkGray</span>
+                            )
+<span class="nc" id="L126">                            Text(</span>
+<span class="nc" id="L127">                                &quot;Este establecimiento aún no ha registrado canchas disponibles.&quot;,</span>
+<span class="nc" id="L128">                                fontSize = 14.sp,</span>
+<span class="nc" id="L129">                                color = Color.Gray</span>
+                            )
+<span class="nc" id="L131">                        }</span>
+<span class="nc" id="L132">                    }</span>
+<span class="nc" id="L133">                } else {</span>
+<span class="nc" id="L134">                    LazyColumn(</span>
+<span class="nc" id="L135">                        verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+<span class="nc bnc" id="L136" title="All 2 branches missed.">                    ) {</span>
+<span class="nc" id="L137">                        items(soccerFields) { soccerField -&gt;</span>
+                            UserCardSoccerField(
+                                field = soccerField,
+<span class="nc" id="L140">                                onViewSchedule = { toReserve(soccerField.id, soccerField.placeId) }</span>
+                            )
+                        }
+<span class="nc" id="L143">                    }</span>
+                }
+            }
+<span class="nc" id="L146">            else -&gt; {}</span>
+        }
+<span class="nc" id="L148">    }</span>
+<span class="nc bnc" id="L149" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

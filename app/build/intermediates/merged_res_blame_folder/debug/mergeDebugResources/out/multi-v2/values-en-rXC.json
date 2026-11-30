@@ -4,24 +4,7 @@
             "outputFile": "com.example.appfulbo.app-mergeDebugResources-61:/values-en-rXC/values-en-rXC.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\8e5affea2b826c76791bf70fb0394aae\\transformed\\credentials-1.2.0-rc01\\res\\values-en-rXC\\values-en-rXC.xml",
-                    "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,270",
-                        "endColumns": "214,215",
-                        "endOffsets": "265,481"
-                    },
-                    "to": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "107,322",
-                        "endColumns": "214,215",
-                        "endOffsets": "317,533"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\106e55b472491e5d317c9db32018a32b\\transformed\\browser-1.10.0\\res\\values-en-rXC\\values-en-rXC.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\98398f8d759be74cae4d835eae73e53c\\transformed\\browser-1.10.0\\res\\values-en-rXC\\values-en-rXC.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",
@@ -38,58 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\560332abd496fd3564aa590d76bfff4a\\transformed\\foundation\\res\\values-en-rXC\\values-en-rXC.xml",
-                    "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,243",
-                        "endColumns": "187,186",
-                        "endOffsets": "238,425"
-                    },
-                    "to": {
-                        "startLines": "96,97",
-                        "startColumns": "4,4",
-                        "startOffsets": "19253,19441",
-                        "endColumns": "187,186",
-                        "endOffsets": "19436,19623"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\ecec15263bb758309505920073d77533\\transformed\\core-1.19.0\\res\\values-en-rXC\\values-en-rXC.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,251,456,657,858,1065,1270,1482",
-                        "endColumns": "195,204,200,200,206,204,211,203",
-                        "endOffsets": "246,451,652,853,1060,1265,1477,1681"
-                    },
-                    "to": {
-                        "startLines": "4,5,6,7,8,9,10,92",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "538,734,939,1140,1341,1548,1753,18461",
-                        "endColumns": "195,204,200,200,206,204,211,203",
-                        "endOffsets": "729,934,1135,1336,1543,1748,1960,18660"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\ed1be8f6eb4e1b7dab621898b59e3c34\\transformed\\ui\\res\\values-en-rXC\\values-en-rXC.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "107,298,483,680,882,1069,1254,1447,1635,1822,2003,2188,2354,2540,2718,2893,3064,3243,3410",
-                        "endColumns": "190,184,196,201,186,184,192,187,186,180,184,165,185,177,174,170,178,166,241",
-                        "endOffsets": "293,478,675,877,1064,1249,1442,1630,1817,1998,2183,2349,2535,2713,2888,3059,3238,3405,3647"
-                    },
-                    "to": {
-                        "startLines": "11,12,14,15,16,20,21,83,84,85,86,87,88,89,90,91,93,94,95",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "1965,2156,2541,2738,2940,3739,3924,16844,17032,17219,17400,17585,17751,17937,18115,18290,18665,18844,19011",
-                        "endColumns": "190,184,196,201,186,184,192,187,186,180,184,165,185,177,174,170,178,166,241",
-                        "endOffsets": "2151,2336,2733,2935,3122,3919,4112,17027,17214,17395,17580,17746,17932,18110,18285,18456,18839,19006,19248"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\9a06483a66d9bb45e1a05b1342916faf\\transformed\\material3\\res\\values-en-rXC\\values-en-rXC.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\7da2c4933c0583ed86106e4af3378954\\transformed\\material3\\res\\values-en-rXC\\values-en-rXC.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -106,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\9602a4cc08a816ee38a050a93dd64967\\transformed\\material\\res\\values-en-rXC\\values-en-rXC.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\1fc84992d482cbff37d253703deafe28\\transformed\\material\\res\\values-en-rXC\\values-en-rXC.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -120,6 +52,74 @@
                         "startOffsets": "16653",
                         "endColumns": "190",
                         "endOffsets": "16839"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\784b33935a0c01c1f480f6fdb9f15fd6\\transformed\\core-1.19.0\\res\\values-en-rXC\\values-en-rXC.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,251,456,657,858,1065,1270,1482",
+                        "endColumns": "195,204,200,200,206,204,211,203",
+                        "endOffsets": "246,451,652,853,1060,1265,1477,1681"
+                    },
+                    "to": {
+                        "startLines": "4,5,6,7,8,9,10,92",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "538,734,939,1140,1341,1548,1753,18461",
+                        "endColumns": "195,204,200,200,206,204,211,203",
+                        "endOffsets": "729,934,1135,1336,1543,1748,1960,18660"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\dc3b401f6566fb26a74ababf8f95d50a\\transformed\\credentials-1.2.0-rc01\\res\\values-en-rXC\\values-en-rXC.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,270",
+                        "endColumns": "214,215",
+                        "endOffsets": "265,481"
+                    },
+                    "to": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "107,322",
+                        "endColumns": "214,215",
+                        "endOffsets": "317,533"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\dc35adf0856a441dc7ca1d6150364e56\\transformed\\foundation\\res\\values-en-rXC\\values-en-rXC.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,243",
+                        "endColumns": "187,186",
+                        "endOffsets": "238,425"
+                    },
+                    "to": {
+                        "startLines": "96,97",
+                        "startColumns": "4,4",
+                        "startOffsets": "19253,19441",
+                        "endColumns": "187,186",
+                        "endOffsets": "19436,19623"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\a34a9bfba03164d24ec2cd606f911f17\\transformed\\ui\\res\\values-en-rXC\\values-en-rXC.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "107,298,483,680,882,1069,1254,1447,1635,1822,2003,2188,2354,2540,2718,2893,3064,3243,3410",
+                        "endColumns": "190,184,196,201,186,184,192,187,186,180,184,165,185,177,174,170,178,166,241",
+                        "endOffsets": "293,478,675,877,1064,1249,1442,1630,1817,1998,2183,2349,2535,2713,2888,3059,3238,3405,3647"
+                    },
+                    "to": {
+                        "startLines": "11,12,14,15,16,20,21,83,84,85,86,87,88,89,90,91,93,94,95",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "1965,2156,2541,2738,2940,3739,3924,16844,17032,17219,17400,17585,17751,17937,18115,18290,18665,18844,19011",
+                        "endColumns": "190,184,196,201,186,184,192,187,186,180,184,165,185,177,174,170,178,166,241",
+                        "endOffsets": "2151,2336,2733,2935,3122,3919,4112,17027,17214,17395,17580,17746,17932,18110,18285,18456,18839,19006,19248"
                     }
                 }
             ]

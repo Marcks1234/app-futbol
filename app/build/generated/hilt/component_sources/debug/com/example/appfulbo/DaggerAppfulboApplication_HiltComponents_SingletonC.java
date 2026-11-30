@@ -710,7 +710,7 @@ public final class DaggerAppfulboApplication_HiltComponents_SingletonC {
     }
 
     @Override
-    public void injectAppfulboApplication(AppfulboApplication appfulboApplication) {
+    public void injectAppfulboApplication(AppfulboApplication arg0) {
     }
 
     @Override

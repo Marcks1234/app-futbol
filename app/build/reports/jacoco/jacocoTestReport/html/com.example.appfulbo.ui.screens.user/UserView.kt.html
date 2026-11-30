@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserView.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.user</a> &gt; <span class="el_source">UserView.kt</span></div><h1>UserView.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.user
+
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.appfulbo.data.repository.fireBase.TypeUser
+import com.example.appfulbo.navigation.UserNavigation
+import com.example.appfulbo.navigation.routes.UserRoutes
+import com.example.appfulbo.navigation.routes.UserRoutes.Places
+import com.example.appfulbo.navigation.routes.UserRoutes.Profile
+import com.example.appfulbo.navigation.routes.UserRoutes.Reserve
+import com.example.appfulbo.ui.components.ListNavigationRouterModalDrawer
+import com.example.appfulbo.ui.theme.PrimaryColor
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L44">val userViews: List&lt;UserRoutes&gt; = listOf(</span>
+<span class="nc" id="L45">    Places,</span>
+<span class="nc" id="L46">    Reserve,</span>
+<span class="nc" id="L47">    Profile</span>
+)
+
+@RequiresApi(Build.VERSION_CODES.O)
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+<span class="nc bnc" id="L53" title="All 10 branches missed.">fun UserView(rootNavController: NavHostController) {</span>
+<span class="nc" id="L54">    val navController = rememberNavController()</span>
+<span class="nc" id="L55">    val navBackStackEntry by navController.currentBackStackEntryAsState()</span>
+<span class="nc bnc" id="L56" title="All 6 branches missed.">    val currentRoute = navBackStackEntry?.destination?.route ?: Places.route</span>
+<span class="nc" id="L57">    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)</span>
+<span class="nc" id="L58">    val scope = rememberCoroutineScope()</span>
+
+<span class="nc bnc" id="L60" title="All 2 branches missed.">    ModalNavigationDrawer(</span>
+<span class="nc" id="L61">        drawerState = drawerState,</span>
+<span class="nc" id="L62">        gesturesEnabled = true,</span>
+<span class="nc" id="L63">        drawerContent = {</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">            ListNavigationRouterModalDrawer(</span>
+<span class="nc" id="L65">                currentRoute = currentRoute,</span>
+<span class="nc" id="L66">                typeRoutes = TypeUser.USER,</span>
+<span class="nc" id="L67">                onNavigate = { route -&gt;</span>
+<span class="nc" id="L68">                    scope.launch { drawerState.close() }</span>
+<span class="nc" id="L69">                    navController.navigate(route) {</span>
+<span class="nc" id="L70">                        popUpTo(navController.graph.startDestinationId) {</span>
+<span class="nc" id="L71">                            saveState = true</span>
+<span class="nc" id="L72">                        }</span>
+<span class="nc" id="L73">                        launchSingleTop = true</span>
+<span class="nc" id="L74">                        restoreState = true</span>
+<span class="nc" id="L75">                    }</span>
+<span class="nc" id="L76">                },</span>
+<span class="nc" id="L77">                onLogout = {</span>
+<span class="nc" id="L78">                    rootNavController.popBackStack()</span>
+<span class="nc" id="L79">                    rootNavController.navigate(&quot;login&quot;)</span>
+<span class="nc" id="L80">                }</span>
+            )
+<span class="nc" id="L82">        }</span>
+<span class="nc" id="L83">    ) {</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">        Scaffold(</span>
+<span class="nc" id="L85">            topBar = {</span>
+<span class="nc bnc" id="L86" title="All 8 branches missed.">                val title = userViews.find { it.route == currentRoute }?.title ?: Places.title</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">                TopAppBar(</span>
+<span class="nc" id="L88">                    colors = TopAppBarDefaults.topAppBarColors(containerColor = PrimaryColor),</span>
+<span class="nc" id="L89">                    title = {</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">                        Text(</span>
+<span class="nc" id="L91">                            title,</span>
+<span class="nc" id="L92">                            fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L93">                            fontSize = 20.sp,</span>
+<span class="nc" id="L94">                            color = Color.White</span>
+                        )
+<span class="nc" id="L96">                    },</span>
+<span class="nc" id="L97">                    navigationIcon = {</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                        IconButton(onClick = { scope.launch { drawerState.open() } }) {</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">                            Icon(</span>
+<span class="nc" id="L100">                                Icons.Default.Menu,</span>
+<span class="nc" id="L101">                                contentDescription = &quot;Menu&quot;,</span>
+<span class="nc" id="L102">                                tint = Color.White</span>
+                            )
+<span class="nc" id="L104">                        }</span>
+<span class="nc" id="L105">                    }</span>
+                )
+<span class="nc" id="L107">            },</span>
+<span class="nc" id="L108">            bottomBar = {</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">                NavigationBar(containerColor = PrimaryColor) {</span>
+<span class="nc" id="L110">                    userViews.forEach { view -&gt;</span>
+<span class="nc" id="L111">                        val isSelected = currentRoute == view.route</span>
+<span class="nc" id="L112">                        NavigationBarItem(</span>
+<span class="nc" id="L113">                            selected = isSelected,</span>
+<span class="nc" id="L114">                            onClick = {</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">                                if (currentRoute != view.route) {</span>
+<span class="nc" id="L116">                                    navController.navigate(view.route) {</span>
+<span class="nc" id="L117">                                        popUpTo(navController.graph.startDestinationId) {</span>
+<span class="nc" id="L118">                                            saveState = true</span>
+<span class="nc" id="L119">                                        }</span>
+<span class="nc" id="L120">                                        launchSingleTop = true</span>
+<span class="nc" id="L121">                                        restoreState = true</span>
+<span class="nc" id="L122">                                    }</span>
+                                }
+<span class="nc" id="L124">                            },</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">                            icon = { Icon(view.icon, contentDescription = view.title) },</span>
+<span class="nc bnc" id="L126" title="All 4 branches missed.">                            label = { Text(view.title, textAlign = TextAlign.Center, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal) },</span>
+<span class="nc" id="L127">                            colors = NavigationBarItemDefaults.colors(</span>
+<span class="nc" id="L128">                                selectedIconColor = PrimaryColor,</span>
+<span class="nc" id="L129">                                selectedTextColor = Color.White,</span>
+<span class="nc" id="L130">                                indicatorColor = Color.White,</span>
+<span class="nc" id="L131">                                unselectedIconColor = Color.White.copy(alpha = 0.7f),</span>
+<span class="nc" id="L132">                                unselectedTextColor = Color.White.copy(alpha = 0.7f)</span>
+                            )
+                        )
+<span class="nc" id="L135">                    }</span>
+<span class="nc" id="L136">                }</span>
+<span class="nc" id="L137">            }</span>
+<span class="nc" id="L138">        ) { innerPadding -&gt;</span>
+<span class="nc" id="L139">            Box(</span>
+<span class="nc" id="L140">                modifier = Modifier</span>
+<span class="nc" id="L141">                    .fillMaxSize()</span>
+<span class="nc" id="L142">                    .padding(innerPadding)</span>
+            ) {
+<span class="nc" id="L144">                UserNavigation(navController, rootNavController)</span>
+<span class="nc" id="L145">            }</span>
+<span class="nc" id="L146">        }</span>
+<span class="nc" id="L147">    }</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

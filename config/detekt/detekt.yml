@@ -1,0 +1,59 @@
+complexity:
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 10
+    ignoreAnnotated: ['Composable', 'Test']
+  LongMethod:
+    active: true
+    threshold: 60
+    ignoreAnnotated: ['Composable', 'Test']
+  LargeClass:
+    active: true
+    threshold: 300
+  LongParameterList:
+    active: true
+    functionThreshold: 10
+    ignoreAnnotated: ['Composable', 'Test']
+  TooManyFunctions:
+    active: false
+  ComplexCondition:
+    active: true
+    threshold: 5
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable', 'Test']
+  TopLevelPropertyNaming:
+    active: true
+  MatchingDeclarationName:
+    active: false
+  ConstructorParameterNaming:
+    active: false
+  VariableNaming:
+    active: false
+
+style:
+  ReturnCount:
+    active: false
+  UnusedPrivateMember:
+    active: true
+    allowedNames: '_.*'
+  UnusedParameter:
+    active: false
+  MagicNumber:
+    active: false
+  WildcardImport:
+    active: false
+  MaxLineLength:
+    active: false
+  NewLineAtEndOfFile:
+    active: false
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: false
+  SwallowedException:
+    active: false
+  TooGenericExceptionThrown:
+    active: false

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FireBaseStorageRepository.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.data.repository.fireBase.storage</a> &gt; <span class="el_source">FireBaseStorageRepository.kt</span></div><h1>FireBaseStorageRepository.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.data.repository.fireBase.storage
+
+import android.net.Uri
+import com.google.firebase.storage.FirebaseStorage
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.tasks.await
+import java.util.UUID
+
+<span class="nc" id="L10">@Singleton</span>
+<span class="nc" id="L11">class FireBaseStorageRepository @Inject constructor(</span>
+<span class="nc" id="L12">    private val storage: FirebaseStorage</span>
+) {
+
+    suspend fun uploadProfileImage(uri: Uri, userId: String): String {
+<span class="nc" id="L16">        return try {</span>
+<span class="nc" id="L17">            val ref = storage.reference</span>
+<span class="nc" id="L18">                .child(&quot;users_profile_images/$userId/${UUID.randomUUID()}.jpg&quot;)</span>
+
+<span class="nc" id="L20">            ref.putFile(uri).await()</span>
+<span class="nc" id="L21">            ref.downloadUrl.await().toString()</span>
+<span class="nc" id="L22">        } catch (e: Exception) {</span>
+<span class="nc" id="L23">            throw Exception(&quot;Error al subir imagen: ${e.message}&quot;)</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

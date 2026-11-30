@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SoccerFieldViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.admin.soccerField</a> &gt; <span class="el_source">SoccerFieldViewModel.kt</span></div><h1>SoccerFieldViewModel.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.admin.soccerField
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.appfulbo.data.repository.fireBase.FireBaseStoreAuthRepository
+import com.example.appfulbo.model.FieldSize
+import com.example.appfulbo.model.GoalSize
+import com.example.appfulbo.model.SoccerField
+import com.example.appfulbo.ui.states.StateSoccerField
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L15">@HiltViewModel</span>
+<span class="nc" id="L16">class SoccerFieldViewModel @Inject constructor(</span>
+<span class="nc" id="L17">    private val repositoryStoreAuth: FireBaseStoreAuthRepository</span>
+) : ViewModel() {
+
+<span class="nc" id="L20">    var name = MutableStateFlow&lt;String&gt;(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L22">    var price = MutableStateFlow&lt;String&gt;(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L24">    var maxPlayers = MutableStateFlow&lt;String&gt;(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L26">    var type = MutableStateFlow&lt;String&gt;(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L28">    var sizeLength = MutableStateFlow&lt;String&gt;(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L30">    var sizeWidth = MutableStateFlow&lt;String&gt;(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L32">    var goalSizeHeight = MutableStateFlow&lt;String&gt;(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L34">    var goalSizeWidth = MutableStateFlow&lt;String&gt;(&quot;&quot;)</span>
+        private set
+
+<span class="nc" id="L37">    var selectedSoccerField = MutableStateFlow&lt;SoccerField?&gt;(null)</span>
+        private set
+
+    fun selectSoccerField(soccerField: SoccerField) {
+<span class="nc" id="L41">        selectedSoccerField.value = soccerField</span>
+<span class="nc" id="L42">    }</span>
+
+<span class="nc" id="L44">    var errors = MutableStateFlow&lt;Map&lt;String, String?&gt;&gt;(</span>
+<span class="nc" id="L45">        mapOf(</span>
+<span class="nc" id="L46">            &quot;name&quot; to null,</span>
+<span class="nc" id="L47">            &quot;price&quot; to null,</span>
+<span class="nc" id="L48">            &quot;maxPlayers&quot; to null,</span>
+<span class="nc" id="L49">            &quot;type&quot; to null,</span>
+<span class="nc" id="L50">            &quot;sizeLength&quot; to null,</span>
+<span class="nc" id="L51">            &quot;sizeWidth&quot; to null,</span>
+<span class="nc" id="L52">            &quot;goalSizeHeight&quot; to null,</span>
+<span class="nc" id="L53">            &quot;goalSizeWidth&quot; to null</span>
+        )
+    )
+        private set
+
+<span class="nc" id="L58">    var stateCreateSoccerField = MutableStateFlow&lt;StateSoccerField&gt;(StateSoccerField.Empty)</span>
+        private set
+<span class="nc" id="L60">    var soccerFields = MutableStateFlow&lt;List&lt;SoccerField&gt;&gt;(emptyList())</span>
+        private set
+<span class="nc" id="L62">    var stateSoccerField = MutableStateFlow&lt;StateSoccerField&gt;(StateSoccerField.Empty)</span>
+        private set
+
+<span class="nc" id="L65">    init {</span>
+<span class="nc" id="L66">        getSoccerFields()</span>
+<span class="nc" id="L67">    }</span>
+
+    fun changeName(newName: String) {
+<span class="nc" id="L70">        name.value = newName</span>
+<span class="nc" id="L71">    }</span>
+
+    fun changePrice(newPrice: String) {
+<span class="nc" id="L74">        price.value = newPrice</span>
+<span class="nc" id="L75">    }</span>
+
+    fun changeMaxPlayers(newMaxPlayers: String) {
+<span class="nc" id="L78">        maxPlayers.value = newMaxPlayers</span>
+<span class="nc" id="L79">    }</span>
+
+    fun changeType(newType: String) {
+<span class="nc" id="L82">        type.value = newType</span>
+<span class="nc" id="L83">    }</span>
+
+    fun changeSizeLength(newSizeLength: String) {
+<span class="nc" id="L86">        sizeLength.value = newSizeLength</span>
+<span class="nc" id="L87">    }</span>
+
+    fun changeSizeWidth(newSizeWidth: String) {
+<span class="nc" id="L90">        sizeWidth.value = newSizeWidth</span>
+<span class="nc" id="L91">    }</span>
+
+    fun changeGoalSizeWidth(newGoalSizeWidth: String) {
+<span class="nc" id="L94">        goalSizeWidth.value = newGoalSizeWidth</span>
+<span class="nc" id="L95">    }</span>
+
+    fun changeGoalSizeHeight(newGoalSizeHeight: String) {
+<span class="nc" id="L98">        goalSizeHeight.value = newGoalSizeHeight</span>
+<span class="nc" id="L99">    }</span>
+
+    fun getFieldSize(): FieldSize {
+<span class="nc bnc" id="L102" title="All 4 branches missed.">        return FieldSize(sizeLength.value.toDoubleOrNull() ?: 0.0, sizeWidth.value.toDoubleOrNull() ?: 0.0)</span>
+    }
+
+    fun getGoalSize(): GoalSize {
+<span class="nc bnc" id="L106" title="All 4 branches missed.">        return GoalSize(goalSizeHeight.value.toDoubleOrNull() ?: 0.0, goalSizeWidth.value.toDoubleOrNull() ?: 0.0)</span>
+    }
+
+    fun createSoccerField(newSoccerField: SoccerField) {
+<span class="nc" id="L110">        viewModelScope.launch {</span>
+<span class="nc" id="L111">            stateCreateSoccerField.value = StateSoccerField.Loading</span>
+<span class="nc" id="L112">            stateCreateSoccerField.value = repositoryStoreAuth.registerSoccerField(newSoccerField)</span>
+<span class="nc" id="L113">        }</span>
+<span class="nc" id="L114">    }</span>
+
+    fun getSoccerFields() {
+<span class="nc" id="L117">        viewModelScope.launch {</span>
+<span class="nc" id="L118">            repositoryStoreAuth.getRealTimeSoccerFields().collect { result -&gt;</span>
+<span class="nc" id="L119">                stateSoccerField.value = result</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">                if (result is StateSoccerField.Success) {</span>
+<span class="nc" id="L121">                    soccerFields.value = result.soccerFields</span>
+                }
+<span class="nc" id="L123">            }</span>
+<span class="nc" id="L124">        }</span>
+<span class="nc" id="L125">    }</span>
+
+    private fun validateBasicInfo(currentErrors: MutableMap&lt;String, String?&gt;) {
+<span class="nc bnc" id="L128" title="All 2 branches missed.">        if (name.value.isBlank()) {</span>
+<span class="nc" id="L129">            currentErrors[&quot;name&quot;] = &quot;Campo obligatorio&quot;</span>
+        }
+<span class="nc bnc" id="L131" title="All 2 branches missed.">        if (price.value.isBlank()) {</span>
+<span class="nc" id="L132">            currentErrors[&quot;price&quot;] = &quot;Campo obligatorio&quot;</span>
+<span class="nc bnc" id="L133" title="All 2 branches missed.">        } else if (price.value.toDoubleOrNull() == null) {</span>
+<span class="nc" id="L134">            currentErrors[&quot;price&quot;] = &quot;Debe ser un número&quot;</span>
+        }
+
+<span class="nc bnc" id="L137" title="All 2 branches missed.">        if (maxPlayers.value.isBlank()) {</span>
+<span class="nc" id="L138">            currentErrors[&quot;maxPlayers&quot;] = &quot;Campo obligatorio&quot;</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">        } else if (maxPlayers.value.toIntOrNull() == null) {</span>
+<span class="nc" id="L140">            currentErrors[&quot;maxPlayers&quot;] = &quot;Debe ser un número entero&quot;</span>
+        }
+<span class="nc" id="L142">    }</span>
+
+    private fun validateDimensions(currentErrors: MutableMap&lt;String, String?&gt;) {
+<span class="nc bnc" id="L145" title="All 6 branches missed.">        if (sizeLength.value.isNotEmpty() &amp;&amp; sizeLength.value.toDoubleOrNull() == null) {</span>
+<span class="nc" id="L146">            currentErrors[&quot;sizeLength&quot;] = &quot;Debe ser un número&quot;</span>
+        }
+<span class="nc bnc" id="L148" title="All 6 branches missed.">        if (sizeWidth.value.isNotEmpty() &amp;&amp; sizeWidth.value.toDoubleOrNull() == null) {</span>
+<span class="nc" id="L149">            currentErrors[&quot;sizeWidth&quot;] = &quot;Debe ser un número&quot;</span>
+        }
+<span class="nc bnc" id="L151" title="All 6 branches missed.">        if (goalSizeHeight.value.isNotEmpty() &amp;&amp; goalSizeHeight.value.toDoubleOrNull() == null) {</span>
+<span class="nc" id="L152">            currentErrors[&quot;goalSizeHeight&quot;] = &quot;Debe ser un número&quot;</span>
+        }
+<span class="nc bnc" id="L154" title="All 6 branches missed.">        if (goalSizeWidth.value.isNotEmpty() &amp;&amp; goalSizeWidth.value.toDoubleOrNull() == null) {</span>
+<span class="nc" id="L155">            currentErrors[&quot;goalSizeWidth&quot;] = &quot;Debe ser un número&quot;</span>
+        }
+<span class="nc" id="L157">    }</span>
+
+    fun createSoccerFieldIfValid() {
+<span class="nc" id="L160">        val currentErrors = mutableMapOf&lt;String, String?&gt;()</span>
+<span class="nc" id="L161">        validateBasicInfo(currentErrors)</span>
+<span class="nc" id="L162">        validateDimensions(currentErrors)</span>
+
+<span class="nc" id="L164">        val existingName = soccerFields.value.any {</span>
+<span class="nc" id="L165">            it.name.trim().equals(name.value.trim(), ignoreCase = true)</span>
+        }
+<span class="nc bnc" id="L167" title="All 2 branches missed.">        if (existingName) {</span>
+<span class="nc" id="L168">            currentErrors[&quot;name&quot;] = &quot;Ya existe una cancha con ese nombre&quot;</span>
+        }
+
+<span class="nc" id="L171">        errors.value = currentErrors</span>
+
+<span class="nc bnc" id="L173" title="All 2 branches missed.">        if (currentErrors.isEmpty()) {</span>
+<span class="nc" id="L174">            val newSoccerField = SoccerField(</span>
+<span class="nc" id="L175">                name = name.value,</span>
+<span class="nc" id="L176">                priceHour = price.value.toDouble(),</span>
+<span class="nc" id="L177">                maxPlayers = maxPlayers.value.toInt(),</span>
+<span class="nc" id="L178">                size = getFieldSize(),</span>
+<span class="nc" id="L179">                goalSize = getGoalSize(),</span>
+<span class="nc" id="L180">                type = type.value</span>
+            )
+<span class="nc" id="L182">            createSoccerField(newSoccerField)</span>
+        }
+<span class="nc" id="L184">    }</span>
+
+    fun updateSoccerField(updatedField: SoccerField) {
+<span class="nc" id="L187">        viewModelScope.launch {</span>
+<span class="nc" id="L188">            repositoryStoreAuth.updateSoccerField(updatedField)</span>
+<span class="nc" id="L189">        }</span>
+<span class="nc" id="L190">    }</span>
+
+    fun resetForm() {
+<span class="nc" id="L193">        name.value = &quot;&quot;</span>
+<span class="nc" id="L194">        price.value = &quot;&quot;</span>
+<span class="nc" id="L195">        maxPlayers.value = &quot;&quot;</span>
+<span class="nc" id="L196">        type.value = &quot;&quot;</span>
+<span class="nc" id="L197">        sizeLength.value = &quot;&quot;</span>
+<span class="nc" id="L198">        sizeWidth.value = &quot;&quot;</span>
+<span class="nc" id="L199">        goalSizeWidth.value = &quot;&quot;</span>
+<span class="nc" id="L200">        goalSizeHeight.value = &quot;&quot;</span>
+<span class="nc" id="L201">        stateCreateSoccerField.value = StateSoccerField.Empty</span>
+<span class="nc" id="L202">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

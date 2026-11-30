@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SearchBar.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.components</a> &gt; <span class="el_source">SearchBar.kt</span></div><h1>SearchBar.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.components
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+
+@Composable
+<span class="nc" id="L17">fun SearchBar(</span>
+    query: String,
+    imageVector: ImageVector,
+    onQueryChange: (String) -&gt; Unit
+<span class="nc bnc" id="L21" title="All 18 branches missed.">) {</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">    TextField(</span>
+<span class="nc" id="L23">        value = query,</span>
+<span class="nc" id="L24">        onValueChange = onQueryChange,</span>
+<span class="nc bnc" id="L25" title="All 2 branches missed.">        placeholder = { Text(&quot;Búsqueda&quot;) },</span>
+<span class="nc" id="L26">        trailingIcon = {</span>
+<span class="nc bnc" id="L27" title="All 2 branches missed.">            Icon(</span>
+<span class="nc" id="L28">                imageVector = imageVector,</span>
+<span class="nc" id="L29">                contentDescription = &quot;Buscar&quot;</span>
+            )
+<span class="nc" id="L31">        },</span>
+<span class="nc" id="L32">        shape = RoundedCornerShape(50),</span>
+<span class="nc" id="L33">        colors = TextFieldDefaults.colors(</span>
+<span class="nc" id="L34">            focusedIndicatorColor = Color.Transparent,</span>
+<span class="nc" id="L35">            unfocusedIndicatorColor = Color.Transparent,</span>
+<span class="nc" id="L36">            disabledIndicatorColor = Color.Transparent,</span>
+        ),
+<span class="nc" id="L38">        singleLine = true,</span>
+<span class="nc" id="L39">        modifier = Modifier</span>
+<span class="nc" id="L40">            .fillMaxWidth()</span>
+<span class="nc" id="L41">            .height(56.dp)</span>
+    )
+<span class="nc bnc" id="L43" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

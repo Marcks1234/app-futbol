@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CardReserveDetail.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.components</a> &gt; <span class="el_source">CardReserveDetail.kt</span></div><h1>CardReserveDetail.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
+import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.ReceiptLong
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.appfulbo.model.DaysOfWeek
+import com.example.appfulbo.ui.theme.PrimaryColor
+import com.example.appfulbo.utils.sortHours
+
+@Composable
+<span class="nc" id="L38">fun CardReserveDetail(</span>
+<span class="nc bnc" id="L39" title="All 2 branches missed.">    modifier: Modifier = Modifier,</span>
+    dayOfWeek: DaysOfWeek,
+    selectedHours: Set&lt;String&gt;,
+    total: Double
+<span class="nc bnc" id="L43" title="All 28 branches missed.">) {</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">    ElevatedCard(</span>
+<span class="nc" id="L45">        modifier = modifier.fillMaxWidth(),</span>
+<span class="nc" id="L46">        shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L47">        colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L48">        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)</span>
+<span class="nc" id="L49">    ) {</span>
+<span class="nc" id="L50">        Column(</span>
+<span class="nc" id="L51">            modifier = Modifier</span>
+<span class="nc" id="L52">                .fillMaxWidth()</span>
+<span class="nc" id="L53">                .padding(16.dp),</span>
+<span class="nc" id="L54">            verticalArrangement = Arrangement.spacedBy(12.dp)</span>
+        ) {
+<span class="nc" id="L56">            Row(</span>
+<span class="nc" id="L57">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L58">                verticalAlignment = Alignment.CenterVertically</span>
+            ) {
+<span class="nc" id="L60">                Icon(</span>
+<span class="nc" id="L61">                    imageVector = Icons.AutoMirrored.Filled.ReceiptLong,</span>
+<span class="nc" id="L62">                    contentDescription = null,</span>
+<span class="nc" id="L63">                    tint = PrimaryColor,</span>
+<span class="nc" id="L64">                    modifier = Modifier.size(24.dp)</span>
+                )
+<span class="nc" id="L66">                Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc" id="L67">                Text(</span>
+<span class="nc" id="L68">                    text = &quot;Resumen de Reserva&quot;,</span>
+<span class="nc" id="L69">                    fontSize = 18.sp,</span>
+<span class="nc" id="L70">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L71">                    color = Color.DarkGray</span>
+                )
+<span class="nc" id="L73">            }</span>
+
+<span class="nc" id="L75">            HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L77">            Row(verticalAlignment = Alignment.CenterVertically) {</span>
+<span class="nc" id="L78">                Icon(</span>
+<span class="nc" id="L79">                    imageVector = Icons.Default.CalendarToday,</span>
+<span class="nc" id="L80">                    contentDescription = null,</span>
+<span class="nc" id="L81">                    tint = Color.Gray,</span>
+<span class="nc" id="L82">                    modifier = Modifier.size(18.dp)</span>
+                )
+<span class="nc" id="L84">                Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc" id="L85">                Column {</span>
+<span class="nc" id="L86">                    Text(&quot;Fecha Seleccionada&quot;, fontSize = 12.sp, color = Color.Gray)</span>
+<span class="nc" id="L87">                    Text(</span>
+<span class="nc" id="L88">                        text = dayOfWeek.dataTime,</span>
+<span class="nc" id="L89">                        fontSize = 15.sp,</span>
+<span class="nc" id="L90">                        fontWeight = FontWeight.SemiBold,</span>
+<span class="nc" id="L91">                        color = Color.DarkGray</span>
+                    )
+<span class="nc" id="L93">                }</span>
+<span class="nc" id="L94">            }</span>
+
+<span class="nc" id="L96">            Row(verticalAlignment = Alignment.CenterVertically) {</span>
+<span class="nc" id="L97">                Icon(</span>
+<span class="nc" id="L98">                    imageVector = Icons.Default.Schedule,</span>
+<span class="nc" id="L99">                    contentDescription = null,</span>
+<span class="nc" id="L100">                    tint = Color.Gray,</span>
+<span class="nc" id="L101">                    modifier = Modifier.size(18.dp)</span>
+                )
+<span class="nc" id="L103">                Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc" id="L104">                Text(&quot;Horas Elegidas&quot;, fontSize = 12.sp, color = Color.Gray)</span>
+<span class="nc" id="L105">            }</span>
+
+<span class="nc bnc" id="L107" title="All 4 branches missed.">            if (selectedHours.isNotEmpty()) {</span>
+<span class="nc" id="L108">                LazyRow(</span>
+<span class="nc" id="L109">                    horizontalArrangement = Arrangement.spacedBy(8.dp),</span>
+<span class="nc" id="L110">                    modifier = Modifier.fillMaxWidth()</span>
+<span class="nc" id="L111">                ) {</span>
+<span class="nc" id="L112">                    items(sortHours(selectedHours.toList())) { hour -&gt;</span>
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            border = BorderStroke(1.dp, PrimaryColor),
+                            color = PrimaryColor.copy(alpha = 0.08f)
+<span class="nc" id="L117">                        ) {</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">                            Text(</span>
+<span class="nc" id="L119">                                text = hour,</span>
+<span class="nc" id="L120">                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),</span>
+<span class="nc" id="L121">                                fontSize = 13.sp,</span>
+<span class="nc" id="L122">                                fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L123">                                color = PrimaryColor</span>
+                            )
+<span class="nc" id="L125">                        }</span>
+                    }
+<span class="nc" id="L127">                }</span>
+            } else {
+<span class="nc" id="L129">                Text(</span>
+<span class="nc" id="L130">                    text = &quot;No has seleccionado ningún horario&quot;,</span>
+<span class="nc" id="L131">                    fontSize = 13.sp,</span>
+<span class="nc" id="L132">                    color = Color.Red.copy(alpha = 0.8f)</span>
+                )
+            }
+
+<span class="nc" id="L136">            HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L138">            Row(</span>
+<span class="nc" id="L139">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L140">                horizontalArrangement = Arrangement.SpaceBetween,</span>
+<span class="nc" id="L141">                verticalAlignment = Alignment.CenterVertically</span>
+            ) {
+<span class="nc" id="L143">                Text(</span>
+<span class="nc" id="L144">                    text = &quot;Monto Total a Pagar&quot;,</span>
+<span class="nc" id="L145">                    fontSize = 15.sp,</span>
+<span class="nc" id="L146">                    fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L147">                    color = Color.DarkGray</span>
+                )
+
+<span class="nc" id="L150">                Surface(</span>
+<span class="nc" id="L151">                    color = PrimaryColor,</span>
+<span class="nc" id="L152">                    shape = RoundedCornerShape(12.dp)</span>
+<span class="nc" id="L153">                ) {</span>
+<span class="nc bnc" id="L154" title="All 2 branches missed.">                    Text(</span>
+<span class="nc" id="L155">                        text = &quot;S/ ${&quot;%.2f&quot;.format(total)}&quot;,</span>
+<span class="nc" id="L156">                        fontSize = 18.sp,</span>
+<span class="nc" id="L157">                        fontWeight = FontWeight.ExtraBold,</span>
+<span class="nc" id="L158">                        color = Color.White,</span>
+<span class="nc" id="L159">                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)</span>
+                    )
+<span class="nc" id="L161">                }</span>
+<span class="nc" id="L162">            }</span>
+<span class="nc" id="L163">        }</span>
+<span class="nc" id="L164">    }</span>
+<span class="nc bnc" id="L165" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReserveListViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.admin.reserve</a> &gt; <span class="el_source">ReserveListViewModel.kt</span></div><h1>ReserveListViewModel.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.admin.reserve
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.appfulbo.data.repository.fireBase.authentication.FireBaseAuthRepository
+import com.example.appfulbo.data.repository.fireBase.store.FireBaseStoreRepository
+import com.example.appfulbo.model.ReservationDetails
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.text.SimpleDateFormat
+import java.util.Locale
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L15">@HiltViewModel</span>
+<span class="nc" id="L16">class ReserveListViewModel @Inject constructor(</span>
+<span class="nc" id="L17">    private val repositoryFireStore: FireBaseStoreRepository,</span>
+<span class="nc" id="L18">    private val repositoryFireAuth: FireBaseAuthRepository</span>
+) : ViewModel() {
+<span class="nc" id="L20">    var detailReserves = MutableStateFlow&lt;List&lt;ReservationDetails&gt;&gt;(emptyList())</span>
+        private set
+
+    fun getReserveDetail() {
+<span class="nc" id="L24">        viewModelScope.launch {</span>
+<span class="nc" id="L25">            val userId = repositoryFireAuth.currentUid()</span>
+<span class="nc bnc" id="L26" title="All 2 branches missed.">            userId?.let {</span>
+<span class="nc" id="L27">                repositoryFireStore.getReservesWithUserId(userId).collect { reserves -&gt;</span>
+<span class="nc" id="L28">                    detailReserves.value = reserves</span>
+<span class="nc" id="L29">                }</span>
+<span class="nc" id="L30">            }</span>
+<span class="nc" id="L31">        }</span>
+<span class="nc" id="L32">    }</span>
+
+<span class="nc" id="L34">    fun filterReserves(query: String = &quot;&quot;, dateReserve: String = &quot;&quot;): List&lt;ReservationDetails&gt; {</span>
+<span class="nc" id="L35">        val sdf = SimpleDateFormat(&quot;dd/MM/yyyy&quot;, Locale.getDefault())</span>
+<span class="nc" id="L36">        return detailReserves.value</span>
+<span class="nc" id="L37">            .filter {</span>
+<span class="nc" id="L38">                val name = it.soccerField.name.lowercase()</span>
+<span class="nc" id="L39">                val date = it.reserva.date</span>
+<span class="nc" id="L40">                val queryEqual = query.lowercase()</span>
+<span class="nc" id="L41">                val equalName = name.contains(queryEqual)</span>
+<span class="nc bnc" id="L42" title="All 4 branches missed.">                val equialDate = if (dateReserve.isNotEmpty()) date.contains(dateReserve) else true</span>
+<span class="nc bnc" id="L43" title="All 4 branches missed.">                equalName &amp;&amp; equialDate</span>
+            }
+<span class="nc" id="L45">            .sortedByDescending { sdf.parse(it.reserva.date) }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

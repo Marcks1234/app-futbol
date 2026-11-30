@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PlaceView.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.admin.place</a> &gt; <span class="el_source">PlaceView.kt</span></div><h1>PlaceView.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.admin.place
+
+import android.widget.Toast
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Room
+import androidx.compose.material.icons.filled.Store
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
+import com.example.appfulbo.model.Location
+import com.example.appfulbo.model.OpeningHours
+import com.example.appfulbo.model.Place
+import com.example.appfulbo.ui.screens.admin.profile.TextEdit
+import com.example.appfulbo.ui.states.GeneralState
+import com.example.appfulbo.ui.theme.PrimaryColor
+import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.compose.GoogleMap
+import com.google.maps.android.compose.MapUiSettings
+import com.google.maps.android.compose.Marker
+import com.google.maps.android.compose.MarkerState
+import com.google.maps.android.compose.rememberCameraPositionState
+import java.util.Locale
+
+@Composable
+<span class="nc bnc" id="L70" title="All 22 branches missed.">fun PlaceAdminView(viewModel: PlaceViewModel = hiltViewModel()) {</span>
+<span class="nc" id="L71">    val place by viewModel.place.collectAsState()</span>
+<span class="nc" id="L72">    val saveState by viewModel.saveState.collectAsState()</span>
+<span class="nc" id="L73">    val context = LocalContext.current</span>
+<span class="nc" id="L74">    var showDialog by remember { mutableStateOf(false) }</span>
+
+<span class="nc" id="L76">    val cameraPositionState = rememberCameraPositionState()</span>
+
+<span class="nc bnc" id="L78" title="All 8 branches missed.">    LaunchedEffect(Unit) {</span>
+<span class="nc" id="L79">        viewModel.getPlace()</span>
+<span class="nc" id="L80">    }</span>
+
+<span class="nc bnc" id="L82" title="All 2 branches missed.">    LaunchedEffect(place.location) {</span>
+<span class="nc bnc" id="L83" title="All 8 branches missed.">        if (place.location.longitude != 0.0 &amp;&amp; place.location.latitude != 0.0) {</span>
+<span class="nc" id="L84">            cameraPositionState.position = CameraPosition.fromLatLngZoom(</span>
+<span class="nc" id="L85">                LatLng(place.location.latitude, place.location.longitude),</span>
+<span class="nc" id="L86">                15f</span>
+            )
+        }
+<span class="nc" id="L89">    }</span>
+
+<span class="nc bnc" id="L91" title="All 8 branches missed.">    LaunchedEffect(saveState) {</span>
+<span class="nc" id="L92">        when (saveState) {</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">            is GeneralState.Success -&gt; {</span>
+<span class="nc" id="L94">                Toast.makeText(context, &quot;¡Local guardado correctamente!&quot;, Toast.LENGTH_SHORT).show()</span>
+<span class="nc" id="L95">                showDialog = false</span>
+<span class="nc" id="L96">                viewModel.resetSaveState()</span>
+            }
+<span class="nc bnc" id="L98" title="All 2 branches missed.">            is GeneralState.Error -&gt; {</span>
+<span class="nc" id="L99">                val errorMsg = (saveState as GeneralState.Error).error</span>
+<span class="nc" id="L100">                Toast.makeText(context, &quot;Error: $errorMsg&quot;, Toast.LENGTH_SHORT).show()</span>
+<span class="nc" id="L101">                viewModel.resetSaveState()</span>
+            }
+            else -&gt; {}
+        }
+<span class="nc" id="L105">    }</span>
+
+<span class="nc" id="L107">    Box(modifier = Modifier.fillMaxSize()) {</span>
+<span class="nc" id="L108">        Column(</span>
+<span class="nc" id="L109">            Modifier</span>
+<span class="nc" id="L110">                .fillMaxSize()</span>
+<span class="nc" id="L111">                .padding(16.dp)</span>
+<span class="nc" id="L112">                .verticalScroll(rememberScrollState()),</span>
+<span class="nc" id="L113">            horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="nc" id="L114">            verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+        ) {
+<span class="nc" id="L116">            Text(</span>
+<span class="nc" id="L117">                &quot;Mi Establecimiento&quot;,</span>
+<span class="nc" id="L118">                fontSize = 24.sp,</span>
+<span class="nc" id="L119">                fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L120">                color = PrimaryColor</span>
+            )
+
+<span class="nc bnc" id="L123" title="All 4 branches missed.">            if (place.name.isEmpty()) {</span>
+<span class="nc" id="L124">                ElevatedCard(</span>
+<span class="nc" id="L125">                    modifier = Modifier</span>
+<span class="nc" id="L126">                        .fillMaxWidth()</span>
+<span class="nc" id="L127">                        .padding(vertical = 24.dp),</span>
+<span class="nc" id="L128">                    shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L129">                    colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L130">                    elevation = CardDefaults.cardElevation(6.dp)</span>
+<span class="nc" id="L131">                ) {</span>
+<span class="nc" id="L132">                    Column(</span>
+<span class="nc" id="L133">                        modifier = Modifier</span>
+<span class="nc" id="L134">                            .fillMaxWidth()</span>
+<span class="nc" id="L135">                            .padding(24.dp),</span>
+<span class="nc" id="L136">                        horizontalAlignment = Alignment.CenterHorizontally,</span>
+<span class="nc" id="L137">                        verticalArrangement = Arrangement.spacedBy(16.dp)</span>
+                    ) {
+<span class="nc" id="L139">                        Icon(</span>
+<span class="nc" id="L140">                            imageVector = Icons.Default.Store,</span>
+<span class="nc" id="L141">                            contentDescription = null,</span>
+<span class="nc" id="L142">                            tint = PrimaryColor,</span>
+<span class="nc" id="L143">                            modifier = Modifier</span>
+<span class="nc" id="L144">                                .height(64.dp)</span>
+<span class="nc" id="L145">                                .width(64.dp)</span>
+                        )
+<span class="nc" id="L147">                        Text(</span>
+<span class="nc" id="L148">                            &quot;Aún no has registrado tu local&quot;,</span>
+<span class="nc" id="L149">                            fontSize = 18.sp,</span>
+<span class="nc" id="L150">                            fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L151">                            color = Color.DarkGray</span>
+                        )
+<span class="nc" id="L153">                        Text(</span>
+<span class="nc" id="L154">                            &quot;Agrega la información de tu establecimiento para que los usuarios puedan encontrarlo y reservar sus canchas.&quot;,</span>
+<span class="nc" id="L155">                            fontSize = 14.sp,</span>
+<span class="nc" id="L156">                            color = Color.Gray,</span>
+<span class="nc" id="L157">                            modifier = Modifier.padding(horizontal = 8.dp)</span>
+                        )
+<span class="nc" id="L159">                        Button(</span>
+<span class="nc" id="L160">                            onClick = { showDialog = true },</span>
+<span class="nc" id="L161">                            colors = ButtonDefaults.buttonColors(containerColor = PrimaryColor),</span>
+<span class="nc" id="L162">                            shape = RoundedCornerShape(12.dp)</span>
+<span class="nc" id="L163">                        ) {</span>
+<span class="nc" id="L164">                            Icon(Icons.Default.Add, contentDescription = null)</span>
+<span class="nc" id="L165">                            Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">                            Text(&quot;Registrar Local&quot;)</span>
+<span class="nc" id="L167">                        }</span>
+<span class="nc" id="L168">                    }</span>
+<span class="nc" id="L169">                }</span>
+<span class="nc" id="L170">            } else {</span>
+<span class="nc" id="L171">                ElevatedCard(</span>
+<span class="nc" id="L172">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L173">                    shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L174">                    colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L175">                    elevation = CardDefaults.cardElevation(4.dp)</span>
+<span class="nc" id="L176">                ) {</span>
+<span class="nc" id="L177">                    Column(modifier = Modifier.padding(16.dp)) {</span>
+<span class="nc bnc" id="L178" title="All 4 branches missed.">                        if (place.imageURL.isNotEmpty()) {</span>
+<span class="nc" id="L179">                            AsyncImage(</span>
+<span class="nc" id="L180">                                model = place.imageURL,</span>
+<span class="nc" id="L181">                                contentDescription = &quot;Imagen del local&quot;,</span>
+<span class="nc" id="L182">                                modifier = Modifier</span>
+<span class="nc" id="L183">                                    .fillMaxWidth()</span>
+<span class="nc" id="L184">                                    .height(180.dp)</span>
+<span class="nc" id="L185">                                    .clip(RoundedCornerShape(12.dp)),</span>
+<span class="nc" id="L186">                                contentScale = ContentScale.Crop</span>
+                            )
+<span class="nc" id="L188">                            Spacer(modifier = Modifier.height(12.dp))</span>
+<span class="nc" id="L189">                        }</span>
+
+<span class="nc" id="L191">                        TextEdit(icon = Icons.Default.Room, field = &quot;Nombre del local&quot;, value = place.name)</span>
+<span class="nc" id="L192">                        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))</span>
+<span class="nc" id="L193">                        TextEdit(icon = Icons.Default.Room, field = &quot;Dirección&quot;, value = place.location.address)</span>
+<span class="nc" id="L194">                        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))</span>
+<span class="nc" id="L195">                        TextEdit(</span>
+<span class="nc" id="L196">                            icon = Icons.Default.Timer,</span>
+<span class="nc" id="L197">                            field = &quot;Horario de Atención&quot;,</span>
+<span class="nc bnc" id="L198" title="All 8 branches missed.">                            value = if (place.openingHours.open.isNotEmpty() &amp;&amp; place.openingHours.close.isNotEmpty())</span>
+<span class="nc" id="L199">                                &quot;${place.openingHours.open} - ${place.openingHours.close}&quot;</span>
+<span class="nc" id="L200">                            else &quot;No especificado&quot;</span>
+                        )
+<span class="nc" id="L202">                    }</span>
+<span class="nc" id="L203">                }</span>
+
+<span class="nc" id="L205">                Card(</span>
+<span class="nc" id="L206">                    modifier = Modifier</span>
+<span class="nc" id="L207">                        .fillMaxWidth()</span>
+<span class="nc" id="L208">                        .height(260.dp),</span>
+<span class="nc" id="L209">                    shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L210">                    elevation = CardDefaults.cardElevation(4.dp)</span>
+<span class="nc" id="L211">                ) {</span>
+<span class="nc bnc" id="L212" title="All 2 branches missed.">                    GoogleMap(</span>
+<span class="nc" id="L213">                        modifier = Modifier.fillMaxSize(),</span>
+<span class="nc" id="L214">                        cameraPositionState = cameraPositionState</span>
+<span class="nc" id="L215">                    ) {</span>
+<span class="nc bnc" id="L216" title="All 8 branches missed.">                        if (place.location.latitude != 0.0 &amp;&amp; place.location.longitude != 0.0) {</span>
+<span class="nc" id="L217">                            Marker(</span>
+<span class="nc" id="L218">                                title = place.name,</span>
+<span class="nc" id="L219">                                state = MarkerState(</span>
+<span class="nc" id="L220">                                    position = LatLng(place.location.latitude, place.location.longitude)</span>
+                                )
+                            )
+<span class="nc bnc" id="L223" title="All 2 branches missed.">                        }</span>
+<span class="nc" id="L224">                    }</span>
+<span class="nc" id="L225">                }</span>
+            }
+<span class="nc" id="L227">        }</span>
+
+<span class="nc bnc" id="L229" title="All 4 branches missed.">        if (place.name.isNotEmpty()) {</span>
+<span class="nc" id="L230">            FloatingActionButton(</span>
+<span class="nc" id="L231">                onClick = { showDialog = true },</span>
+<span class="nc" id="L232">                containerColor = PrimaryColor,</span>
+<span class="nc" id="L233">                contentColor = Color.White,</span>
+<span class="nc" id="L234">                modifier = Modifier</span>
+<span class="nc" id="L235">                    .align(Alignment.BottomEnd)</span>
+<span class="nc" id="L236">                    .padding(24.dp)</span>
+<span class="nc" id="L237">            ) {</span>
+<span class="nc bnc" id="L238" title="All 2 branches missed.">                Icon(Icons.Default.Edit, contentDescription = &quot;Editar Local&quot;)</span>
+<span class="nc" id="L239">            }</span>
+<span class="nc" id="L240">        }</span>
+<span class="nc" id="L241">    }</span>
+
+<span class="nc bnc" id="L243" title="All 2 branches missed.">    if (showDialog) {</span>
+<span class="nc" id="L244">        AddEditPlaceDialog(</span>
+<span class="nc" id="L245">            currentPlace = place,</span>
+<span class="nc" id="L246">            isLoading = saveState is GeneralState.Loading,</span>
+<span class="nc" id="L247">            onDismiss = { showDialog = false },</span>
+<span class="nc bnc" id="L248" title="All 6 branches missed.">            onSave = { updatedPlace -&gt;</span>
+<span class="nc" id="L249">                viewModel.savePlace(updatedPlace)</span>
+<span class="nc" id="L250">            }</span>
+        )
+<span class="nc bnc" id="L252" title="All 2 branches missed.">    }</span>
+<span class="nc bnc" id="L253" title="All 2 branches missed.">}</span>
+
+@Composable
+<span class="nc" id="L256">fun AddEditPlaceDialog(</span>
+    currentPlace: Place,
+    isLoading: Boolean,
+    onDismiss: () -&gt; Unit,
+    onSave: (Place) -&gt; Unit
+<span class="nc bnc" id="L261" title="All 24 branches missed.">) {</span>
+<span class="nc" id="L262">    var name by remember { mutableStateOf(currentPlace.name) }</span>
+<span class="nc" id="L263">    var address by remember { mutableStateOf(currentPlace.location.address) }</span>
+
+<span class="nc bnc" id="L265" title="All 4 branches missed.">    val initialLat = if (currentPlace.location.latitude != 0.0) currentPlace.location.latitude else -12.046374</span>
+<span class="nc bnc" id="L266" title="All 4 branches missed.">    val initialLng = if (currentPlace.location.longitude != 0.0) currentPlace.location.longitude else -77.042793</span>
+
+<span class="nc" id="L268">    var selectedLatLng by remember { mutableStateOf(LatLng(initialLat, initialLng)) }</span>
+
+<span class="nc" id="L270">    var latitude by remember { mutableStateOf(String.format(Locale.US, &quot;%.6f&quot;, selectedLatLng.latitude)) }</span>
+<span class="nc" id="L271">    var longitude by remember { mutableStateOf(String.format(Locale.US, &quot;%.6f&quot;, selectedLatLng.longitude)) }</span>
+
+<span class="nc" id="L273">    var openHour by remember { mutableStateOf(currentPlace.openingHours.open) }</span>
+<span class="nc" id="L274">    var closeHour by remember { mutableStateOf(currentPlace.openingHours.close) }</span>
+<span class="nc" id="L275">    var imageUrl by remember { mutableStateOf(currentPlace.imageURL) }</span>
+
+<span class="nc" id="L277">    val dialogCameraPositionState = rememberCameraPositionState {</span>
+<span class="nc" id="L278">        position = CameraPosition.fromLatLngZoom(selectedLatLng, 15f)</span>
+<span class="nc" id="L279">    }</span>
+
+<span class="nc bnc" id="L281" title="All 2 branches missed.">    AlertDialog(</span>
+<span class="nc bnc" id="L282" title="All 6 branches missed.">        onDismissRequest = { if (!isLoading) onDismiss() },</span>
+<span class="nc" id="L283">        title = {</span>
+<span class="nc bnc" id="L284" title="All 2 branches missed.">            Text(</span>
+<span class="nc bnc" id="L285" title="All 4 branches missed.">                if (currentPlace.name.isEmpty()) &quot;Registrar Local&quot; else &quot;Editar Local&quot;,</span>
+<span class="nc" id="L286">                fontWeight = FontWeight.Bold</span>
+            )
+<span class="nc" id="L288">        },</span>
+<span class="nc" id="L289">        text = {</span>
+<span class="nc" id="L290">            Column(</span>
+<span class="nc" id="L291">                modifier = Modifier</span>
+<span class="nc" id="L292">                    .fillMaxWidth()</span>
+<span class="nc" id="L293">                    .verticalScroll(rememberScrollState()),</span>
+<span class="nc" id="L294">                verticalArrangement = Arrangement.spacedBy(10.dp)</span>
+            ) {
+<span class="nc" id="L296">                OutlinedTextField(</span>
+<span class="nc" id="L297">                    value = name,</span>
+<span class="nc" id="L298">                    onValueChange = { name = it },</span>
+<span class="nc bnc" id="L299" title="All 2 branches missed.">                    label = { Text(&quot;Nombre del Local&quot;) },</span>
+<span class="nc" id="L300">                    modifier = Modifier.fillMaxWidth()</span>
+                )
+<span class="nc" id="L302">                OutlinedTextField(</span>
+<span class="nc" id="L303">                    value = address,</span>
+<span class="nc" id="L304">                    onValueChange = { address = it },</span>
+<span class="nc bnc" id="L305" title="All 2 branches missed.">                    label = { Text(&quot;Dirección&quot;) },</span>
+<span class="nc" id="L306">                    modifier = Modifier.fillMaxWidth()</span>
+                )
+
+<span class="nc" id="L309">                Text(</span>
+<span class="nc" id="L310">                    &quot;Ubicación en el Mapa&quot;,</span>
+<span class="nc" id="L311">                    fontWeight = FontWeight.SemiBold,</span>
+<span class="nc" id="L312">                    fontSize = 14.sp,</span>
+<span class="nc" id="L313">                    color = PrimaryColor,</span>
+<span class="nc" id="L314">                    modifier = Modifier.padding(top = 4.dp)</span>
+                )
+<span class="nc" id="L316">                Text(</span>
+<span class="nc" id="L317">                    &quot;Toca el mapa para colocar el marcador de tu establecimiento:&quot;,</span>
+<span class="nc" id="L318">                    fontSize = 12.sp,</span>
+<span class="nc" id="L319">                    color = Color.Gray</span>
+                )
+
+<span class="nc" id="L322">                Card(</span>
+<span class="nc" id="L323">                    modifier = Modifier</span>
+<span class="nc" id="L324">                        .fillMaxWidth()</span>
+<span class="nc" id="L325">                        .height(200.dp),</span>
+<span class="nc" id="L326">                    shape = RoundedCornerShape(16.dp),</span>
+<span class="nc" id="L327">                    elevation = CardDefaults.cardElevation(2.dp)</span>
+<span class="nc" id="L328">                ) {</span>
+<span class="nc bnc" id="L329" title="All 2 branches missed.">                    GoogleMap(</span>
+<span class="nc" id="L330">                        modifier = Modifier.fillMaxSize(),</span>
+<span class="nc" id="L331">                        cameraPositionState = dialogCameraPositionState,</span>
+<span class="nc" id="L332">                        uiSettings = MapUiSettings(</span>
+<span class="nc" id="L333">                            zoomControlsEnabled = true,</span>
+<span class="nc" id="L334">                            myLocationButtonEnabled = false</span>
+                        ),
+<span class="nc" id="L336">                        onMapClick = { latLng -&gt;</span>
+<span class="nc" id="L337">                            selectedLatLng = latLng</span>
+<span class="nc" id="L338">                            latitude = String.format(Locale.US, &quot;%.6f&quot;, latLng.latitude)</span>
+<span class="nc" id="L339">                            longitude = String.format(Locale.US, &quot;%.6f&quot;, latLng.longitude)</span>
+<span class="nc" id="L340">                        }</span>
+<span class="nc" id="L341">                    ) {</span>
+<span class="nc bnc" id="L342" title="All 2 branches missed.">                        Marker(</span>
+<span class="nc" id="L343">                            state = remember(selectedLatLng) { MarkerState(position = selectedLatLng) },</span>
+<span class="nc bnc" id="L344" title="All 4 branches missed.">                            title = name.ifEmpty { &quot;Ubicación del Local&quot; },</span>
+<span class="nc" id="L345">                            snippet = address</span>
+                        )
+<span class="nc" id="L347">                    }</span>
+<span class="nc" id="L348">                }</span>
+
+<span class="nc" id="L350">                Row(</span>
+<span class="nc" id="L351">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L352">                    horizontalArrangement = Arrangement.spacedBy(8.dp)</span>
+                ) {
+<span class="nc" id="L354">                    OutlinedTextField(</span>
+<span class="nc" id="L355">                        value = latitude,</span>
+<span class="nc" id="L356">                        onValueChange = { newLat -&gt;</span>
+<span class="nc" id="L357">                            latitude = newLat</span>
+<span class="nc bnc" id="L358" title="All 2 branches missed.">                            newLat.toDoubleOrNull()?.let { latVal -&gt;</span>
+<span class="nc" id="L359">                                selectedLatLng = LatLng(latVal, selectedLatLng.longitude)</span>
+<span class="nc" id="L360">                                dialogCameraPositionState.position = CameraPosition.fromLatLngZoom(selectedLatLng, 15f)</span>
+<span class="nc" id="L361">                            }</span>
+<span class="nc" id="L362">                        },</span>
+<span class="nc bnc" id="L363" title="All 2 branches missed.">                        label = { Text(&quot;Latitud&quot;) },</span>
+<span class="nc" id="L364">                        modifier = Modifier.weight(1f)</span>
+                    )
+<span class="nc" id="L366">                    OutlinedTextField(</span>
+<span class="nc" id="L367">                        value = longitude,</span>
+<span class="nc" id="L368">                        onValueChange = { newLng -&gt;</span>
+<span class="nc" id="L369">                            longitude = newLng</span>
+<span class="nc bnc" id="L370" title="All 2 branches missed.">                            newLng.toDoubleOrNull()?.let { lngVal -&gt;</span>
+<span class="nc" id="L371">                                selectedLatLng = LatLng(selectedLatLng.latitude, lngVal)</span>
+<span class="nc" id="L372">                                dialogCameraPositionState.position = CameraPosition.fromLatLngZoom(selectedLatLng, 15f)</span>
+<span class="nc" id="L373">                            }</span>
+<span class="nc" id="L374">                        },</span>
+<span class="nc bnc" id="L375" title="All 2 branches missed.">                        label = { Text(&quot;Longitud&quot;) },</span>
+<span class="nc" id="L376">                        modifier = Modifier.weight(1f)</span>
+                    )
+<span class="nc" id="L378">                }</span>
+
+<span class="nc" id="L380">                Row(</span>
+<span class="nc" id="L381">                    modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L382">                    horizontalArrangement = Arrangement.spacedBy(8.dp)</span>
+                ) {
+<span class="nc" id="L384">                    OutlinedTextField(</span>
+<span class="nc" id="L385">                        value = openHour,</span>
+<span class="nc" id="L386">                        onValueChange = { openHour = it },</span>
+<span class="nc bnc" id="L387" title="All 2 branches missed.">                        label = { Text(&quot;Apertura&quot;) },</span>
+<span class="nc bnc" id="L388" title="All 2 branches missed.">                        placeholder = { Text(&quot;08:00&quot;) },</span>
+<span class="nc" id="L389">                        modifier = Modifier.weight(1f)</span>
+                    )
+<span class="nc" id="L391">                    OutlinedTextField(</span>
+<span class="nc" id="L392">                        value = closeHour,</span>
+<span class="nc" id="L393">                        onValueChange = { closeHour = it },</span>
+<span class="nc bnc" id="L394" title="All 2 branches missed.">                        label = { Text(&quot;Cierre&quot;) },</span>
+<span class="nc bnc" id="L395" title="All 2 branches missed.">                        placeholder = { Text(&quot;23:00&quot;) },</span>
+<span class="nc" id="L396">                        modifier = Modifier.weight(1f)</span>
+                    )
+<span class="nc" id="L398">                }</span>
+<span class="nc" id="L399">                OutlinedTextField(</span>
+<span class="nc" id="L400">                    value = imageUrl,</span>
+<span class="nc" id="L401">                    onValueChange = { imageUrl = it },</span>
+<span class="nc bnc" id="L402" title="All 2 branches missed.">                    label = { Text(&quot;URL de la Imagen del Local&quot;) },</span>
+<span class="nc" id="L403">                    modifier = Modifier.fillMaxWidth()</span>
+                )
+<span class="nc" id="L405">            }</span>
+<span class="nc" id="L406">        },</span>
+<span class="nc" id="L407">        confirmButton = {</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">            Button(</span>
+<span class="nc" id="L409">                onClick = {</span>
+<span class="nc bnc" id="L410" title="All 2 branches missed.">                    val lat = latitude.toDoubleOrNull() ?: selectedLatLng.latitude</span>
+<span class="nc bnc" id="L411" title="All 2 branches missed.">                    val lng = longitude.toDoubleOrNull() ?: selectedLatLng.longitude</span>
+
+<span class="nc" id="L413">                    val updatedPlace = currentPlace.copy(</span>
+<span class="nc" id="L414">                        name = name,</span>
+<span class="nc" id="L415">                        location = Location(address = address, latitude = lat, longitude = lng),</span>
+<span class="nc" id="L416">                        openingHours = OpeningHours(open = openHour, close = closeHour),</span>
+<span class="nc" id="L417">                        imageURL = imageUrl</span>
+                    )
+<span class="nc" id="L419">                    onSave(updatedPlace)</span>
+<span class="nc" id="L420">                },</span>
+<span class="nc bnc" id="L421" title="All 6 branches missed.">                enabled = name.isNotBlank() &amp;&amp; !isLoading,</span>
+<span class="nc" id="L422">                colors = ButtonDefaults.buttonColors(containerColor = PrimaryColor)</span>
+<span class="nc" id="L423">            ) {</span>
+<span class="nc bnc" id="L424" title="All 2 branches missed.">                if (isLoading) {</span>
+<span class="nc" id="L425">                    CircularProgressIndicator(color = Color.White, modifier = Modifier.height(20.dp).width(20.dp))</span>
+<span class="nc bnc" id="L426" title="All 2 branches missed.">                } else {</span>
+<span class="nc" id="L427">                    Text(&quot;Guardar&quot;)</span>
+                }
+<span class="nc" id="L429">            }</span>
+<span class="nc" id="L430">        },</span>
+<span class="nc" id="L431">        dismissButton = {</span>
+<span class="nc bnc" id="L432" title="All 4 branches missed.">            TextButton(onClick = onDismiss, enabled = !isLoading) {</span>
+<span class="nc bnc" id="L433" title="All 2 branches missed.">                Text(&quot;Cancelar&quot;)</span>
+<span class="nc" id="L434">            }</span>
+<span class="nc" id="L435">        }</span>
+    )
+<span class="nc bnc" id="L437" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

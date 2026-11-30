@@ -4,7 +4,7 @@
             "outputFile": "com.example.appfulbo.app-mergeDebugResources-61:/values-watch-v20/values-watch-v20.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\1abfb6c1e1034855ea0f6dc785d16470\\transformed\\play-services-auth-20.7.0\\res\\values-watch-v20\\values.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\48f6b8c40066b755230cd911f68a875e\\transformed\\play-services-auth-20.7.0\\res\\values-watch-v20\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11",
                         "startColumns": "0,0,0,0,0,0,0,0",

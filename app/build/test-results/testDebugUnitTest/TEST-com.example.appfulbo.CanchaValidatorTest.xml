@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.appfulbo.CanchaValidatorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:26:50.325Z" hostname="ASUS_MARRCO" time="0.092">
+  <properties/>
+  <testcase name="validarParametros rechaza dimensiones invalidas o negativas" classname="com.example.appfulbo.CanchaValidatorTest" time="0.081"/>
+  <testcase name="validarParametros acepta cancha con datos validos" classname="com.example.appfulbo.CanchaValidatorTest" time="0.0"/>
+  <testcase name="validarParametros rechaza capacidad fuera del rango 1 a 22" classname="com.example.appfulbo.CanchaValidatorTest" time="0.0"/>
+  <testcase name="validarParametros rechaza precio por hora cero o negativo" classname="com.example.appfulbo.CanchaValidatorTest" time="0.001"/>
+  <testcase name="validarParametros rechaza nombre vacio o en blanco" classname="com.example.appfulbo.CanchaValidatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

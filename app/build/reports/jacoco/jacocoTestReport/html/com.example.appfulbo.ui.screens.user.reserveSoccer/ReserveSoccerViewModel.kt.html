@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReserveSoccerViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.user.reserveSoccer</a> &gt; <span class="el_source">ReserveSoccerViewModel.kt</span></div><h1>ReserveSoccerViewModel.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.user.reserveSoccer
+
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.appfulbo.data.repository.fireBase.authentication.FireBaseAuthRepository
+import com.example.appfulbo.data.repository.fireBase.store.FireBaseStoreRepository
+import com.example.appfulbo.model.DaysOfWeek
+import com.example.appfulbo.model.Place
+import com.example.appfulbo.model.Reserve
+import com.example.appfulbo.model.SoccerField
+import com.google.firebase.firestore.ListenerRegistration
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L19">@RequiresApi(Build.VERSION_CODES.O)</span>
+@HiltViewModel
+<span class="nc" id="L21">class ReserveSoccerViewModel @Inject constructor(</span>
+<span class="nc" id="L22">    private val repositoryStore: FireBaseStoreRepository,</span>
+<span class="nc" id="L23">    private val repositoryAuth: FireBaseAuthRepository</span>
+) : ViewModel() {
+
+    private var reservaListener: ListenerRegistration? = null
+
+<span class="nc bnc" id="L28" title="All 2 branches missed.">    var UserId: String = repositoryAuth.currentUid() ?: &quot;&quot;</span>
+
+<span class="nc" id="L30">    var soccerField = MutableStateFlow&lt;SoccerField?&gt;(null)</span>
+        private set
+
+<span class="nc" id="L33">    var place = MutableStateFlow&lt;Place?&gt;(null)</span>
+        private set
+
+<span class="nc" id="L36">    var listHours = MutableStateFlow&lt;List&lt;String&gt;&gt;(emptyList())</span>
+        private set
+
+<span class="nc" id="L39">    var listReserve = MutableStateFlow&lt;List&lt;Reserve&gt;&gt;(emptyList())</span>
+        private set
+
+    fun getPlace(placeId: String, soccerFieldId: String) {
+<span class="nc" id="L43">        viewModelScope.launch {</span>
+<span class="nc" id="L44">            place.value = repositoryStore.getPlaceWithId(placeId)</span>
+<span class="nc" id="L45">            soccerField.value = repositoryStore.getSoccerFieldWithId(placeId, soccerFieldId)</span>
+<span class="nc bnc" id="L46" title="All 2 branches missed.">            place.value?.let {</span>
+<span class="nc" id="L47">                listHours.value = DaysOfWeek().getMatrizHours(place.value)</span>
+<span class="nc" id="L48">            }</span>
+<span class="nc" id="L49">        }</span>
+<span class="nc" id="L50">    }</span>
+
+    fun getListReserve(soccerFieldId: String, date: String) {
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        reservaListener?.remove()</span>
+<span class="nc" id="L54">        reservaListener =</span>
+<span class="nc" id="L55">            repositoryStore.getReserveWithSoccerIdAndDate(soccerFieldId, date) { reservas -&gt;</span>
+<span class="nc" id="L56">                listReserve.value = reservas</span>
+<span class="nc" id="L57">            }</span>
+<span class="nc" id="L58">    }</span>
+
+    override fun onCleared() {
+<span class="nc" id="L61">        super.onCleared()</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">        reservaListener?.remove()</span>
+<span class="nc" id="L63">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

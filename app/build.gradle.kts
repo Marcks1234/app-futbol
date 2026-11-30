@@ -1,9 +1,11 @@
 plugins {
-    alias(libs.plugins.googleServices) // Descomentado para procesar google-services.json
+    alias(libs.plugins.googleServices)
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.kotlinCompose)
+    alias(libs.plugins.detekt)
     id("com.google.dagger.hilt.android")
     id("com.google.devtools.ksp")
+    id("jacoco")
 }
 
 android {
@@ -40,6 +42,76 @@ android {
     }
 }
 
+detekt {
+    buildUponDefaultConfig = true
+    allRules = false
+    config.setFrom(files("${rootDir}/config/detekt/detekt.yml"))
+}
+
+tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
+    jvmTarget = "17"
+    reports {
+        html.required.set(true)
+        html.outputLocation.set(file("${layout.buildDirectory.get().asFile}/reports/detekt/detekt.html"))
+        xml.required.set(true)
+        xml.outputLocation.set(file("${layout.buildDirectory.get().asFile}/reports/detekt/detekt.xml"))
+    }
+}
+
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+tasks.withType<Test> {
+    configure<JacocoTaskExtension> {
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
+}
+
+val fileFilter = listOf(
+    "**/R.class",
+    "**/R$*.class",
+    "**/BuildConfig.*",
+    "**/Manifest*.*",
+    "**/*Preview*.*",
+    "**/*Preview*Kt*",
+    "**/ui/theme/**",
+    "**/*_Hilt*.*",
+    "**/Hilt_*.*",
+    "**/dagger/**",
+    "**/hilt_aggregated_deps/**",
+    "**/*_Factory*.*",
+    "**/*_MembersInjector*.*"
+)
+
+val debugTree = fileTree(layout.buildDirectory.get().asFile) {
+    include(
+        "intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes/**",
+        "tmp/kotlin-classes/debug/**",
+        "intermediates/javac/debug/classes/**"
+    )
+    exclude(fileFilter)
+}
+val mainSrc = "${projectDir}/src/main/java"
+
+tasks.register<JacocoReport>("jacocoTestReport") {
+    dependsOn("testDebugUnitTest")
+
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        xml.outputLocation.set(file("${layout.buildDirectory.get().asFile}/reports/jacoco/jacocoTestReport/jacocoTestReport.xml"))
+        html.outputLocation.set(file("${layout.buildDirectory.get().asFile}/reports/jacoco/jacocoTestReport/html"))
+    }
+
+    sourceDirectories.setFrom(files(mainSrc))
+    classDirectories.setFrom(files(debugTree))
+    executionData.setFrom(fileTree(layout.buildDirectory.get().asFile) {
+        include("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec", "jacoco/testDebugUnitTest.exec")
+    })
+}
+
 dependencies {
     // Firebase: El BoM administra las versiones compatibles automáticamente
     implementation(platform(libs.firebase.bom))
@@ -61,6 +133,9 @@ dependencies {
     implementation(libs.androidx.compose.material.icons)
 
     testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
+
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(composeBom)

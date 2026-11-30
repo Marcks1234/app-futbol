@@ -4,7 +4,7 @@
             "outputFile": "com.example.appfulbo.app-mergeDebugResources-61:/values-v21/values-v21.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\e1ce1f3ac5084b8b280e3fade334eb8e\\transformed\\credentials-play-services-auth-1.2.0-rc01\\res\\values-v21\\values-v21.xml",
+                    "source": "C:\\Users\\marco\\.gradle\\caches\\9.5.0\\transforms\\654d3a35894fb1d6cf61ea5b933959fd\\transformed\\credentials-play-services-auth-1.2.0-rc01\\res\\values-v21\\values-v21.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

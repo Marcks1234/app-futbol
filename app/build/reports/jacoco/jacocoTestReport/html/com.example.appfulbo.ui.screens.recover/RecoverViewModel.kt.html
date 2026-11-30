@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecoverViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.recover</a> &gt; <span class="el_source">RecoverViewModel.kt</span></div><h1>RecoverViewModel.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.recover
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.appfulbo.data.repository.fireBase.FireBaseStoreAuthRepository
+import com.example.appfulbo.ui.states.UserState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L12">@HiltViewModel</span>
+<span class="nc" id="L13">class RecoverViewModel @Inject constructor(</span>
+<span class="nc" id="L14">    private val repositoryAuthStore: FireBaseStoreAuthRepository</span>
+) : ViewModel() {
+
+<span class="nc" id="L17">    var userState = MutableStateFlow&lt;UserState&gt;(UserState.Empty)</span>
+        private set
+
+    fun sendEmail(email: String) {
+<span class="nc" id="L21">        viewModelScope.launch {</span>
+<span class="nc" id="L22">            userState.value = UserState.Loading</span>
+<span class="nc" id="L23">            userState.value = repositoryAuthStore.sendEmail(email)</span>
+<span class="nc" id="L24">        }</span>
+<span class="nc" id="L25">    }</span>
+
+    fun resetState() {
+<span class="nc" id="L28">        userState.value = UserState.Empty</span>
+<span class="nc" id="L29">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

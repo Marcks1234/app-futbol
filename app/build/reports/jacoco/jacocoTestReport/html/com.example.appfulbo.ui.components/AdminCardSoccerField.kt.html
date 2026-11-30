@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminCardSoccerField.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.components</a> &gt; <span class="el_source">AdminCardSoccerField.kt</span></div><h1>AdminCardSoccerField.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.appfulbo.model.SoccerField
+import com.example.appfulbo.ui.theme.PrimaryColor
+
+@Composable
+<span class="nc bnc" id="L37" title="All 16 branches missed.">fun AdminCardSoccerField(soccerField: SoccerField, textColor: Color, onClick: () -&gt; Unit) {</span>
+<span class="nc bnc" id="L38" title="All 2 branches missed.">    ElevatedCard(</span>
+<span class="nc" id="L39">        modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L40">        shape = RoundedCornerShape(20.dp),</span>
+<span class="nc" id="L41">        colors = CardDefaults.elevatedCardColors(containerColor = Color.White),</span>
+<span class="nc" id="L42">        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)</span>
+<span class="nc" id="L43">    ) {</span>
+<span class="nc" id="L44">        Column(</span>
+<span class="nc" id="L45">            modifier = Modifier</span>
+<span class="nc" id="L46">                .fillMaxWidth()</span>
+<span class="nc" id="L47">                .padding(16.dp),</span>
+<span class="nc" id="L48">            verticalArrangement = Arrangement.spacedBy(10.dp)</span>
+        ) {
+<span class="nc" id="L50">            Row(</span>
+<span class="nc" id="L51">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L52">                horizontalArrangement = Arrangement.SpaceBetween,</span>
+<span class="nc" id="L53">                verticalAlignment = Alignment.CenterVertically</span>
+            ) {
+<span class="nc" id="L55">                Row(verticalAlignment = Alignment.CenterVertically) {</span>
+<span class="nc" id="L56">                    Icon(</span>
+<span class="nc" id="L57">                        imageVector = Icons.Default.SportsSoccer,</span>
+<span class="nc" id="L58">                        contentDescription = null,</span>
+<span class="nc" id="L59">                        tint = PrimaryColor,</span>
+<span class="nc" id="L60">                        modifier = Modifier.height(28.dp).width(28.dp)</span>
+                    )
+<span class="nc" id="L62">                    Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc" id="L63">                    Text(</span>
+<span class="nc" id="L64">                        text = soccerField.name,</span>
+<span class="nc" id="L65">                        fontSize = 20.sp,</span>
+<span class="nc" id="L66">                        fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L67">                        color = Color.DarkGray</span>
+                    )
+<span class="nc" id="L69">                }</span>
+
+<span class="nc" id="L71">                Surface(</span>
+<span class="nc" id="L72">                    color = PrimaryColor,</span>
+<span class="nc" id="L73">                    shape = RoundedCornerShape(12.dp)</span>
+<span class="nc" id="L74">                ) {</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">                    Text(</span>
+<span class="nc" id="L76">                        text = &quot;S/ ${soccerField.priceHour} / hr&quot;,</span>
+<span class="nc" id="L77">                        fontSize = 15.sp,</span>
+<span class="nc" id="L78">                        fontWeight = FontWeight.Bold,</span>
+<span class="nc" id="L79">                        color = Color.White,</span>
+<span class="nc" id="L80">                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)</span>
+                    )
+<span class="nc" id="L82">                }</span>
+<span class="nc" id="L83">            }</span>
+
+<span class="nc" id="L85">            HorizontalDivider(color = Color.LightGray.copy(alpha = 0.5f))</span>
+
+<span class="nc" id="L87">            Row(</span>
+<span class="nc" id="L88">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L89">                horizontalArrangement = Arrangement.SpaceBetween,</span>
+<span class="nc" id="L90">                verticalAlignment = Alignment.CenterVertically</span>
+            ) {
+<span class="nc" id="L92">                Row(verticalAlignment = Alignment.CenterVertically) {</span>
+<span class="nc" id="L93">                    Icon(</span>
+<span class="nc" id="L94">                        imageVector = Icons.Default.Groups,</span>
+<span class="nc" id="L95">                        contentDescription = null,</span>
+<span class="nc" id="L96">                        tint = Color.Gray,</span>
+<span class="nc" id="L97">                        modifier = Modifier.height(20.dp).width(20.dp)</span>
+                    )
+<span class="nc" id="L99">                    Spacer(modifier = Modifier.width(6.dp))</span>
+<span class="nc" id="L100">                    Text(</span>
+<span class="nc" id="L101">                        text = &quot;Max. ${soccerField.maxPlayers} Jugadores&quot;,</span>
+<span class="nc" id="L102">                        fontSize = 14.sp,</span>
+<span class="nc" id="L103">                        color = Color.DarkGray</span>
+                    )
+<span class="nc" id="L105">                }</span>
+
+<span class="nc" id="L107">                Surface(</span>
+<span class="nc" id="L108">                    color = Color(0xFFE8F5E9),</span>
+<span class="nc" id="L109">                    shape = RoundedCornerShape(8.dp)</span>
+<span class="nc" id="L110">                ) {</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">                    Text(</span>
+<span class="nc bnc" id="L112" title="All 4 branches missed.">                        text = if (soccerField.type.isNotEmpty()) soccerField.type else &quot;Sintético&quot;,</span>
+<span class="nc" id="L113">                        fontSize = 13.sp,</span>
+<span class="nc" id="L114">                        fontWeight = FontWeight.SemiBold,</span>
+<span class="nc" id="L115">                        color = Color(0xFF2E7D32),</span>
+<span class="nc" id="L116">                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)</span>
+                    )
+<span class="nc" id="L118">                }</span>
+<span class="nc" id="L119">            }</span>
+
+<span class="nc bnc" id="L121" title="All 4 branches missed.">            if (soccerField.size.length &gt; 0 &amp;&amp; soccerField.size.width &gt; 0) {</span>
+<span class="nc" id="L122">                Row(verticalAlignment = Alignment.CenterVertically) {</span>
+<span class="nc" id="L123">                    Icon(</span>
+<span class="nc" id="L124">                        imageVector = Icons.Default.Straighten,</span>
+<span class="nc" id="L125">                        contentDescription = null,</span>
+<span class="nc" id="L126">                        tint = Color.Gray,</span>
+<span class="nc" id="L127">                        modifier = Modifier.height(18.dp).width(18.dp)</span>
+                    )
+<span class="nc" id="L129">                    Spacer(modifier = Modifier.width(6.dp))</span>
+<span class="nc" id="L130">                    Text(</span>
+<span class="nc" id="L131">                        text = &quot;Medidas: ${soccerField.size.length}m x ${soccerField.size.width}m&quot;,</span>
+<span class="nc" id="L132">                        fontSize = 13.sp,</span>
+<span class="nc" id="L133">                        color = Color.Gray</span>
+                    )
+<span class="nc" id="L135">                }</span>
+<span class="nc" id="L136">            }</span>
+
+<span class="nc" id="L138">            Spacer(modifier = Modifier.height(4.dp))</span>
+
+<span class="nc" id="L140">            Button(</span>
+<span class="nc" id="L141">                modifier = Modifier.fillMaxWidth(),</span>
+<span class="nc" id="L142">                shape = RoundedCornerShape(12.dp),</span>
+<span class="nc" id="L143">                colors = ButtonDefaults.buttonColors(containerColor = PrimaryColor),</span>
+<span class="nc" id="L144">                onClick = onClick</span>
+<span class="nc" id="L145">            ) {</span>
+<span class="nc" id="L146">                Icon(</span>
+<span class="nc" id="L147">                    imageVector = Icons.Default.Edit,</span>
+<span class="nc" id="L148">                    contentDescription = null,</span>
+<span class="nc" id="L149">                    modifier = Modifier.height(18.dp).width(18.dp)</span>
+                )
+<span class="nc" id="L151">                Spacer(modifier = Modifier.width(8.dp))</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">                Text(&quot;Editar Cancha&quot;, fontWeight = FontWeight.Bold, fontSize = 15.sp)</span>
+<span class="nc" id="L153">            }</span>
+<span class="nc" id="L154">        }</span>
+<span class="nc" id="L155">    }</span>
+<span class="nc bnc" id="L156" title="All 2 branches missed.">}</span>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

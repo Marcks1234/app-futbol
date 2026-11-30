@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PlacesViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.user.places</a> &gt; <span class="el_source">PlacesViewModel.kt</span></div><h1>PlacesViewModel.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.user.places
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.appfulbo.data.repository.fireBase.store.FireBaseStoreRepository
+import com.example.appfulbo.model.Place
+import com.example.appfulbo.ui.state.UiState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L15">@HiltViewModel</span>
+<span class="nc" id="L16">class PlacesViewModel @Inject constructor(</span>
+<span class="nc" id="L17">    private val repositoryStore: FireBaseStoreRepository</span>
+) : ViewModel() {
+
+<span class="nc" id="L20">    private val _uiState = MutableStateFlow&lt;UiState&lt;List&lt;Place&gt;&gt;&gt;(UiState.Loading)</span>
+<span class="nc" id="L21">    val uiState: StateFlow&lt;UiState&lt;List&lt;Place&gt;&gt;&gt; = _uiState.asStateFlow()</span>
+
+    fun getDataPlaces() {
+<span class="nc" id="L24">        viewModelScope.launch {</span>
+<span class="nc" id="L25">            _uiState.value = UiState.Loading</span>
+<span class="nc" id="L26">            try {</span>
+<span class="nc" id="L27">                val data = repositoryStore.getPlaces()</span>
+<span class="nc" id="L28">                _uiState.value = UiState.Success(data)</span>
+<span class="nc" id="L29">            } catch (e: Exception) {</span>
+<span class="nc bnc" id="L30" title="All 2 branches missed.">                _uiState.value = UiState.Error(e.message ?: &quot;Error al cargar los lugares&quot;)</span>
+            }
+<span class="nc" id="L32">        }</span>
+<span class="nc" id="L33">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegisterViewModel.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">com.example.appfulbo.ui.screens.register</a> &gt; <span class="el_source">RegisterViewModel.kt</span></div><h1>RegisterViewModel.kt</h1><pre class="source lang-java linenums">package com.example.appfulbo.ui.screens.register
+
+import androidx.core.text.isDigitsOnly
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.appfulbo.data.repository.fireBase.FireBaseStoreAuthRepository
+import com.example.appfulbo.model.User
+import com.example.appfulbo.ui.states.UserState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+<span class="nc" id="L14">@HiltViewModel</span>
+<span class="nc" id="L15">class RegisterViewModel @Inject constructor(</span>
+<span class="nc" id="L16">    private val repositoryStoreAuth: FireBaseStoreAuthRepository</span>
+) : ViewModel() {
+
+<span class="nc" id="L19">    var userState = MutableStateFlow&lt;UserState&gt;(UserState.Empty)</span>
+        private set
+<span class="nc" id="L21">    var userName = MutableStateFlow(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L23">    var firstNames = MutableStateFlow(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L25">    var lastNames = MutableStateFlow(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L27">    var email = MutableStateFlow(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L29">    var phoneNumber = MutableStateFlow(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L31">    var password = MutableStateFlow(&quot;&quot;)</span>
+        private set
+<span class="nc" id="L33">    var rPassword = MutableStateFlow(&quot;&quot;)</span>
+        private set
+
+<span class="nc" id="L36">    var errores = MutableStateFlow&lt;Map&lt;String, String?&gt;&gt;(</span>
+<span class="nc" id="L37">        mapOf(</span>
+<span class="nc" id="L38">            &quot;userName&quot; to null,</span>
+<span class="nc" id="L39">            &quot;firstNames&quot; to null,</span>
+<span class="nc" id="L40">            &quot;lastNames&quot; to null,</span>
+<span class="nc" id="L41">            &quot;email&quot; to null,</span>
+<span class="nc" id="L42">            &quot;phoneNumber&quot; to null,</span>
+<span class="nc" id="L43">            &quot;password&quot; to null,</span>
+<span class="nc" id="L44">            &quot;rPassword&quot; to null</span>
+        )
+    )
+        private set
+
+    fun changeUsername(newValue: String) {
+<span class="nc" id="L50">        userName.value = newValue</span>
+<span class="nc" id="L51">        validateField(&quot;userName&quot;, newValue)</span>
+<span class="nc" id="L52">    }</span>
+
+    fun changeName(newName: String) {
+<span class="nc" id="L55">        firstNames.value = newName</span>
+<span class="nc" id="L56">        validateField(&quot;firstNames&quot;, newName)</span>
+<span class="nc" id="L57">    }</span>
+
+    fun changeLastName(newLastName: String) {
+<span class="nc" id="L60">        lastNames.value = newLastName</span>
+<span class="nc" id="L61">        validateField(&quot;lastNames&quot;, newLastName)</span>
+<span class="nc" id="L62">    }</span>
+
+    fun changeEmail(newEmail: String) {
+<span class="nc" id="L65">        email.value = newEmail</span>
+<span class="nc" id="L66">        validateField(&quot;email&quot;, newEmail)</span>
+<span class="nc" id="L67">    }</span>
+
+    fun changePhoneNumber(newPhoneNumber: String) {
+<span class="nc bnc" id="L70" title="All 2 branches missed.">        if (newPhoneNumber.length &gt; 9) return</span>
+<span class="nc" id="L71">        phoneNumber.value = newPhoneNumber</span>
+<span class="nc" id="L72">        validateField(&quot;phoneNumber&quot;, newPhoneNumber)</span>
+<span class="nc" id="L73">    }</span>
+
+    fun changePassword(newPassword: String) {
+<span class="nc" id="L76">        password.value = newPassword</span>
+<span class="nc" id="L77">        validateField(&quot;password&quot;, newPassword)</span>
+<span class="nc bnc" id="L78" title="All 4 branches missed.">        if (rPassword.value.isNotEmpty()) {</span>
+<span class="nc" id="L79">            validateField(&quot;rPassword&quot;, rPassword.value)</span>
+        }
+<span class="nc" id="L81">    }</span>
+
+    fun changeRPassword(newRPassword: String) {
+<span class="nc" id="L84">        rPassword.value = newRPassword</span>
+<span class="nc" id="L85">        validateField(&quot;rPassword&quot;, newRPassword)</span>
+<span class="nc" id="L86">    }</span>
+
+<span class="nc" id="L88">    private fun validateUserName(value: String): String? = when {</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">        value.isBlank() -&gt; &quot;El nombre de usuario no puede estar vacío&quot;</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">        value.length &lt; 3 -&gt; &quot;Debe tener al menos 3 caracteres&quot;</span>
+<span class="nc" id="L91">        else -&gt; null</span>
+<span class="nc" id="L92">    }</span>
+
+<span class="nc" id="L94">    private fun validateFirstNames(value: String): String? = when {</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">        value.isBlank() -&gt; &quot;Los nombres no pueden estar vacíos&quot;</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">        value.length &lt; 2 -&gt; &quot;Debe tener al menos 2 caracteres&quot;</span>
+<span class="nc" id="L97">        else -&gt; null</span>
+<span class="nc" id="L98">    }</span>
+
+<span class="nc" id="L100">    private fun validateLastNames(value: String): String? = when {</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        value.isBlank() -&gt; &quot;Los apellidos no pueden estar vacíos&quot;</span>
+<span class="nc bnc" id="L102" title="All 2 branches missed.">        value.length &lt; 2 -&gt; &quot;Debe tener al menos 2 caracteres&quot;</span>
+<span class="nc" id="L103">        else -&gt; null</span>
+<span class="nc" id="L104">    }</span>
+
+<span class="nc" id="L106">    private fun validateEmail(value: String): String? = when {</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">        value.isBlank() -&gt; &quot;El correo no puede estar vacío&quot;</span>
+<span class="nc bnc" id="L108" title="All 4 branches missed.">        !value.contains(&quot;@&quot;) || !value.contains(&quot;.&quot;) -&gt; &quot;Ingresa un correo electrónico válido&quot;</span>
+<span class="nc" id="L109">        else -&gt; null</span>
+<span class="nc" id="L110">    }</span>
+
+<span class="nc" id="L112">    private fun validatePhone(value: String): String? = when {</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">        value.isBlank() -&gt; &quot;El teléfono no puede estar vacío&quot;</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        !value.isDigitsOnly() -&gt; &quot;Debe ser un número válido&quot;</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">        value.length != 9 -&gt; &quot;El número debe tener 9 dígitos&quot;</span>
+<span class="nc" id="L116">        else -&gt; null</span>
+<span class="nc" id="L117">    }</span>
+
+<span class="nc" id="L119">    private fun validatePass(value: String): String? = when {</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        value.isBlank() -&gt; &quot;La contraseña no puede estar vacía&quot;</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">        value.length &lt; 6 -&gt; &quot;Debe tener al menos 6 caracteres&quot;</span>
+<span class="nc" id="L122">        else -&gt; null</span>
+<span class="nc" id="L123">    }</span>
+
+<span class="nc" id="L125">    private fun validateRPass(value: String): String? = when {</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">        value.isBlank() -&gt; &quot;Confirma tu contraseña&quot;</span>
+<span class="nc bnc" id="L127" title="All 2 branches missed.">        value != password.value -&gt; &quot;Las contraseñas no coinciden&quot;</span>
+<span class="nc" id="L128">        else -&gt; null</span>
+<span class="nc" id="L129">    }</span>
+
+<span class="nc bnc" id="L131" title="All 8 branches missed.">    private fun getFieldError(field: String, value: String): String? = when (field) {</span>
+<span class="nc" id="L132">        &quot;userName&quot; -&gt; validateUserName(value)</span>
+<span class="nc" id="L133">        &quot;firstNames&quot; -&gt; validateFirstNames(value)</span>
+<span class="nc" id="L134">        &quot;lastNames&quot; -&gt; validateLastNames(value)</span>
+<span class="nc" id="L135">        &quot;email&quot; -&gt; validateEmail(value)</span>
+<span class="nc" id="L136">        &quot;phoneNumber&quot; -&gt; validatePhone(value)</span>
+<span class="nc" id="L137">        &quot;password&quot; -&gt; validatePass(value)</span>
+<span class="nc" id="L138">        &quot;rPassword&quot; -&gt; validateRPass(value)</span>
+<span class="nc" id="L139">        else -&gt; null</span>
+<span class="nc" id="L140">    }</span>
+
+    private fun validateField(field: String, value: String) {
+<span class="nc" id="L143">        val error = getFieldError(field, value)</span>
+<span class="nc" id="L144">        errores.value = errores.value.toMutableMap().apply {</span>
+<span class="nc" id="L145">            this[field] = error</span>
+<span class="nc" id="L146">        }</span>
+<span class="nc" id="L147">    }</span>
+
+    fun validateAllFields(): Boolean {
+<span class="nc" id="L150">        validateField(&quot;userName&quot;, userName.value)</span>
+<span class="nc" id="L151">        validateField(&quot;firstNames&quot;, firstNames.value)</span>
+<span class="nc" id="L152">        validateField(&quot;lastNames&quot;, lastNames.value)</span>
+<span class="nc" id="L153">        validateField(&quot;email&quot;, email.value)</span>
+<span class="nc" id="L154">        validateField(&quot;phoneNumber&quot;, phoneNumber.value)</span>
+<span class="nc" id="L155">        validateField(&quot;password&quot;, password.value)</span>
+<span class="nc" id="L156">        validateField(&quot;rPassword&quot;, rPassword.value)</span>
+
+<span class="nc bnc" id="L158" title="All 2 branches missed.">        return errores.value.values.all { it == null }</span>
+    }
+
+    fun registerUser(emailStr: String, passwordStr: String, newUser: User) {
+<span class="nc" id="L162">        viewModelScope.launch {</span>
+<span class="nc" id="L163">            userState.value = UserState.Loading</span>
+<span class="nc" id="L164">            val result = repositoryStoreAuth.registerUser(emailStr, passwordStr, newUser)</span>
+
+<span class="nc bnc" id="L166" title="All 4 branches missed.">            if (result is UserState.Error &amp;&amp; result.massage.contains(&quot;ya está en uso&quot;, ignoreCase = true)) {</span>
+<span class="nc" id="L167">                errores.value = errores.value.toMutableMap().apply {</span>
+<span class="nc" id="L168">                    put(&quot;userName&quot;, &quot;Este nombre de usuario ya está en uso&quot;)</span>
+<span class="nc" id="L169">                }</span>
+            }
+<span class="nc" id="L171">            userState.value = result</span>
+<span class="nc" id="L172">        }</span>
+<span class="nc" id="L173">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
