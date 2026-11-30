@@ -1,4 +1,4 @@
-name: Project Information & Version Report
+name: Reporte de Información y Versión del Proyecto
 
 on:
   push:
@@ -7,29 +7,29 @@ on:
 
 jobs:
   project-metadata:
-    name: Generate Project Metadata Summary
+    name: Resumen de Metadatos del Proyecto
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Descargar código fuente
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Configurar JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Generate Project Summary Report
+      - name: Generar reporte de información
         run: |
           echo "========================================="
-          echo "       APPFULBO PROJECT METADATA         "
+          echo "    METADATOS DEL PROYECTO APPFULBO     "
           echo "========================================="
-          echo "Repository URL: https://github.com/Marcks1234/app-futbol"
-          echo "Primary Language: Kotlin (Jetpack Compose + MVVM)"
-          echo "Target Platform: Android (minSdk 24, targetSdk 37)"
-          echo "App Version: 1.0 (versionCode 1)"
-          echo "Testing Frameworks: JUnit 4, MockK, kotlinx-coroutines-test"
-          echo "Code Quality: Detekt, JaCoCo Coverage"
-          echo "Build System: Gradle 9.5.0, AGP 9.3.3"
+          echo "Repositorio: https://github.com/Marcks1234/app-futbol"
+          echo "Lenguaje: Kotlin 100% (Jetpack Compose + MVVM)"
+          echo "Plataforma: Android (minSdk 24, targetSdk 37)"
+          echo "Versión de App: 1.0 (versionCode 1)"
+          echo "Frameworks de Pruebas: JUnit 4, MockK, Coroutines-Test"
+          echo "Calidad de Código: Detekt, Cobertura JaCoCo"
+          echo "Sistema de Construcción: Gradle 9.5.0, AGP 9.3.3"
           echo "========================================="
